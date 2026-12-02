@@ -3,10 +3,10 @@
  "designs": [
   {
    "file": "debt-sheet-one-r4.html",
-   "title": "The debt sheet as ONE sheet (r4)",
+   "title": "LOCKED · The debt sheet as ONE sheet (r4, OH-32)",
    "rev": "r4",
    "stamp": "2 Dec 2026",
-   "what": "r3 plus: History keeps the sheet's height; the top part (‹ History, the amount, date, store) stays put and only the list of events scrolls under it, fading at the top edge. Options → History: Long adds seven sample reminders to try it."
+   "what": "Locked by Anvar, 2 Dec 2026. r3 plus: History keeps the sheet's height; the top part (‹ History, the amount, date, store) stays put and only the list of events scrolls under it, fading at the top edge. Options → History: Long adds seven sample reminders to try it."
   },
   {
    "file": "debt-sheet-one-r3.html",
