@@ -2,6 +2,13 @@
  "updated": "2026-12-02",
  "designs": [
   {
+   "file": "debt-sheet-one-r1.html",
+   "title": "The debt sheet as ONE sheet (row 1 combined)",
+   "rev": "r1",
+   "stamp": "2 Dec 2026",
+   "what": "Anvar's ask of 2 Dec: the debt sheet, History and Close this debt combined into one taller sheet, nothing hidden behind menus. Top: the amount, then date and store. Two small cells: Due and Collected (with the bar). A payment waiting for your OK as one amber row. History. Then Record payment (the main button), and under it two quiet choices: Write it off and Correct amount (these open today's hold sheets, unchanged). Gone: the ••• menu, the separate History view, the Close this debt sheet. Tap the debt row. Options: shop or personal book, due or overdue, waiting payment or none, light or dark."
+  },
+  {
    "file": "sheets-row1.html",
    "title": "Bottom sheets, row 1: owner debt sheet, History, Close this debt",
    "rev": "r1",
