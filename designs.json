@@ -2,6 +2,13 @@
  "updated": "2026-12-02",
  "designs": [
   {
+   "file": "supplier-sheets-r2.html",
+   "title": "Supplier: On Pulo and the bill sheet (r2)",
+   "rev": "r2",
+   "stamp": "2 Dec 2026",
+   "what": "r1 with the words corrected: 'Lands in their <store>' (the locked Send a bill wording, OH-21); History reads 'Test Shop Pro accepted the bill' / 'Test Second Store', so nothing wraps awkwardly. Everything else as r1."
+  },
+  {
    "file": "supplier-sheets-r1.html",
    "title": "Supplier: On Pulo and the bill sheet, as one-sheet design",
    "rev": "r1",
