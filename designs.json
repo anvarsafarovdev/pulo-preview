@@ -2,6 +2,13 @@
  "updated": "2026-12-02",
  "designs": [
   {
+   "file": "debt-sheet-one-r2.html",
+   "title": "The debt sheet as ONE sheet (r2)",
+   "rev": "r2",
+   "stamp": "2 Dec 2026",
+   "what": "r1 plus Anvar's mark of 2 Dec: the History list on the sheet is replaced by one row, 'History ›', which opens the full history inside the same sheet (‹ or Back returns). Everything else as r1. Tap the debt row."
+  },
+  {
    "file": "debt-sheet-one-r1.html",
    "title": "The debt sheet as ONE sheet (row 1 combined)",
    "rev": "r1",
