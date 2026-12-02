@@ -2,8 +2,15 @@
  "updated": "2 Dec 2026",
  "designs": [
   {
+   "file": "plan-rows-which-r4.html",
+   "title": "Plan rows, Which one? and reading rhythm (r4, to lock)",
+   "rev": "r4",
+   "stamp": "2 Dec 2026",
+   "what": "r3 plus Anvar's second spacing point: a sentence that wraps onto two lines now has room between its lines (the app's text gets one base line spacing of 1.4; the font's own is 1.11). Rows keep r3's rhythm."
+  },
+  {
    "file": "plan-rows-which-r3.html",
-   "title": "Plan rows and Which one? (r3, breathing room, to lock)",
+   "title": "SUPERSEDED · Plan rows and Which one? (r3, breathing room, to lock)",
    "rev": "r3",
    "stamp": "2 Dec 2026",
    "what": "r2 plus Anvar's 'a little breathing room for each row across the app': 4px between the lines of a row, 14px above and below each list row; the same rhythm inside the Which one? plates."
