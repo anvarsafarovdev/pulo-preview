@@ -2,8 +2,15 @@
  "updated": "2 Dec 2026",
  "designs": [
   {
+   "file": "plan-rows-which-r3.html",
+   "title": "Plan rows and Which one? (r3, breathing room, to lock)",
+   "rev": "r3",
+   "stamp": "2 Dec 2026",
+   "what": "r2 plus Anvar's 'a little breathing room for each row across the app': 4px between the lines of a row, 14px above and below each list row; the same rhythm inside the Which one? plates."
+  },
+  {
    "file": "plan-rows-which-r2.html",
-   "title": "Plan rows and Which one? (r2, Anvar's choices, to lock)",
+   "title": "SUPERSEDED · Plan rows and Which one? (r2, Anvar's choices, to lock)",
    "rev": "r2",
    "stamp": "2 Dec 2026",
    "what": "Anvar's choices of 2 Dec. Person page rows: the amount, then a short note on one line (cut with … when long), then the date. Plans: 'Installments · 3 × 400 000', then 'Next 23 Dec'. '+ Payment' opens 'Which one?' as restyled (B). The 'no due date' item is dropped: every debt has a due date (Anvar, 2 Dec)."
