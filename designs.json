@@ -3,17 +3,17 @@
  "designs": [
   {
    "file": "customer-sheets-r1.html",
-   "title": "Customer: the debt sheet and the waiting payment, as one-sheet design",
+   "title": "LOCKED · Customer: debt sheet and waiting payment (OH-35)",
    "rev": "r1",
    "stamp": "2 Dec 2026",
-   "what": "Anvar's marks of 2 Dec, borrowing the locked one debt sheet (OH-32). Debt sheet: what you owe (red), the date, the store on its own line, Due and Paid, the amber 'You paid 50 000' row, History ›, Pay. Waiting payment: 'You paid', the amount, when, the store, You owe now / After they confirm, '<shop> confirms it first.', Call them. While a payment waits, Pay opens it (F25). Tap the debt row or the amber pill. Options: waiting payment or none, light or dark."
+   "what": "Locked by Anvar, 2 Dec 2026. Anvar's marks of 2 Dec, borrowing the locked one debt sheet (OH-32). Debt sheet: what you owe (red), the date, the store on its own line, Due and Paid, the amber 'You paid 50 000' row, History ›, Pay. Waiting payment: 'You paid', the amount, when, the store, You owe now / After they confirm, '<shop> confirms it first.', Call them. While a payment waits, Pay opens it (F25). Tap the debt row or the amber pill. Options: waiting payment or none, light or dark."
   },
   {
    "file": "debt-sheet-one-r5.html",
-   "title": "The debt sheet as ONE sheet (r5: OH-32 amended)",
+   "title": "LOCKED · The debt sheet as ONE sheet (r5, OH-32 amended)",
    "rev": "r5",
    "stamp": "2 Dec 2026",
-   "what": "OH-32 with Anvar's rule of 2 Dec: the store always sits on its own line under the date. Nothing else changed."
+   "what": "Locked by Anvar, 2 Dec 2026. OH-32 with Anvar's rule of 2 Dec: the store always sits on its own line under the date. Nothing else changed."
   },
   {
    "file": "store-details-r1.html",
@@ -38,7 +38,7 @@
   },
   {
    "file": "debt-sheet-one-r4.html",
-   "title": "LOCKED · The debt sheet as ONE sheet (r4, OH-32)",
+   "title": "SUPERSEDED by r5 · The debt sheet as ONE sheet (r4)",
    "rev": "r4",
    "stamp": "2 Dec 2026",
    "what": "Locked by Anvar, 2 Dec 2026. r3 plus: History keeps the sheet's height; the top part (‹ History, the amount, date, store) stays put and only the list of events scrolls under it, fading at the top edge. Options → History: Long adds seven sample reminders to try it. Harness fix 2 Dec (no design change): History no longer lets the whole sheet slide; only the list scrolls."
