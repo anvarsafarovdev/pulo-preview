@@ -2,6 +2,13 @@
  "updated": "2026-12-02",
  "designs": [
   {
+   "file": "supplier-sheets-r3.html",
+   "title": "LOCKED · Supplier: On Pulo and the bill sheet (r3, OH-37)",
+   "rev": "r3",
+   "stamp": "2 Dec 2026",
+   "what": "Locked by Anvar, 2 Dec 2026 ('approved and locked given you or us will change the grammar of the text where it is necessary'). r2 with one wording fix: 'Your bills land in' (matches 'Lands in their <store>'). On Pulo; the bill sheet as one sheet in every state (waiting, agreed, disputed); History inside."
+  },
+  {
    "file": "welcome-sheets-r2.html",
    "title": "LOCKED · Welcome: your number + Terms sheets (r2, OH-36)",
    "rev": "r2",
@@ -17,7 +24,7 @@
   },
   {
    "file": "supplier-sheets-r2.html",
-   "title": "Supplier: On Pulo and the bill sheet (r2)",
+   "title": "SUPERSEDED · Supplier: On Pulo and the bill sheet (r2)",
    "rev": "r2",
    "stamp": "2 Dec 2026",
    "what": "r1 with the words corrected: 'Lands in their <store>' (the locked Send a bill wording, OH-21); History reads 'Test Shop Pro accepted the bill' / 'Test Second Store', so nothing wraps awkwardly. Everything else as r1."
