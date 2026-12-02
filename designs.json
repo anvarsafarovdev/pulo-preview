@@ -2,6 +2,13 @@
  "updated": "2026-12-02",
  "designs": [
   {
+   "file": "store-details-r1.html",
+   "title": "Store details: name and address in ONE sheet",
+   "rev": "r1",
+   "stamp": "2 Dec 2026",
+   "what": "Anvar, 2 Dec: one sheet that asks for both at once. The pencil and the Address row both open 'Store details' (Name, Address, Save), with the cursor in the field you tapped. Next on the keyboard moves to Address; Done saves. Save turns black once something changes; an empty name is refused. The sheet stands high so both fields and Save stay above the keyboard on every phone size."
+  },
+  {
    "file": "sheets-row2-r2.html",
    "title": "LOCKED · Bottom sheets, row 2 (r2, OH-33)",
    "rev": "r2",

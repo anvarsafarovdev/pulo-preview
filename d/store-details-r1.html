@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Store details r1</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612021300">
+<!-- The app's own stylesheet as built on 2 Dec 2026, unedited. -->
+<link rel="stylesheet" href="../appcss/app-sheets-row1.css?v=202612021300">
+<style id="chg">
+/* ════ STORE DETAILS: ONE SHEET (Anvar, 2 Dec: "It should be a single sheet that should collect both of this information at once").
+   Replaces the two sheets "Store name" and "Address" (OH-11-B). The pencil and the Address row both open it, with the
+   cursor in the field that was tapped. Both fields, one Save. Save is enabled once either field changes; an empty name is refused.
+   The sheet stands high (its top 56px under the top) and its content sits at the top, so the fields and
+   Save stay above the keyboard on every phone without measuring the keyboard. Fields have a visible box (--ground, r10). ════ */
+.sd-sheet{min-height:calc(var(--pulo-viewport-height,100%) - 56px - var(--pulo-layout-inset-top,0px));display:flex;flex-direction:column}
+.sd-sheet .rbs{display:flex;flex-direction:column}
+.sd-lab{display:block;margin:var(--s3) 0 6px;font-size:var(--t-2);color:var(--text-3)}
+.sd-sheet .rps-title{margin-bottom:0}
+.sd-field{display:block;width:100%;height:48px;margin:0!important;padding:0 14px!important;border:0;border-radius:var(--r-1);background:var(--ground)!important;
+  color:var(--text-1);font:inherit;font-size:var(--t-3)!important;outline:none;box-shadow:none}
+.sd-field:focus{box-shadow:inset 0 0 0 1.5px var(--text-3)}
+.sd-field.bad{box-shadow:inset 0 0 0 1.5px var(--out)}
+.sd-line:empty{display:none}
+.sd-line{margin:6px 0 0!important;font-size:var(--t-2);color:var(--out)}
+.sd-save{margin-top:var(--s3)!important;width:100%}
+.sd-save:not(:disabled){background:var(--text-1)!important;color:var(--ground)!important}
+/* Preview only: options (Telegram ⋯ → Settings, or the Options button outside Telegram). */
+html:not(.pv-opts) .pvbar{display:none}
+.pvbar{position:fixed;z-index:90;left:10px;right:10px;top:calc(var(--pulo-layout-inset-top,0px) + 54px);background:var(--surface);border-radius:14px;padding:10px;box-shadow:0 8px 24px #0003;font-size:13px;color:var(--text-2)}
+.pvbar .row{display:flex;align-items:center;gap:8px;margin:4px 0}
+.pvbar .row span{width:84px;flex:none}
+.pvbar .seg{display:flex;flex:1;background:var(--ground);border-radius:10px;padding:3px;gap:3px}
+.pvbar .seg button{flex:1;border:0;border-radius:8px;padding:8px 4px;background:transparent;font:inherit;color:var(--text-2)}
+.pvbar .seg button.on{background:var(--text-1);color:var(--ground);font-weight:700}
+.pv-toast{position:fixed;left:50%;top:calc(var(--pulo-layout-inset-top,0px) + 14px);transform:translateX(-50%) translateY(-120px);background:var(--text-1);color:var(--ground);font-size:13px;padding:9px 14px;border-radius:999px;z-index:99;transition:transform .25s;white-space:nowrap}
+.pv-toast.on{transform:translateX(-50%) translateY(0)}
+.pv-optb{position:fixed;z-index:95;right:10px;top:10px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--surface);color:var(--text-2);font:600 14px/1 -apple-system,system-ui,sans-serif}
+.fb-back{position:fixed;z-index:95;left:10px;top:10px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--surface);color:var(--text-2);font:600 14px/1 -apple-system,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="root">
+<div class="pulo-app" style="height:100%">
+<div class="ss-screen ac-screen bz-page ss-page"><header class="ac-appbar bz-head"><h1 class="ac-title bz-title"><button type="button" class="bz-name" id="pg-name">Test Second Store</button></h1><button type="button" class="ac-pen bz-pen" aria-label="Store details" id="pg-pen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 5.6l3.8 3.8M4.6 19.4l1-4.6L15.9 4.5a1.9 1.9 0 012.7 0l.9.9a1.9 1.9 0 010 2.7L9.2 18.4z"></path></svg></button></header>
+<div class="ac-body bz-body"><div class="ac-rows">
+<button type="button" class="feel-press ac-row" id="pg-addr"><span class="txt"><span class="k">Address</span></span><span class="ac-val" id="pg-addr-v">Add</span><svg class="ac-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+<button type="button" class="feel-press ac-row pv-na"><span class="txt"><span class="k">Shop QR for customers</span></span><svg class="ac-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+<button type="button" class="feel-press ac-row pv-na"><span class="txt"><span class="k">Currency for requests</span></span><span class="ac-val">UZS</span><svg class="ac-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+</div><div class="ac-rows ac-group"><button type="button" class="feel-press ac-row ss-closerow pv-na"><span class="k">Close this store</span></button></div></div></div>
+<div class="feel-sheet-layer" style="--feel-sheet-layer-top:0px">
+<button type="button" class="feel-scrim" id="scrim" aria-label="Close"></button>
+<div role="dialog" aria-label="Store details" class="feel-sheet rps-sheet rbs-sheet sd-sheet" id="sh-sd">
+  <div class="feel-sheet-grab"></div>
+  <div class="rbs">
+    <h2 class="rps-title">Store details</h2>
+    <label class="sd-lab" for="f-name">Name</label>
+    <input id="f-name" class="rn-field rbs-field sd-field" type="text" enterkeyhint="next" autocomplete="off" spellcheck="false" maxlength="60">
+    <label class="sd-lab" for="f-addr">Address</label>
+    <input id="f-addr" class="rn-field rbs-field sd-field" type="text" enterkeyhint="done" autocomplete="off" spellcheck="false" maxlength="120" placeholder="Where it is">
+    <p class="rbs-line sd-line" id="sd-line"></p>
+    <button type="button" class="rbs-save sd-save" id="sd-save" disabled>Save</button>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="pv-toast" id="toast"></div>
+<div class="pvbar"><div class="row"><span>Theme</span><div class="seg" id="seg-theme"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div></div></div>
+<script src="../tg.js?v=202612021415"></script>
+<script src="../frame.js?v=202612021415"></script>
+<script>
+(function(){
+  var TG=window.Telegram&&window.Telegram.WebApp, inTG=!!(TG&&TG.platform&&TG.platform!=='unknown');
+  function insets(){if(!inTG)return;var a=TG.safeAreaInset||{},c=TG.contentSafeAreaInset||{},r=document.documentElement.style;
+    r.setProperty('--pulo-layout-inset-top',((a.top||0)+(c.top||0))+'px');r.setProperty('--pulo-layout-inset-bottom',((a.bottom||0)+(c.bottom||0))+'px');
+    if(TG.viewportStableHeight)r.setProperty('--pulo-viewport-height',TG.viewportStableHeight+'px')}
+  if(inTG){try{TG.onEvent('safeAreaChanged',insets);TG.onEvent('contentSafeAreaChanged',insets);TG.onEvent('viewportChanged',insets);TG.onEvent('fullscreenChanged',insets)}catch(e){}}
+  window.addEventListener('load',insets); insets();
+  var $=function(id){return document.getElementById(id)}, all=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+  var PT=window.PT||{pushBack:function(){},popBack:function(){},haptic:function(){}};
+  var sh=$('sh-sd'), scrim=$('scrim'), fN=$('f-name'), fA=$('f-addr'), save=$('sd-save'), line=$('sd-line');
+  var cur={name:'Test Second Store',addr:''}, backFn=null;
+  function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('on')},1900); }
+  function check(){ var n=fN.value.trim(), a=fA.value.trim(); var changed=(n!==cur.name)||(a!==cur.addr);
+    var bad=!n; fN.classList.toggle('bad',bad && fN.value!==cur.name); line.textContent=bad?'The store needs a name.':'';
+    save.disabled=!changed||bad; }
+  function open(which){ fN.value=cur.name; fA.value=cur.addr; check(); sh.classList.add('open'); scrim.classList.add('open');
+    backFn=function(){ close(); }; PT.pushBack(backFn);
+    setTimeout(function(){ var f=which==='addr'?fA:fN; f.focus(); try{ f.setSelectionRange(f.value.length,f.value.length); }catch(e){} },60); }
+  function close(){ if(document.activeElement) document.activeElement.blur(); sh.classList.remove('open'); scrim.classList.remove('open'); if(backFn){ PT.popBack(backFn); backFn=null; } }
+  function doSave(){ if(save.disabled) return; cur.name=fN.value.trim(); cur.addr=fA.value.trim(); $('pg-name').textContent=cur.name;
+    $('pg-addr-v').textContent=cur.addr?cur.addr:'Add'; PT.haptic('success'); close(); toast('Saved (Preview: nothing sent)'); }
+  $('pg-pen').onclick=function(){ open('name'); }; $('pg-name').onclick=function(){ open('name'); }; $('pg-addr').onclick=function(){ open('addr'); };
+  all('.pv-na').forEach(function(b){ b.onclick=function(){ toast('Not part of this sheet'); }; });
+  fN.addEventListener('input',check); fA.addEventListener('input',check);
+  fN.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); fA.focus(); } });
+  fA.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); if(!save.disabled) doSave(); else fA.blur(); } });
+  save.onclick=doSave; scrim.onclick=close;
+  all('#seg-theme button').forEach(function(b){ b.onclick=function(){ all('#seg-theme button').forEach(function(x){x.classList.toggle('on',x===b)}); var v=b.getAttribute('data-v'); if(window.PT&&PT.setTheme) PT.setTheme(v); else document.documentElement.setAttribute('data-theme',v); }; });
+  var th=document.documentElement.getAttribute('data-theme'); all('#seg-theme button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===th)});
+})();
+</script>
+</body>
+</html>
