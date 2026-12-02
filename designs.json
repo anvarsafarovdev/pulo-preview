@@ -3,14 +3,14 @@
  "designs": [
   {
    "file": "welcome-sheets-r2.html",
-   "title": "Welcome: 'your number' and 'Terms' sheets (r2)",
+   "title": "LOCKED · Welcome: your number + Terms sheets (r2, OH-36)",
    "rev": "r2",
    "stamp": "2 Dec 2026",
-   "what": "r1 plus Anvar's mark of 2 Dec: the Terms points get their own relevant icons, like the 'your number' sheet: a pencil (what you record), a ledger book (a record-keeping tool), a lock (your data). Everything else as r1."
+   "what": "Locked by Anvar, 2 Dec 2026. r1 plus Anvar's mark of 2 Dec: the Terms points get their own relevant icons, like the 'your number' sheet: a pencil (what you record), a ledger book (a record-keeping tool), a lock (your data). Everything else as r1."
   },
   {
    "file": "welcome-sheets-r1.html",
-   "title": "Welcome: 'your number' and 'Terms' sheets, taller",
+   "title": "SUPERSEDED · Welcome: 'your number' and 'Terms' sheets, taller",
    "rev": "r1",
    "stamp": "2 Dec 2026",
    "what": "Anvar, 2 Dec: make these two sheets taller and very visible. Each now has an icon tile, a larger title, every point on its own row with an icon at body size, and a black 'Got it'. Words unchanged. Tap 'your number' or 'Terms' at the bottom of the Welcome page; the language button opens today's Language sheet."
@@ -24,7 +24,7 @@
   },
   {
    "file": "supplier-sheets-r1.html",
-   "title": "Supplier: On Pulo and the bill sheet, as one-sheet design",
+   "title": "SUPERSEDED · Supplier: On Pulo and the bill sheet, as one-sheet design",
    "rev": "r1",
    "stamp": "2 Dec 2026",
    "what": "Anvar's marks of 2 Dec, borrowing OH-32. On Pulo: 'On Pulo', the shop's name, Your bills land at / They owe you, Disconnect. The bill sheet (tap a bill): the amount, 'Bill · <date>', the store on its own line, two facts, the amber 'Test Shop Pro paid' row when a payment waits for your OK, History ›. A disputed bill (sample) adds Send a corrected bill (main) and Cancel this bill (quiet). Options: shop payment waiting or none, light or dark."
@@ -59,7 +59,7 @@
   },
   {
    "file": "sheets-row2-r1.html",
-   "title": "Bottom sheets, row 2: installment plan, cancel the plan, confirm and dispute a payment",
+   "title": "SUPERSEDED · Bottom sheets, row 2: installment plan, cancel the plan, confirm and dispute a payment",
    "rev": "r1",
    "stamp": "2 Dec 2026",
    "what": "Anvar's marks of 2 Dec, drawn in the language of the locked one debt sheet (OH-32). Plan as one sheet: the amount left, the plan line, Next and Paid, Installments ›, Record 400 000, and Cancel the plan, which opens the hold sheet directly (the one-choice 'Close this plan' menu is no longer needed). Cancel the plan: the amount centred, 'This amount becomes an ordinary debt.' and one short rule. Confirm and Dispute: 'Gulnora paid', the amount, two facts, the button. Tap a plan row; Options → Screen: Updates for Confirm and Dispute."
@@ -73,28 +73,28 @@
   },
   {
    "file": "debt-sheet-one-r3.html",
-   "title": "The debt sheet as ONE sheet (r3)",
+   "title": "SUPERSEDED · The debt sheet as ONE sheet (r3)",
    "rev": "r3",
    "stamp": "2 Dec 2026",
    "what": "r2 plus Anvar's marks of 2 Dec: the waiting row reads 'Gulnora paid', with the amount on its own row under it (long numbers fit), then '27 Nov · needs your OK'; no lines around History or between Write it off and Correct amount; no lines between the History events; History says 'Gulnora paid'. Everything else as r2."
   },
   {
    "file": "debt-sheet-one-r2.html",
-   "title": "The debt sheet as ONE sheet (r2)",
+   "title": "SUPERSEDED · The debt sheet as ONE sheet (r2)",
    "rev": "r2",
    "stamp": "2 Dec 2026",
    "what": "r1 plus Anvar's mark of 2 Dec: the History list on the sheet is replaced by one row, 'History ›', which opens the full history inside the same sheet (‹ or Back returns). Everything else as r1. Tap the debt row."
   },
   {
    "file": "debt-sheet-one-r1.html",
-   "title": "The debt sheet as ONE sheet (row 1 combined)",
+   "title": "SUPERSEDED · The debt sheet as ONE sheet (row 1 combined)",
    "rev": "r1",
    "stamp": "2 Dec 2026",
    "what": "Anvar's ask of 2 Dec: the debt sheet, History and Close this debt combined into one taller sheet, nothing hidden behind menus. Top: the amount, then date and store. Two small cells: Due and Collected (with the bar). A payment waiting for your OK as one amber row. History. Then Record payment (the main button), and under it two quiet choices: Write it off and Correct amount (these open today's hold sheets, unchanged). Gone: the ••• menu, the separate History view, the Close this debt sheet. Tap the debt row. Options: shop or personal book, due or overdue, waiting payment or none, light or dark."
   },
   {
    "file": "sheets-row1.html",
-   "title": "Bottom sheets, row 1: owner debt sheet, History, Close this debt",
+   "title": "SUPERSEDED · Bottom sheets, row 1: owner debt sheet, History, Close this debt",
    "rev": "r1",
    "stamp": "2 Dec 2026",
    "what": "From Anvar's marks of 2 Dec (SHEETS-REVIEW row 1), on the app's own stylesheet. Debt sheet: amount on top, date and store under it, the waiting payment in the status line, a bar of collected and waiting. History: as tall as the debt sheet, every event with its amount. Close this debt: the amount on its own row. Write it off and Replace this record unchanged. Tap the debt row. Options (Telegram menu, then Settings): shop or personal book, a payment waiting or none, light or dark."
