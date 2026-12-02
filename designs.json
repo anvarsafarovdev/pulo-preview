@@ -2,8 +2,15 @@
  "updated": "2 Dec 2026",
  "designs": [
   {
+   "file": "plan-rows-which-r2.html",
+   "title": "Plan rows and Which one? (r2, Anvar's choices, to lock)",
+   "rev": "r2",
+   "stamp": "2 Dec 2026",
+   "what": "Anvar's choices of 2 Dec. Person page rows: the amount, then a short note on one line (cut with … when long), then the date. Plans: 'Installments · 3 × 400 000', then 'Next 23 Dec'. '+ Payment' opens 'Which one?' as restyled (B). The 'no due date' item is dropped: every debt has a due date (Anvar, 2 Dec)."
+  },
+  {
    "file": "open-items-r1.html",
-   "title": "DECIDE · Three open items: no due date, plan rows, Which one? (r1)",
+   "title": "SUPERSEDED · Three open items: no due date, plan rows, Which one? (r1)",
    "rev": "r1",
    "stamp": "2 Dec 2026",
    "what": "The three items left open after the sheets review. The dark strip at the top picks the item (1 No due date, 2 Plan rows, 3 Which one?) and the option (A or B). 1: OH-32's debt sheet for a debt with no due date. 2: the plan rows on the person page (your 'next 23 Dec' arrows). 3: MICRO-93's 'Which one?' sheet, opened by + Payment when a person has plans and ordinary debts."
