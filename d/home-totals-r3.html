@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-v="l1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Home totals: E, bright-mode options r3</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612021600">
+<link rel="stylesheet" href="../appcss/app-sheets-row1.css?v=202612021600">
+<style>
+html,body{margin:0;background:var(--ground);color:var(--text-1);font-family:'Pulo Round',-apple-system,system-ui,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+.tap{display:block;width:100%;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:root{--g:#1F7A3E;--r:#B3261E;--gtint:#E3EEE6;--rtint:#F6E6E8;--amb:#8A6100}
+:root[data-theme=dark]{--g:#5FD08A;--r:#F08A8A;--gtint:#1E3229;--rtint:#33242B;--amb:#E8C25A}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ar{width:15px;height:15px}
+.wrap{padding:calc(var(--pulo-layout-inset-top,0px) + 150px) 23px 40px}
+/* strip */
+.dstrip{position:fixed;z-index:50;left:0;right:0;top:0;padding:calc(var(--pulo-layout-inset-top,0px) + 8px) 8px 8px;background:#1d1d1f;color:#fff;font-family:-apple-system,system-ui,sans-serif}
+.dstrip .seg{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px}
+.dstrip .seg+.seg{margin-top:5px}
+.dstrip .seg button{flex:1;border:0;border-radius:8px;padding:7px 2px;background:transparent;color:#fffc;font:600 12.5px/1.15 -apple-system,system-ui,sans-serif}
+.dstrip .seg button.on{background:#fff;color:#111}
+.dstrip .cap{margin:6px 3px 0;font-size:12px;line-height:1.35;color:#fffd;min-height:32px}
+.dstrip .tiny{display:flex;gap:5px;margin-top:5px}.dstrip .tiny .seg{flex:1;margin:0}
+/* header */
+.hd{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.hd h1{flex:1;margin:0;font-size:var(--t-5);font-weight:600}
+.hd .rb{width:44px;height:44px;border-radius:22px;background:var(--surface);display:grid;place-items:center;color:var(--text-2)}
+/* supporting rows (as today) */
+.sup{display:flex;align-items:center;gap:12px;margin-top:14px;color:var(--text-2);font-size:var(--t-3)}
+.sup span{flex:1}
+.find{display:flex;gap:8px;margin-top:14px}.find div{height:52px;border-radius:12px;background:var(--surface);display:flex;align-items:center;padding:0 16px;color:var(--text-2);font-size:var(--t-3)}
+.find div:first-child{flex:1}.find div:last-child{width:52px}
+.chips{display:flex;gap:8px;margin-top:14px;overflow:hidden}.chips span{flex:none;padding:11px 16px;border-radius:12px;background:var(--surface);font-size:var(--t-3);color:var(--text-2)}
+.chips span.on{color:var(--text-1)}
+.plab{display:flex;justify-content:space-between;margin:22px 0 6px;color:var(--text-3);font-size:var(--t-2)}
+.pr{padding:14px 0;display:grid;grid-template-columns:1fr auto;align-items:center}
+.pr b{font-size:var(--t-5);font-weight:600}.pr .s{font-size:var(--t-2);color:var(--text-2);margin-top:4px}.pr .s.late{color:var(--text-2)}
+.pr .a{font-size:var(--t-4);font-weight:700;color:var(--g);margin-top:4px}.pr .a small{font-size:var(--t-1);font-weight:500;margin-left:5px}
+.pr .i{color:var(--text-3)}
+.pr.hide{display:none}
+/* shared bits */
+.amt{font-variant-numeric:tabular-nums;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.amt small{font-size:.42em;font-weight:600;margin-left:6px;letter-spacing:0;text-transform:uppercase}
+.k{display:flex;align-items:center;gap:6px;font-size:var(--t-2);color:var(--text-2)}
+.fact{font-size:var(--t-2);color:var(--text-2);margin-top:4px}
+.fact .late,.late{color:var(--r);font-weight:600}
+.opt{display:none}.opt.on{display:block}
+
+/* S · tinted tiles */
+.s-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.s-t{border-radius:16px;padding:14px 14px 15px;min-height:104px}
+.s-t.g{background:var(--gtint)}.s-t.r{background:var(--rtint)}
+.s-t .amt{font-size:min(var(--t-6),6.4vw);margin-top:6px}.s-t.g .amt,.s-t.g .k .ar{color:var(--g)}.s-t.r .k .ar{color:var(--r)}
+/* 1 · hero + whisper */
+.h1c{background:var(--surface);border-radius:20px;padding:18px 18px 8px}
+.h1c .amt{font-size:2.55rem;color:var(--g);margin-top:4px;line-height:1.1}
+.h1c .row{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;font-size:var(--t-2);font-weight:600}
+.pill.red{background:color-mix(in srgb,var(--r) 13%,transparent);color:var(--r)}
+.pill.grey{background:var(--ground);color:var(--text-2);font-weight:500}
+.whisper{display:flex;align-items:center;gap:8px;margin:14px -10px 0;padding:12px 10px;border-radius:12px;background:var(--ground)}
+.whisper .k{flex:1}.whisper .amt{font-size:var(--t-3);color:var(--text-1)}.whisper .amt.red{color:var(--r)}
+.whisper .i{color:var(--text-3)}
+.whisper .sub{font-size:var(--t-1);color:var(--text-3);font-weight:500;margin-left:6px}
+/* 2 · ink card */
+.ink{position:relative;overflow:hidden;border-radius:22px;padding:18px 18px 16px;background:#16181B;color:#F4F4F2;box-shadow:0 10px 28px -12px #0008}
+:root[data-theme=dark] .ink{background:#F2EFE7;color:#17181A;box-shadow:0 10px 28px -12px #000}
+.ink:after{content:"";position:absolute;right:-60px;top:-70px;width:190px;height:190px;border-radius:50%;border:26px solid currentColor;opacity:.05}
+.ink .top{display:flex;align-items:center;justify-content:space-between;font-size:var(--t-1);letter-spacing:.08em;text-transform:uppercase;opacity:.6}
+.ink .grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px;margin-top:14px;position:relative;z-index:1}
+.ink .k{color:inherit;opacity:.72}
+.ink .amt.big{font-size:min(var(--t-7),8.6vw);line-height:1.1;margin-top:4px;color:#7EE2A2}
+:root[data-theme=dark] .ink .amt.big{color:#16733A}
+.ink .amt.sm{font-size:min(var(--t-5),5.3vw);margin-top:8px}
+.ink .amt.sm.red{color:#FF9C9C}:root[data-theme=dark] .ink .amt.sm.red{color:#B3261E}
+.ink .fact{color:inherit;opacity:.72}.ink .fact .late{color:#FF9C9C;opacity:1}:root[data-theme=dark] .ink .fact .late{color:#B3261E}
+.ink .vr{border-left:1px solid currentColor;opacity:.12}
+/* 3 · tug of war */
+.tug{background:var(--surface);border-radius:20px;padding:16px 16px 16px}
+.tug .ends{display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.tug .ends>.tap{width:auto}.tug .ends>.tap:last-child{text-align:right}
+.tug .amt.l{font-size:min(var(--t-6),6.4vw);color:var(--g);line-height:1.15}.tug .amt.r{font-size:min(var(--t-6),6.4vw);color:var(--text-1);line-height:1.15}.tug .amt.r.red{color:var(--r)}
+.tug .k.rk{justify-content:flex-end}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:12px 0 10px;background:var(--track);gap:3px}
+.bar i{display:block;height:100%}.bar .bg{background:var(--g);border-radius:6px 0 0 6px}.bar .br{background:var(--r);border-radius:0 6px 6px 0}
+.bar .bgl{background:color-mix(in srgb,var(--r) 55%,var(--g))}
+.tug .foot{display:flex;justify-content:space-between;gap:10px}.tug .foot .fact{margin:0}.tug .foot .fact:last-child{text-align:right}
+/* 4 · tiles are the filters */
+.f-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.f-t{border-radius:16px;padding:13px 14px 14px;background:var(--surface);border:2px solid transparent;transition:border-color .15s,background .15s;min-height:100px}
+.f-t .amt{font-size:min(var(--t-6),6.4vw);margin-top:6px;line-height:1.15}.f-t.g .amt{color:var(--g)}.f-t.r .amt.red{color:var(--r)}
+.f-t.on{border-color:var(--text-1);background:var(--ground)}
+.f-t .k .dot{width:8px;height:8px;border-radius:4px;background:currentColor}
+.f-t.g .k .dot{color:var(--g)}.f-t.r .k .dot{color:var(--r)}
+.chips4{display:flex;gap:8px;margin-top:12px}.chips4 span{padding:8px 13px;border-radius:999px;background:var(--surface);font-size:var(--t-2);color:var(--text-2)}
+.hint4{font-size:var(--t-1);color:var(--text-3);margin-top:8px}
+/* 5 · collection ring */
+.ring{background:var(--surface);border-radius:20px;padding:16px}
+.ring .top{display:flex;gap:16px;align-items:center}
+.ring svg.donut{width:96px;height:96px;flex:none;transform:rotate(-90deg)}
+.ring .rt{flex:1;min-width:0}
+.ring .amt{font-size:var(--t-6);color:var(--g);line-height:1.15;margin-top:4px}
+.leg{display:flex;flex-direction:column;gap:3px;margin-top:8px;font-size:var(--t-2);color:var(--text-2)}
+.leg span{display:flex;align-items:center;gap:7px}.leg i{width:8px;height:8px;border-radius:4px;flex:none}
+.leg b{margin-left:auto;font-weight:600;color:var(--text-1);font-variant-numeric:tabular-nums}
+.ring .whisper{margin:14px -6px 0;padding:11px 10px}
+.ring .whisper .amt{font-size:var(--t-3);color:var(--text-1);margin:0}.ring .whisper .amt.red{color:var(--r)}
+.pctr{position:relative;width:96px;height:96px;flex:none}.pctr .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:var(--t-1);color:var(--text-2);line-height:1.2}.pctr .c b{display:block;font-size:var(--t-4);color:var(--r)}
+.pv-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--text-1);color:var(--ground);font-size:13px;padding:9px 14px;border-radius:999px;z-index:99;transition:transform .25s;white-space:nowrap}
+.pv-toast.on{transform:translateX(-50%) translateY(0)}
+.pv-optb{display:none!important}
+/* ════ r3 · E approved for dark (Anvar, 2 Dec). Fixes on every version: NO stroke around the card; the ring smaller and pushed into the top-right corner, clear of the "I owe" figure. Bright mode: four light versions of E. ════ */
+.ink{background:var(--ib);color:var(--if);box-shadow:var(--ish);border:0}
+:root[data-theme=dark] .ink{background:var(--ib);color:var(--if);box-shadow:var(--ish)}
+.ink:after{width:118px;height:118px;right:-52px;top:-60px;border-width:16px;opacity:var(--iring,.05)}
+.ink .amt.big,:root[data-theme=dark] .ink .amt.big{color:var(--ig)}
+.ink .amt.sm.red,:root[data-theme=dark] .ink .amt.sm.red{color:var(--ir)}
+.ink .fact .late,:root[data-theme=dark] .ink .fact .late{color:var(--ir)}
+.ink .top{opacity:1;color:var(--itop)}.ink .k,.ink .fact{opacity:1;color:var(--isub)}
+/* DARK · E Frosted (approved), no stroke */
+:root[data-theme=dark]{--ib:linear-gradient(160deg,#30353c 0%,#262a30 100%);--if:#EEF0F2;--ig:#86DDA4;--ir:#F2A3A0;--ish:0 6px 16px -10px #0009;--iring:.06;--itop:#EEF0F299;--isub:#EEF0F2B8}
+/* BRIGHT 1 · Frosted white: a white card lifted off the page by a soft shadow */
+:root[data-v=l1]:not([data-theme=dark]){--ib:linear-gradient(160deg,#FFFFFF 0%,#F4F5F7 100%);--if:#16181B;--ig:#17733A;--ir:#B3261E;--ish:0 10px 26px -14px #1b222c40,0 2px 6px -2px #1b222c14;--iring:.045;--itop:#16181B8C;--isub:#16181BB3}
+/* BRIGHT 2 · Mist: a cool pale grey, no glare, no shadow needed */
+:root[data-v=l2]:not([data-theme=dark]){--ib:linear-gradient(160deg,#EDEFF2 0%,#E2E5EA 100%);--if:#15171A;--ig:#156B36;--ir:#A8221B;--ish:0 6px 16px -12px #1b222c33;--iring:.06;--itop:#15171A8C;--isub:#15171AB8}
+/* BRIGHT 3 · Mint frost: a whisper of Pulo green */
+:root[data-v=l3]:not([data-theme=dark]){--ib:linear-gradient(160deg,#EDF6F0 0%,#DDEDE3 100%);--if:#13201A;--ig:#136634;--ir:#A8221B;--ish:0 6px 18px -12px #12452833;--iring:.07;--itop:#13201A8C;--isub:#13201AB8}
+/* BRIGHT 4 · Paper: a warm ledger-paper tone */
+:root[data-v=l4]:not([data-theme=dark]){--ib:linear-gradient(160deg,#FCF9F2 0%,#F1EBDD 100%);--if:#1C1A16;--ig:#17693A;--ir:#A8221B;--ish:0 8px 20px -14px #4a3a1a40;--iring:.06;--itop:#1C1A168C;--isub:#1C1A16B8}
+</style>
+</head>
+<body>
+<div class="dstrip">
+  <div class="seg" id="seg-o"><button data-v="l1" class="on">1 White</button><button data-v="l2">2 Mist</button><button data-v="l3">3 Mint</button><button data-v="l4">4 Paper</button></div>
+  <div class="tiny">
+    <div class="seg" id="seg-b"><button data-v="0" class="on">No bills</button><button data-v="2">2 bills</button></div>
+    <div class="seg" id="seg-t"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div>
+    <div class="seg" id="seg-l"><button data-v="en" class="on">EN</button><button data-v="uz">UZ</button></div>
+  </div>
+  <p class="cap" id="cap"></p>
+</div>
+<div class="wrap">
+  <div class="hd"><h1>Teddys</h1><span class="rb"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg></span><span class="rb"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2z"/></svg></span></div>
+
+  <!-- 2 · THE INK CARD -->
+  <div class="opt on" data-o="2"><div class="ink">
+    <div class="top"><span data-t="today">Today's book</span><span>Teddys</span></div>
+    <div class="grid">
+      <button class="tap" data-f="in"><span class="k"><svg class="i ar" viewBox="0 0 24 24"><path d="M17 7L7 17M7 9.5V17h7.5"/></svg><span data-t="owe">They owe me</span></span><div class="amt big">121 270<small>uzs</small></div><div class="fact"><span class="late" data-t="late2">2 overdue</span></div></button>
+      <button class="tap" data-f="out"><span class="k"><svg class="i ar" viewBox="0 0 24 24"><path d="M7 17L17 7M9.5 7H17v7.5"/></svg><span data-t="iowe">I owe</span></span><div class="amt sm" data-io="amt">0<small>uzs</small></div><div class="fact sub" data-io="fact"></div></button>
+    </div>
+  </div></div>
+
+  <div class="sup" id="sup"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h11v9H3zM14 9h4l3 3v3h-7M6.5 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17.5 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"/></svg><span data-t="addsup">Add a supplier</span><svg class="i" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></div>
+  <div class="find"><div>+998&nbsp; 90 123 45 67</div><div></div></div>
+  <div class="chips" id="chips"><span class="on" data-t="all">All</span><span data-t="owesme">Owes me</span><span data-t="iowe">I owe</span><span data-t="overdue">Overdue</span></div>
+  <div class="chips4" id="chips4" style="display:none"><span data-t="overdue">Overdue</span><span data-t="disputed">Disputed</span><span data-t="settled">Settled</span></div>
+  <div class="plab"><span data-t="contacts">Contacts</span><span id="cnt">4</span></div>
+  <div id="list">
+    <div class="pr" data-d="in"><div><b>Zulya</b><div class="s" data-t="outst">Outstanding</div><div class="a">25 000<small>uzs</small></div></div><svg class="i" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></div>
+    <div class="pr" data-d="in"><div><b>Lenovo Phone</b><div class="s" data-t="late10">Overdue · 10 days</div><div class="a">19 600<small>uzs</small></div></div><svg class="i" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></div>
+    <div class="pr" data-d="in"><div><b>Andrew Goota</b><div class="s" data-t="late31">Overdue · 31 days</div><div class="a">31 670<small>uzs</small></div></div><svg class="i" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></div>
+    <div class="pr" data-d="in"><div><b>Madina</b><div class="s" data-t="outst">Outstanding</div><div class="a">45 000<small>uzs</small></div></div><svg class="i" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></div>
+    <div class="pr hide" data-d="out" data-bill="1"><div><b>Test Supplier</b><div class="s" data-t="bill1">Bill · due 12 Dec</div><div class="a" style="color:var(--r)">250 000<small>uzs</small></div></div><svg class="i" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></div>
+  </div>
+</div>
+<div class="pv-toast" id="toast"></div>
+<script src="../tg.js?v=202612021600"></script>
+<script src="../frame.js?v=202612021600"></script>
+<script>
+(function(){
+  var TG=window.Telegram&&window.Telegram.WebApp, inTG=!!(TG&&TG.platform&&TG.platform!=='unknown');
+  function insets(){if(!inTG)return;var a=TG.safeAreaInset||{},c=TG.contentSafeAreaInset||{},r=document.documentElement.style;r.setProperty('--pulo-layout-inset-top',((a.top||0)+(c.top||0))+'px')}
+  if(inTG){try{TG.onEvent('safeAreaChanged',insets);TG.onEvent('contentSafeAreaChanged',insets)}catch(e){}} insets();
+  var $=function(q){return document.querySelector(q)}, all=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+  var st={o:'l1',b:'0',l:'en',f:null};
+  var T={en:{owe:'They owe me',iowe:'I owe',people4:'4 people',late2:'2 overdue',today:"Today's book",hint4:'Tap a total to show only those people. Tap it again for everyone.',late:'late',ontime:'On time',overdue:'Overdue',addsup:'Add a supplier',all:'All',owesme:'Owes me',disputed:'Disputed',settled:'Settled',contacts:'Contacts',outst:'Outstanding',late10:'Overdue · 10 days',late31:'Overdue · 31 days',bill1:'Bill · due 12 Dec',bills:'2 bills · next 12 Dec',bills1:'2 bills'},
+         uz:{owe:'Menga qarzdor',iowe:'Qarzlarim',people4:'4 kişi',late2:'2 tasi muddati ötgan',today:'Bugungi daftaringiz',hint4:'Faqat ularni körish uçun jamini bosing. Hammasi uçun yana bosing.',late:'kecikkan',ontime:'Vaqtida',overdue:'Muddati ötgan',addsup:'Add a supplier',all:'Hammasi',owesme:'Menga qarzdor',disputed:'Eʼtirozli',settled:'Uzilgan',contacts:'Kontaktlar',outst:'Uzilmagan',late10:'Muddati ötgan · 10 kun',late31:'Muddati ötgan · 31 kun',bill1:'Hisob · 12-dek',bills:'2 ta hisob · keyingisi 12-dek',bills1:'2 ta hisob'}};
+  var CAP={l1:'BRIGHT 1 · FROSTED WHITE. A white card lifted off the grey page by a soft shadow. Dark mode = E (approved).',
+    l2:'BRIGHT 2 · MIST. A cool pale grey with near-black figures: no glare in the sun. Dark mode = E (approved).',
+    l3:'BRIGHT 3 · MINT FROST. A whisper of Pulo green behind deep-green figures. Dark mode = E (approved).',
+    l4:'BRIGHT 4 · PAPER. A warm ledger-paper tone, like a good notebook. Dark mode = E (approved).'};
+  function toast(t){var el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(function(){el.classList.remove('on')},2200)}
+  function render(){
+    var L=T[st.l];
+    all('[data-t]').forEach(function(e){var k=e.getAttribute('data-t');if(L[k])e.textContent=L[k]});
+    document.documentElement.setAttribute('data-v',st.o);
+    var bills=st.b==='2';
+    all('[data-io=amt]').forEach(function(e){e.innerHTML=(bills?'250 000':'0')+'<small>uzs</small>';e.classList.toggle('red',bills)});
+    all('[data-io=amt2]').forEach(function(e){e.textContent=(bills?'250 000':'0')+' UZS';e.classList.toggle('red',bills)});
+    all('[data-io=fact]').forEach(function(e){var whisper=e.classList.contains('sub');e.textContent=bills?(whisper?L.bills1:L.bills):''});
+    
+    
+    
+    var n=0; all('#list .pr').forEach(function(r){var d=r.getAttribute('data-d');var show=(d==='out'?bills:true)&&(st.f===null||st.f===d);r.classList.toggle('hide',!show);if(show)n++}); $('#cnt').textContent=n;
+    $('#cap').textContent=CAP[st.o];
+  }
+  window.pick=function(f){ st.f=(st.f===f?null:f); render(); toast(f==='in'?'Shows “Owes me” (as today)':'Shows “I owe” (as today)'); };
+  all('[data-f]').forEach(function(b){ if(b.tagName==='BUTTON') b.addEventListener('click',function(){ pick(b.getAttribute('data-f')); }); });
+  function seg(id,fn){all('#'+id+' button').forEach(function(b){b.onclick=function(){all('#'+id+' button').forEach(function(x){x.classList.toggle('on',x===b)});fn(b.getAttribute('data-v'));}})}
+  seg('seg-o',function(v){st.o=v;st.f=null;render()}); seg('seg-b',function(v){st.b=v;render()}); seg('seg-l',function(v){st.l=v;render()});
+  seg('seg-t',function(v){if(window.PT&&PT.setTheme)PT.setTheme(v);else document.documentElement.setAttribute('data-theme',v)});
+  render();
+})();
+</script>
+</body>
+</html>
