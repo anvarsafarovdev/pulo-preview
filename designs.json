@@ -1,6 +1,13 @@
 {
- "updated": "2026-12-02",
+ "updated": "2 Dec 2026",
  "designs": [
+  {
+   "file": "open-items-r1.html",
+   "title": "DECIDE · Three open items: no due date, plan rows, Which one? (r1)",
+   "rev": "r1",
+   "stamp": "2 Dec 2026",
+   "what": "The three items left open after the sheets review. The dark strip at the top picks the item (1 No due date, 2 Plan rows, 3 Which one?) and the option (A or B). 1: OH-32's debt sheet for a debt with no due date. 2: the plan rows on the person page (your 'next 23 Dec' arrows). 3: MICRO-93's 'Which one?' sheet, opened by + Payment when a person has plans and ordinary debts."
+  },
   {
    "file": "supplier-sheets-r3.html",
    "title": "LOCKED · Supplier: On Pulo and the bill sheet (r3, OH-37)",

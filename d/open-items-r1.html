@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Three open items r1</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612021300">
+<!-- The app's own stylesheet as built on 2 Dec 2026, unedited. -->
+<link rel="stylesheet" href="../appcss/app-sheets-row1.css?v=202612021300">
+<style id="chg">
+/* ════ ONE SHEET (Anvar, 2 Dec: "one combined sheet ... not overwhelming ... Write off and correct the number from the same sheet ...
+   the dominating button still is Record payment ... taller ... all the information in one sheet instead of hidden sub menus").
+   Gone: the ••• menu, the separate History view, the "Close this debt" sheet, the status line with ›.
+   Kept unchanged (Anvar: "these two cards are ok, do not touch"): the Write it off and Replace this record hold sheets. ════ */
+:root{--px-amber:#8A6100;--px-amber-bar:#E0B43C;--px-amber-bg:var(--wait-bg)}
+:root[data-theme="dark"]{--px-amber:#E8C25A;--px-amber-bar:#C9A23A}
+.one-body{display:flex;flex-direction:column;padding-bottom:var(--s2)}
+.one-hero{margin:var(--s1) 0 0}
+.one-sub{margin:4px 0 0;font-size:var(--t-2);color:var(--text-3)}
+.one-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s4)}
+.one-cell{background:var(--ground);border-radius:var(--r-1);padding:10px 12px 11px;display:flex;flex-direction:column;min-width:0}
+.one-cell .k{font-size:var(--t-1);color:var(--text-3);font-weight:600}
+.one-cell .v{font-size:var(--t-4);font-weight:700;color:var(--text-1);margin-top:2px;font-variant-numeric:tabular-nums}
+.one-cell .s{font-size:var(--t-2);color:var(--text-2);margin-top:1px}
+.one-cell.late .v,.one-cell.late .s{color:var(--out)}
+.one-bar{display:flex;height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:8px}
+.one-bar i{display:block;height:100%}.one-bar .in{background:var(--in)}.one-bar .wait{background:var(--px-amber-bar)}
+.one-wait{display:flex;align-items:center;gap:10px;width:100%;margin-top:var(--s2);padding:11px 12px;border:0;border-radius:var(--r-1);
+  background:var(--px-amber-bg);color:var(--text-1);text-align:left;font:inherit;cursor:pointer}
+.one-wait .dot{width:8px;height:8px;border-radius:4px;background:var(--px-amber-bar);flex:none}
+.one-wait .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.one-wait b{font-size:var(--t-3);font-weight:400;color:var(--text-1)}
+.one-wait .tx>.amt{font-size:var(--t-5);font-weight:700;color:var(--px-amber);margin:1px 0 1px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.one-wait .tx>span:not(.amt){font-size:var(--t-2);color:var(--text-2);margin-top:1px}
+.one-wait svg{color:var(--text-3);flex:none}
+.one-lab{margin:var(--s4) 0 2px;font-size:var(--t-2);color:var(--text-3)}
+.one-ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;padding:9px 0}
+
+.one-ev .dot{width:8px;height:8px;border-radius:4px;grid-row:1/span 2}
+.one-ev .dot.in{background:var(--in)}.one-ev .dot.wait{background:var(--px-amber-bar)}
+.one-ev .t{font-size:var(--t-3);color:var(--text-1);grid-column:2;grid-row:1/span 2}
+.one-ev .a{font-size:var(--t-3);font-weight:700;grid-column:3;grid-row:1;text-align:right;font-variant-numeric:tabular-nums}
+.one-ev .a.in{color:var(--in)}.one-ev .a.wait{color:var(--px-amber)}
+.one-ev .d{grid-column:3;grid-row:2;font-size:var(--t-2);color:var(--text-3);text-align:right}
+.one-pay{margin-top:var(--s5)}
+.one-body[hidden]{display:none!important}
+.one-scroll{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) var(--s3)}
+.one-scroll.scrolled{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
+.one-hist{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--tap);margin-top:var(--s3);padding:0;border:0;
+  border:0;background:none;font:inherit;font-size:var(--t-3);color:var(--text-1);cursor:pointer;text-align:left}
+.one-hist svg{color:var(--text-3)}
+.one-ev .t small{display:block;font-size:var(--t-2);color:var(--text-2);margin-top:1px}
+.one-ev{align-items:start}.one-ev .dot{align-self:start;margin-top:7px}
+.one-more{display:flex;align-items:center;justify-content:center;margin-top:var(--s2)}
+.one-more button{flex:1;white-space:nowrap;min-height:var(--tap);border:0;background:none;font:inherit;font-size:var(--t-2);color:var(--text-2);cursor:pointer}
+.one-more .sep{display:none}
+.feel-hold.px-holding .feel-hold-fill{transition:transform .9s linear!important;transform:scaleX(1)!important}
+/* Preview only: options (Telegram ⋯ → Settings, or the Options button outside Telegram). */
+html:not(.pv-opts) .pvbar{display:none}
+.pvbar{position:fixed;z-index:90;left:10px;right:10px;top:calc(var(--pulo-layout-inset-top,0px) + 54px);background:var(--surface);border-radius:14px;padding:10px;box-shadow:0 8px 24px #0003;font-size:13px;color:var(--text-2)}
+.pvbar .row{display:flex;align-items:center;gap:8px;margin:4px 0}
+.pvbar .row span{width:84px;flex:none}
+.pvbar .seg{display:flex;flex:1;background:var(--ground);border-radius:10px;padding:3px;gap:3px}
+.pvbar .seg button{flex:1;border:0;border-radius:8px;padding:8px 4px;background:transparent;font:inherit;color:var(--text-2)}
+.pvbar .seg button.on{background:var(--text-1);color:var(--ground);font-weight:700}
+.pv-toast{position:fixed;left:50%;top:calc(var(--pulo-layout-inset-top,0px) + 14px);transform:translateX(-50%) translateY(-120px);background:var(--text-1);color:var(--ground);font-size:13px;padding:9px 14px;border-radius:999px;z-index:99;transition:transform .25s;white-space:nowrap}
+.pv-toast.on{transform:translateX(-50%) translateY(0)}
+.pv-optb{position:fixed;z-index:95;right:10px;top:10px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--surface);color:var(--text-2);font:600 14px/1 -apple-system,system-ui,sans-serif}
+.fb-back{position:fixed;z-index:95;left:10px;top:10px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--surface);color:var(--text-2);font:600 14px/1 -apple-system,system-ui,sans-serif}
+
+/* ════ OPEN ITEMS r1 (2 Dec): three items left open in the sheets review, each with options. ════ */
+.one-sub2{margin-top:1px}
+.one-more{display:flex;margin-top:var(--s2)} .one-more button{flex:1;min-height:var(--tap);border:0;background:none;font:inherit;font-size:var(--t-2);color:var(--text-2)}
+/* item 1 */
+html[data-o1="a"] .nd-due{display:none}
+html[data-o1="a"] #nd-facts{grid-template-columns:minmax(0,1fr)}
+/* item 2 */
+html[data-o2="a"] .pl-b{display:none}
+html[data-o2="b"] .pl-a{display:none}
+.pl-next{margin-top:1px}
+/* item 3 · A as built (WhichPaymentSheet.css, MICRO-93) */
+html[data-o3="a"] .wq-b, html[data-o3="b"] .wq-a{display:none}
+.wq{padding-bottom:calc(var(--s5) + var(--pulo-layout-inset-bottom,0px))}
+.wq-title{margin:var(--s2) 0 0;font-size:var(--t-4);font-weight:700;color:var(--text-1)}
+.wpa{display:flex;flex-direction:column;margin-top:var(--s4)}
+.wpa-row{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s1);width:100%;min-height:56px;padding:var(--s3) var(--s6) var(--s3) 0;border:0;border-top:1px solid var(--line);background:transparent;font:inherit;text-align:left}
+.wpa-row:first-child{border-top:0}
+.wpa-amt{font-size:var(--t-3);font-weight:700;color:var(--in)}
+.wpa-line{font-size:var(--t-2);line-height:1.4;color:var(--text-2)}
+.wpa-wait{display:flex;align-items:center;gap:6px;font-size:var(--t-2);font-weight:600;color:var(--text-1)}
+.wpa-wait svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.wpa-go{position:absolute;top:50%;right:0;transform:translateY(-50%);color:var(--text-3)}
+/* item 3 · B restyled in the one-sheet language: plates, amount on its own row, no lines */
+.wq-note{margin:4px 0 0;font-size:var(--t-2);color:var(--text-2)}
+.wpb{display:flex;flex-direction:column;gap:var(--s2);margin-top:var(--s4)}
+.wpb-row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 12px;border:0;border-radius:var(--r-1);background:var(--ground);font:inherit;text-align:left;color:var(--text-1)}
+.wpb-row .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.wpb-row .k{font-size:var(--t-2);color:var(--text-2);font-weight:600}
+.wpb-row .amt{font-size:var(--t-5);font-weight:700;color:var(--in);margin-top:1px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.wpb-row .amt i{font-style:normal;font-size:var(--t-1);font-weight:600;margin-left:4px}
+.wpb-row .s{font-size:var(--t-2);color:var(--text-2);margin-top:1px}
+.wpb-row .w{display:flex;align-items:center;gap:7px;font-size:var(--t-2);color:var(--px-amber);font-weight:600;margin-top:2px}
+.wpb-row .w .dot{width:8px;height:8px;border-radius:4px;background:var(--px-amber-bar);flex:none}
+.wpb-row>svg{color:var(--text-3);flex:none}
+/* the decision strip (Preview only, always visible) */
+.pulo-app{padding-top:calc(var(--pulo-layout-inset-top,0px) + 126px)!important;box-sizing:border-box}
+.dstrip{position:fixed;z-index:120;left:0;right:0;top:0;padding:calc(var(--pulo-layout-inset-top,0px) + 8px) 10px 8px;background:#1d1d1f;color:#fff;font-family:-apple-system,system-ui,sans-serif}
+.dstrip .seg{display:flex;gap:4px;background:#ffffff1f;border-radius:10px;padding:3px}
+.dstrip .seg button{flex:1;border:0;border-radius:8px;padding:7px 2px;background:transparent;color:#fffc;font:600 12.5px/1.15 -apple-system,system-ui,sans-serif}
+.dstrip .seg button.on{background:#fff;color:#111}
+.dstrip .seg+.seg{margin-top:5px}
+.dstrip .cap{margin:6px 2px 0;font-size:12px;line-height:1.3;color:#fffd;min-height:31px}
+.feel-sheet-layer{top:0}
+.pv-optb{display:none!important}
+</style>
+</head>
+<body>
+<div class="dstrip">
+  <div class="seg" id="seg-item"><button data-v="1" class="on">1 · No due date</button><button data-v="2">2 · Plan rows</button><button data-v="3">3 · Which one?</button></div>
+  <div class="seg" id="seg-opt"><button data-v="a" class="on">A</button><button data-v="b">B</button></div>
+  <p class="cap" id="cap"></p>
+</div>
+<div id="root">
+<div class="pulo-app" style="height:100%">
+<div class="pp-screen redrawn">
+  <header class="pp-head"><div class="pp-namerow"><p class="pp-name cf">Test Plan Customer</p></div>
+  <p class="pp-sub"><span class="pp-num">+998 99 000 71 14</span><span class="pp-x-state">Not on Pulo</span></p></header>
+  <div class="pp-pane"><section class="pp-card"><div class="pp-c-top"><p class="pp-c-lab">They owe me</p></div><div class="pp-amt in"><span class="v cf">1 900 000</span><span class="c">UZS</span></div></section>
+  <div class="pp-lab"><span>Debts</span></div><div class="pp-list">
+  <button type="button" class="feel-press pp-debt" id="pg-debt"><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">400 000</span> <span class="c">UZS</span></span></span><span class="pp-d-date">23 Nov</span><svg class="i xs pp-d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+  <button type="button" class="feel-press pp-debt pp-plan pg-plan" id="pl1"><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">1 200 000</span> <span class="c">UZS</span></span></span><span class="pp-d-date pl-a">Installments · 3 × 400 000 · next 23 Dec</span><span class="pp-d-date pl-b">Installments · 3 × 400 000</span><span class="pp-d-date pl-b pl-next">Next 23 Dec</span><svg class="i xs pp-d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+  <button type="button" class="feel-press pp-debt pp-plan pg-plan" id="pl2"><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">300 000</span> <span class="c">UZS</span></span></span><span class="pp-d-date pl-a">Installments · 3 × 100 000 · next 25 Dec</span><span class="pp-d-date pl-b">Installments · 3 × 100 000</span><span class="pp-d-date pl-b pl-next">Next 25 Dec</span><svg class="i xs pp-d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+  </div></div>
+  <div class="pp-acts"><button type="button" class="pp-pay" id="pg-pay">+ Payment</button><button type="button" class="pp-new" id="pg-new">+ Debt</button></div>
+</div>
+<div class="feel-sheet-layer" style="--feel-sheet-layer-top:0px">
+<button type="button" class="feel-scrim" id="scrim" aria-label="Close"></button>
+
+<!-- ITEM 1 · OH-32 debt sheet for a debt with NO due date -->
+<div role="dialog" aria-label="Debt" class="feel-sheet tall ds one" id="sh-debt" data-tall="true" style="--feel-sheet-kb:0px">
+  <div class="feel-sheet-grab"></div>
+  <div class="feel-sheet-body"><div class="one-body">
+    <div class="dpg-amt dpg-in one-hero"><span class="v">400 000</span><span class="c">UZS</span></div>
+    <p class="one-sub">23 Nov 2026</p>
+    <p class="one-sub one-sub2">Test Second Store</p>
+    <div class="one-facts" id="nd-facts">
+      <div class="one-cell nd-due"><span class="k">Due</span><span class="v">Not set</span><span class="s">no due date</span></div>
+      <div class="one-cell"><span class="k">Collected</span><span class="v">0</span><span class="s">of 400 000</span><span class="one-bar"><i class="in" style="width:0%"></i></span></div>
+    </div>
+    <button type="button" class="one-hist" data-done="Opens History inside the sheet (OH-32 B)"><span>History</span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+    <button type="button" class="dd-pay ds-pay one-pay" data-done="Opens Record payment (unchanged)"><svg class="i sm" viewBox="0 0 24 24"><path d="M4 7.4a2 2 0 012-2h11.6a2 2 0 012 2v9.2a2 2 0 01-2 2H6a2 2 0 01-2-2z"></path><path d="M15.6 12h.15"></path></svg>Record payment</button>
+    <div class="one-more"><button type="button" data-done="Opens Write it off (unchanged)">Write it off</button><button type="button" data-done="Opens Replace this record (unchanged)">Correct amount</button></div>
+  </div></div>
+</div>
+
+<!-- ITEM 3 · "Which one?" (MICRO-93), A = as built, B = restyled -->
+<div role="dialog" aria-label="Which one?" class="feel-sheet dd-sheet wq" id="sh-which">
+  <div class="feel-sheet-grab"></div>
+  <div class="wq-a">
+    <h3 class="wq-title">Which one?</h3>
+    <div class="wpa">
+      <button type="button" class="wpa-row" data-done="Opens Confirm for Gulnora's 50 000 (a payment already waits here)"><span class="wpa-amt">400 000 UZS</span><span class="wpa-line">Ordinary debts</span><span class="wpa-wait"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.6V12l3 1.8"/></svg>50 000 paid · needs your OK</span><svg class="i xs wpa-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+      <button type="button" class="wpa-row" data-done="Opens Record payment for this plan"><span class="wpa-amt">1 200 000 UZS</span><span class="wpa-line">Installments · 3 × 400 000 · next 23 Dec</span><svg class="i xs wpa-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+      <button type="button" class="wpa-row" data-done="Opens Record payment for this plan"><span class="wpa-amt">300 000 UZS</span><span class="wpa-line">Installments · 3 × 100 000 · next 25 Dec</span><svg class="i xs wpa-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+    </div>
+  </div>
+  <div class="wq-b">
+    <h3 class="wq-title">Which is this payment for?</h3>
+    <p class="wq-note">Each plan is paid on its own, apart from the ordinary debts.</p>
+    <div class="wpb">
+      <button type="button" class="wpb-row" data-done="Opens Confirm for Gulnora's 50 000 (a payment already waits here)"><span class="tx"><span class="k">Ordinary debts</span><span class="amt">400 000 <i>UZS</i></span><span class="w"><span class="dot"></span>Gulnora paid 50 000</span><span class="s">needs your OK</span></span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+      <button type="button" class="wpb-row" data-done="Opens Record payment for this plan"><span class="tx"><span class="k">Plan · 3 × 400 000</span><span class="amt">1 200 000 <i>UZS</i></span><span class="s">Next 23 Dec</span></span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+      <button type="button" class="wpb-row" data-done="Opens Record payment for this plan"><span class="tx"><span class="k">Plan · 3 × 100 000</span><span class="amt">300 000 <i>UZS</i></span><span class="s">Next 25 Dec</span></span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="pv-toast" id="toast"></div>
+<script src="../tg.js?v=202612021700"></script>
+<script src="../frame.js?v=202612021700"></script>
+<script>
+(function(){
+  var TG=window.Telegram&&window.Telegram.WebApp, inTG=!!(TG&&TG.platform&&TG.platform!=='unknown');
+  function insets(){if(!inTG)return;var a=TG.safeAreaInset||{},c=TG.contentSafeAreaInset||{},r=document.documentElement.style;
+    r.setProperty('--pulo-layout-inset-top',((a.top||0)+(c.top||0))+'px');r.setProperty('--pulo-layout-inset-bottom',((a.bottom||0)+(c.bottom||0))+'px');
+    if(TG.viewportStableHeight)r.setProperty('--pulo-viewport-height',TG.viewportStableHeight+'px')}
+  if(inTG){try{TG.onEvent('safeAreaChanged',insets);TG.onEvent('contentSafeAreaChanged',insets);TG.onEvent('viewportChanged',insets);TG.onEvent('fullscreenChanged',insets)}catch(e){}}
+  window.addEventListener('load',insets); insets();
+  var $=function(id){return document.getElementById(id)}, all=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+  var PT=window.PT||{pushBack:function(){},popBack:function(){},haptic:function(){}};
+  var H=document.documentElement, scrim=$('scrim'), cur=null, stack=[], item='1', opt={'1':'a','2':'a','3':'a'};
+  var CAP={
+    '1a':'1 · A — Proposed in OH-32: with no due date the Due cell goes and Collected takes the full width.',
+    '1b':'1 · B — The Due cell stays and says “Not set”, so every debt sheet has the same shape.',
+    '2a':'2 · A — Today: “next 23 Dec” at the end of the plan’s line.',
+    '2b':'2 · B — My reading of your arrows: “Next 23 Dec” on its own line, at the left, like a debt’s date.',
+    '3a':'3 · A — As MICRO-93 built it: shown when a person has plans and ordinary debts and you tap “+ Payment”.',
+    '3b':'3 · B — Restyled like the locked sheets: plates, amount on its own row, no lines, one line saying why it asks.'};
+  function show(id){ all('.feel-sheet').forEach(function(s){ s.classList.toggle('open', s.id===id); }); scrim.classList.toggle('open', !!id); cur=id; }
+  function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('on')},2300); }
+  function open(id){ if(cur===id) return; closeAll(); var fn=function(){ back(); }; stack.push({id:id,fn:fn}); PT.pushBack(fn); show(id); }
+  function back(){ var top=stack.pop(); if(top) PT.popBack(top.fn); show(null); }
+  function closeAll(){ while(stack.length){ var t=stack.pop(); PT.popBack(t.fn); } show(null); }
+  function apply(){ H.setAttribute('data-o1',opt['1']); H.setAttribute('data-o2',opt['2']); H.setAttribute('data-o3',opt['3']);
+    all('#seg-item button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===item); });
+    all('#seg-opt button').forEach(function(b){ var v=b.getAttribute('data-v'); b.classList.toggle('on', v===opt[item]); b.style.display=(item!=='x'&&CAP[item+v])?'':'none'; });
+    $('cap').textContent=CAP[item+opt[item]]; }
+  function goItem(i){ item=i; apply(); if(i==='1') open('sh-debt'); else if(i==='3') open('sh-which'); else closeAll(); }
+  all('#seg-item button').forEach(function(b){ b.onclick=function(){ goItem(b.getAttribute('data-v')); }; });
+  all('#seg-opt button').forEach(function(b){ b.onclick=function(){ opt[item]=b.getAttribute('data-v'); apply(); PT.haptic&&PT.haptic(); }; });
+  $('pg-debt').onclick=function(){ item='1'; apply(); open('sh-debt'); };
+  $('pg-pay').onclick=function(){ item='3'; apply(); open('sh-which'); };
+  all('.pg-plan').forEach(function(b){ b.onclick=function(){ toast('Opens the plan sheet (OH-33, locked)'); }; });
+  $('pg-new').onclick=function(){ toast('Opens Record a debt (unchanged)'); };
+  all('[data-done]').forEach(function(b){ b.onclick=function(){ toast(b.getAttribute('data-done')); }; });
+  scrim.onclick=closeAll;
+  apply();
+})();
+</script>
+</body>
+</html>
