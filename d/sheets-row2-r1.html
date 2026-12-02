@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Sheets row 2 r1</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612021300">
+<!-- The app's own stylesheet as built on 2 Dec 2026, unedited. -->
+<link rel="stylesheet" href="../appcss/app-sheets-row1.css?v=202612021300">
+<style id="chg">
+/* ════ ROW 2 (Anvar's marks of 2 Dec), drawn in the language of OH-32 (the one debt sheet).
+   2.1 Installment plan as one sheet: the amount left on top (usual size and colour), "N × amount · monthly · store",
+       cells Next and Paid, "Installments ›" (the schedule and history inside the same sheet), "Record <next>" main,
+       "Cancel the plan" quiet. The title "<name>'s installments" and the ••• menu go.
+   2.2 "Close this plan" (a menu with one choice) is no longer needed: "Cancel the plan" opens 2.3 directly.
+       The short rule Anvar asked for on 2.2 moves into 2.3.
+   2.3 Cancel the plan (hold): the amount centred in the usual number style; "This amount becomes an ordinary debt.";
+       one short rule; Hold to cancel / Keep it.
+   2.4 / 2.5 Confirm and Dispute borrow OH-32: "<name> paid", the amount, the date line, two facts, the button.
+   2.6 Change the number: no change asked; not drawn here. ════ */
+:root{--px-amber:#8A6100;--px-amber-bar:#E0B43C}
+:root[data-theme="dark"]{--px-amber:#E8C25A;--px-amber-bar:#C9A23A}
+.one-body{display:flex;flex-direction:column;padding-bottom:var(--s2)}
+.one-body[hidden],.ap-screen[hidden],.pp-screen[hidden]{display:none!important}
+.one-hero{margin:var(--s1) 0 0}
+.one-sub{margin:4px 0 0;font-size:var(--t-2);color:var(--text-3)}
+.one-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s4)}
+.one-facts1{grid-template-columns:minmax(0,1fr)}
+.one-cell{background:var(--ground);border-radius:var(--r-1);padding:10px 12px 11px;display:flex;flex-direction:column;min-width:0}
+.one-cell .k{font-size:var(--t-1);color:var(--text-3);font-weight:600}
+.one-cell .v{font-size:var(--t-4);font-weight:700;color:var(--text-1);margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.one-cell .v.in{color:var(--in)}
+.one-cell .s{font-size:var(--t-2);color:var(--text-2);margin-top:1px}
+.one-bar{display:flex;height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:8px}
+.one-bar i{display:block;height:100%}.one-bar .in{background:var(--in)}
+.one-hist{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--tap);margin-top:var(--s3);padding:0;border:0;background:none;font:inherit;font-size:var(--t-3);color:var(--text-1);cursor:pointer;text-align:left}
+.one-hist svg{color:var(--text-3)}
+.one-ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;padding:9px 0}
+.one-ev .dot{width:8px;height:8px;border-radius:4px;grid-row:1/span 2;margin-top:7px}
+.one-ev .dot.in{background:var(--in)}
+.one-ev .t{font-size:var(--t-3);color:var(--text-1);grid-column:2;grid-row:1/span 2}
+.one-ev .t small{display:block;font-size:var(--t-2);color:var(--text-2);margin-top:1px}
+.one-ev .a{font-size:var(--t-3);font-weight:700;grid-column:3;grid-row:1;text-align:right;font-variant-numeric:tabular-nums}
+.one-ev .a.in{color:var(--in)}
+.one-ev .d{grid-column:3;grid-row:2;font-size:var(--t-2);color:var(--text-3);text-align:right}
+.one-scroll{overflow-y:auto;overscroll-behavior:contain;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) var(--s3)}
+.one-scroll.scrolled{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
+.one-pay{margin-top:var(--s5)}
+.one-more{display:flex;justify-content:center;margin-top:var(--s2)}
+.one-more button{flex:1;min-height:var(--tap);border:0;background:none;font:inherit;font-size:var(--t-2);color:var(--text-2);cursor:pointer;white-space:nowrap}
+/* 2.3 */
+.hold-c .hc-title{text-align:center;margin:var(--s2) 0 0}
+.hc-amt{display:flex;justify-content:center;align-items:baseline;gap:6px;margin:var(--s2) 0 0}
+.hc-amt .v{font-size:var(--t-7);font-weight:700;letter-spacing:-.02em;color:var(--in)}
+.hc-amt .c{font-size:var(--t-1);font-weight:600;color:var(--in);text-transform:uppercase}
+.hc-line{text-align:center;margin:var(--s2) 0 0;font-size:var(--t-3);color:var(--text-1)}
+.hc-rule{text-align:center;margin:4px 0 var(--s4);font-size:var(--t-2);color:var(--text-2)}
+/* 2.4 / 2.5 */
+.ap1{padding-bottom:calc(var(--s3) + var(--pulo-layout-inset-bottom,0px))}
+.ap1-who{margin:var(--s2) 0 0;font-size:var(--t-3);color:var(--text-1)}
+.ap1-amt{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.ap1-amt .v{font-size:var(--t-7);font-weight:700;letter-spacing:-.02em;color:var(--px-amber)}
+.ap1-amt .c{font-size:var(--t-1);font-weight:600;color:var(--px-amber);text-transform:uppercase}
+.ap1 .one-pay{width:100%}
+.ap1-bad{background:var(--out)!important;color:#fff!important}
+.ap-card-gap{height:12px}
+.feel-hold.px-holding .feel-hold-fill{transition:transform .9s linear!important;transform:scaleX(1)!important}
+/* Preview only: options (Telegram ⋯ → Settings, or the Options button outside Telegram). */
+html:not(.pv-opts) .pvbar{display:none}
+.pvbar{position:fixed;z-index:90;left:10px;right:10px;top:calc(var(--pulo-layout-inset-top,0px) + 54px);background:var(--surface);border-radius:14px;padding:10px;box-shadow:0 8px 24px #0003;font-size:13px;color:var(--text-2)}
+.pvbar .row{display:flex;align-items:center;gap:8px;margin:4px 0}
+.pvbar .row span{width:84px;flex:none}
+.pvbar .seg{display:flex;flex:1;background:var(--ground);border-radius:10px;padding:3px;gap:3px}
+.pvbar .seg button{flex:1;border:0;border-radius:8px;padding:8px 4px;background:transparent;font:inherit;color:var(--text-2)}
+.pvbar .seg button.on{background:var(--text-1);color:var(--ground);font-weight:700}
+.pv-toast{position:fixed;left:50%;top:calc(var(--pulo-layout-inset-top,0px) + 14px);transform:translateX(-50%) translateY(-120px);background:var(--text-1);color:var(--ground);font-size:13px;padding:9px 14px;border-radius:999px;z-index:99;transition:transform .25s;white-space:nowrap}
+.pv-toast.on{transform:translateX(-50%) translateY(0)}
+.pv-optb{position:fixed;z-index:95;right:10px;top:10px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--surface);color:var(--text-2);font:600 14px/1 -apple-system,system-ui,sans-serif}
+.fb-back{position:fixed;z-index:95;left:10px;top:10px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--surface);color:var(--text-2);font:600 14px/1 -apple-system,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="root">
+<div class="pulo-app" style="height:100%">
+<div class="pp-screen redrawn" id="scr-plan">
+  <header class="pp-head"><div class="pp-namerow"><p class="pp-name cf">Test Plan Customer</p></div>
+  <p class="pp-sub"><span class="pp-num">+998 99 000 71 14</span><span class="pp-x-state">Not on Pulo</span></p></header>
+  <div class="pp-pane"><section class="pp-card"><div class="pp-c-top"><p class="pp-c-lab">They owe me</p></div><div class="pp-amt in"><span class="v cf">2 500 000</span><span class="c">UZS</span></div></section>
+  <div class="pp-lab"><span>Debts</span></div><div class="pp-list">
+  <button type="button" class="feel-press pp-debt pp-plan pg-plan"><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">1 200 000</span> <span class="c">UZS</span></span></span><span class="pp-d-date">Installments · 3 × 400 000 · next 23 Dec</span><svg class="i xs pp-d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button><button type="button" class="feel-press pp-debt pp-plan pg-plan"><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">300 000</span> <span class="c">UZS</span></span></span><span class="pp-d-date">Installments · 3 × 100 000 · next 25 Dec</span><svg class="i xs pp-d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button><button type="button" class="feel-press pp-debt pp-plan pg-plan"><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">1 000 000</span> <span class="c">UZS</span></span></span><span class="pp-d-date">Installments · 6 × 166 666 · next 25 Dec</span><svg class="i xs pp-d-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+  </div></div>
+  <div class="pp-acts"><button type="button" class="pp-pay">+ Payment</button><button type="button" class="pp-new">+ Debt</button></div>
+</div><div class="ap-screen" id="scr-upd" hidden><header class="ap-appbar"><h1 class="ap-title">Updates</h1></header><div class="ap-body">
+ <div class="ap-card" data-tone="loud" data-dir="in"><p class="ap-kind"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"></circle><path d="M4.8 20.2a7.2 7.2 0 0114.4 0"></path></svg><span class="ap-kind-word">Asks you to record</span><span class="ap-when">5 days ago</span></p><p class="ap-name">Gulnora</p><p class="ap-amt"><span class="ap-fig">12 000</span> <span class="ap-cur">UZS</span></p><div class="ap-acts"><button type="button" class="feel-press ap-yes" ><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12.6l5 5 9.8-11"></path></svg>Approve</button><button type="button" class="feel-press ap-no" >Decline</button></div></div>
+ <div class="ap-card-gap"></div>
+ <div class="ap-card" data-tone="loud" data-dir="in"><p class="ap-kind"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"></circle><path d="M4.8 20.2a7.2 7.2 0 0114.4 0"></path></svg><span class="ap-kind-word">Says they paid</span><span class="ap-when">5 days ago</span></p><p class="ap-name">Gulnora</p><p class="ap-amt"><span class="ap-fig">50 000</span> <span class="ap-cur">UZS</span></p><p class="ap-after">Then they owe 350 000 UZS</p><div class="ap-acts"><button type="button" class="feel-press ap-yes" data-act="yes"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12.6l5 5 9.8-11"></path></svg>Confirm</button><button type="button" class="feel-press ap-no" data-act="no">Dispute</button></div></div>
+ <div class="ap-card-gap"></div>
+ <div class="ap-card" data-tone="loud" data-dir="out"><p class="ap-kind"><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.4" r="3.6"></circle><path d="M4.8 20.2a7.2 7.2 0 0114.4 0"></path></svg><span class="ap-kind-word">Sent you a bill</span><span class="ap-when">9 days ago</span></p><p class="ap-name">Test Supplier</p><p class="ap-amt"><span class="ap-fig">120 000</span> <span class="ap-cur">UZS</span></p><div class="ap-acts"><button type="button" class="feel-press ap-yes" ><svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 12.6l5 5 9.8-11"></path></svg>Approve</button><button type="button" class="feel-press ap-no" >Dispute</button></div></div>
+</div></div>
+<div class="feel-sheet-layer" style="--feel-sheet-layer-top:0px">
+<button type="button" class="feel-scrim" id="scrim" aria-label="Close"></button>
+
+<!-- 2.1 plan, as one sheet -->
+<div role="dialog" class="feel-sheet tall ds one" id="sh-plan" data-tall="true" style="--feel-sheet-kb:0px">
+  <div class="feel-sheet-grab"></div>
+  <div class="feel-sheet-body">
+  <div class="one-body" id="v-main">
+    <div class="dpg-amt dpg-in one-hero"><span class="v">1 200 000</span><span class="c">UZS</span></div>
+    <p class="one-sub">3 × 400 000 · monthly · Test Second Store</p>
+    <div class="one-facts">
+      <div class="one-cell"><span class="k">Next</span><span class="v">23 Dec</span><span class="s">#1 · 400 000</span></div>
+      <div class="one-cell"><span class="k">Paid</span><span class="v">0 of 3</span><span class="s">0 of 1 200 000</span><span class="one-bar"><i class="in" style="width:0%"></i></span></div>
+    </div>
+    <button type="button" class="one-hist" id="b-hist"><span>Installments</span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+    <button type="button" class="dd-pay ds-pay one-pay" id="b-rec"><svg class="i sm" viewBox="0 0 24 24"><path d="M4 7.4a2 2 0 012-2h11.6a2 2 0 012 2v9.2a2 2 0 01-2 2H6a2 2 0 01-2-2z"></path><path d="M15.6 12h.15"></path></svg>Record 400 000</button>
+    <div class="one-more"><button type="button" id="b-cancel">Cancel the plan</button></div>
+  </div>
+  <div class="one-body" id="v-hist" hidden>
+    <div class="ds-head"><button type="button" class="ds-back" id="b-hback" aria-label="Back"><svg class="i sm" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button><h3 class="ds-title">Installments</h3></div>
+    <div class="dpg-amt dpg-in" style="margin-top:var(--s3)"><span class="v" data-fit="t-6">1 200 000</span><span class="c">UZS</span></div>
+    <p class="one-sub">3 × 400 000 · monthly</p>
+    <p class="one-sub" style="margin-bottom:var(--s3)">Test Second Store</p>
+    <div class="one-scroll" id="h-list">
+      <div class="one-ev"><span class="dot" style="background:var(--text-1)"></span><span class="t">#1 · next<small>23 Dec</small></span><span class="a">400 000</span><span class="d">due</span></div>
+      <div class="one-ev"><span class="dot" style="background:var(--track)"></span><span class="t">#2<small>23 Jan</small></span><span class="a">400 000</span><span class="d">due</span></div>
+      <div class="one-ev"><span class="dot" style="background:var(--track)"></span><span class="t">#3<small>23 Feb</small></span><span class="a">400 000</span><span class="d">due</span></div>
+      <div class="one-ev"><span class="dot in"></span><span class="t">Plan recorded<small>Test Second Store</small></span><span class="a in">1 200 000</span><span class="d">23 Nov</span></div>
+    </div>
+  </div>
+  </div>
+</div>
+
+<!-- 2.3 cancel the plan (hold), reached straight from the sheet -->
+<div role="dialog" class="feel-sheet dd-sheet hold-c" id="sh-hold">
+  <div class="feel-sheet-grab"></div>
+  <h3 class="hc-title">Cancel the plan?</h3>
+  <div class="hc-amt"><span class="v">1 200 000</span><span class="c">UZS</span></div>
+  <p class="hc-line">This amount becomes an ordinary debt.</p>
+  <p class="hc-rule">Payments already made stay in its history.</p>
+  <div class="dd-go"><button type="button" class="feel-hold dd-confirm px-hold"><span class="feel-hold-fill"></span><span class="feel-hold-label">Hold to cancel</span></button><button type="button" class="dd-cancel" data-back>Keep it</button></div>
+</div>
+
+<!-- 2.4 confirm payment -->
+<div role="dialog" class="feel-sheet one ap1" id="sh-conf">
+  <div class="feel-sheet-grab"></div>
+  <p class="ap1-who">Gulnora paid</p>
+  <div class="ap1-amt"><span class="v">50 000</span><span class="c">UZS</span></div>
+  <p class="one-sub">27 Nov · debt of 23 Nov · Test Second Store</p>
+  <div class="one-facts">
+    <div class="one-cell"><span class="k">They owe now</span><span class="v">400 000</span></div>
+    <div class="one-cell"><span class="k">After you confirm</span><span class="v in">350 000</span></div>
+  </div>
+  <button type="button" class="dd-pay one-pay" data-done="Preview: nothing was confirmed">Confirm</button>
+  <div class="one-more"><button type="button" data-back>Not now</button></div>
+</div>
+
+<!-- 2.5 dispute payment -->
+<div role="dialog" class="feel-sheet one ap1" id="sh-disp">
+  <div class="feel-sheet-grab"></div>
+  <p class="ap1-who">Gulnora paid</p>
+  <div class="ap1-amt"><span class="v">50 000</span><span class="c">UZS</span></div>
+  <p class="one-sub">27 Nov · debt of 23 Nov · Test Second Store</p>
+  <div class="one-facts one-facts1">
+    <div class="one-cell"><span class="k">If you dispute, they still owe</span><span class="v">400 000</span><span class="s">Gulnora is asked to contact you.</span></div>
+  </div>
+  <button type="button" class="dd-pay one-pay ap1-bad" data-done="Preview: nothing was disputed">Dispute</button>
+  <div class="one-more"><button type="button" data-back>Not now</button></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pv-toast" id="toast"></div>
+<div class="pvbar">
+  <div class="row"><span>Screen</span><div class="seg" id="seg-scr"><button data-v="plan" class="on">Plan</button><button data-v="upd">Updates</button></div></div>
+  <div class="row"><span>Theme</span><div class="seg" id="seg-theme"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div></div>
+</div>
+<script src="../tg.js?v=202612021400"></script>
+<script src="../frame.js?v=202612021400"></script>
+<script>
+(function(){
+  var TG=window.Telegram&&window.Telegram.WebApp, inTG=!!(TG&&TG.platform&&TG.platform!=='unknown');
+  function insets(){if(!inTG)return;var a=TG.safeAreaInset||{},c=TG.contentSafeAreaInset||{},r=document.documentElement.style;
+    r.setProperty('--pulo-layout-inset-top',((a.top||0)+(c.top||0))+'px');r.setProperty('--pulo-layout-inset-bottom',((a.bottom||0)+(c.bottom||0))+'px');
+    if(TG.viewportStableHeight)r.setProperty('--pulo-viewport-height',TG.viewportStableHeight+'px')}
+  if(inTG){try{TG.onEvent('safeAreaChanged',insets);TG.onEvent('contentSafeAreaChanged',insets);TG.onEvent('viewportChanged',insets);TG.onEvent('fullscreenChanged',insets)}catch(e){}}
+  window.addEventListener('load',insets); insets();
+  var $=function(id){return document.getElementById(id)}, all=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+  var PT=window.PT||{pushBack:function(){},popBack:function(){},haptic:function(){}};
+  var scrim=$('scrim'), sheets=['sh-plan','sh-hold','sh-conf','sh-disp'], cur=null, stack=[];
+  function hist(on){ var sh=$('sh-plan'), L=$('h-list');
+    if(on){ sh.style.height=sh.offsetHeight+'px'; $('v-main').hidden=true; $('v-hist').hidden=false; L.scrollTop=0;
+      var room=sh.getBoundingClientRect().bottom-L.getBoundingClientRect().top-12; L.style.maxHeight=Math.max(120,room)+'px'; }
+    else { sh.style.height=''; L.style.maxHeight=''; $('v-main').hidden=false; $('v-hist').hidden=true; } }
+  function show(id){ if(id!=='sh-plan') hist(false); sheets.forEach(function(s){ $(s).classList.toggle('open', s===id); }); scrim.classList.toggle('open', !!id); cur=id; }
+  function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('on')},1900); }
+  function open(id){ var fn=function(){ back(); }; stack.push({id:id,fn:fn}); PT.pushBack(fn); show(id); }
+  function back(){ if(cur==='sh-plan' && !$('v-hist').hidden){ hist(false); return; } var top=stack.pop(); if(top) PT.popBack(top.fn); var prev=stack[stack.length-1]; show(prev?prev.id:null); }
+  function closeAll(){ while(stack.length){ var t=stack.pop(); PT.popBack(t.fn); } show(null); }
+  all('.pg-plan').forEach(function(b,i){ b.onclick=function(){ if(i){ toast('Same sheet, other plan'); } PT.haptic('light'); open('sh-plan'); }; });
+  all('.pp-pay,.pp-new').forEach(function(b){ b.onclick=function(){ toast('Not part of this row'); }; });
+  $('b-hist').onclick=function(){ hist(true); };
+  $('b-hback').onclick=function(){ hist(false); };
+  $('h-list').addEventListener('scroll',function(){ this.classList.toggle('scrolled', this.scrollTop>2); });
+  $('b-rec').onclick=function(){ toast("Opens today's payment step (unchanged)"); };
+  $('b-cancel').onclick=function(){ open('sh-hold'); };
+  all('[data-act="yes"]').forEach(function(b){ b.onclick=function(){ open(b.classList.contains('ap-yes')?'sh-conf':'sh-disp'); }; });
+  all('[data-act="no"]').forEach(function(b){ b.onclick=function(){ open('sh-disp'); }; });
+  all('.ap-card .ap-yes:not([data-act]),.ap-card .ap-no:not([data-act])').forEach(function(b){ b.onclick=function(){ toast('Not part of this row'); }; });
+  all('[data-back]').forEach(function(b){ b.onclick=back; });
+  all('[data-done]').forEach(function(b){ b.onclick=function(){ closeAll(); toast(b.getAttribute('data-done')); }; });
+  scrim.onclick=closeAll;
+  all('.px-hold').forEach(function(b){ var t;
+    function start(e){ e.preventDefault(); b.classList.add('px-holding'); PT.haptic('light'); t=setTimeout(function(){ b.classList.remove('px-holding'); PT.haptic('success'); closeAll(); toast('Preview: nothing was changed'); },900); }
+    function stop(){ clearTimeout(t); b.classList.remove('px-holding'); }
+    b.addEventListener('pointerdown',start); b.addEventListener('pointerup',stop); b.addEventListener('pointerleave',stop); b.addEventListener('pointercancel',stop); });
+  function seg(id,fn){ all('#'+id+' button').forEach(function(b){ b.onclick=function(){ all('#'+id+' button').forEach(function(x){x.classList.toggle('on',x===b)}); fn(b.getAttribute('data-v')); }; }); }
+  seg('seg-scr',function(v){ closeAll(); $('scr-plan').hidden=v!=='plan'; $('scr-upd').hidden=v!=='upd'; });
+  seg('seg-theme',function(v){ if(window.PT&&PT.setTheme) PT.setTheme(v); else document.documentElement.setAttribute('data-theme',v); });
+  var th=document.documentElement.getAttribute('data-theme'); all('#seg-theme button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===th)});
+  if(/[?&]s=upd/.test(location.search)){ $('scr-plan').hidden=true; $('scr-upd').hidden=false; all('#seg-scr button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')==='upd')}); }
+})();
+
+</script>
+</body>
+</html>

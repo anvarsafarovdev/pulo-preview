@@ -2,6 +2,13 @@
  "updated": "2026-12-02",
  "designs": [
   {
+   "file": "sheets-row2-r1.html",
+   "title": "Bottom sheets, row 2: installment plan, cancel the plan, confirm and dispute a payment",
+   "rev": "r1",
+   "stamp": "2 Dec 2026",
+   "what": "Anvar's marks of 2 Dec, drawn in the language of the locked one debt sheet (OH-32). Plan as one sheet: the amount left, the plan line, Next and Paid, Installments ›, Record 400 000, and Cancel the plan, which opens the hold sheet directly (the one-choice 'Close this plan' menu is no longer needed). Cancel the plan: the amount centred, 'This amount becomes an ordinary debt.' and one short rule. Confirm and Dispute: 'Gulnora paid', the amount, two facts, the button. Tap a plan row; Options → Screen: Updates for Confirm and Dispute."
+  },
+  {
    "file": "debt-sheet-one-r4.html",
    "title": "LOCKED · The debt sheet as ONE sheet (r4, OH-32)",
    "rev": "r4",
