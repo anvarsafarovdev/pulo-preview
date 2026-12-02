@@ -2,6 +2,13 @@
  "updated": "2026-12-02",
  "designs": [
   {
+   "file": "supplier-sheets-r1.html",
+   "title": "Supplier: On Pulo and the bill sheet, as one-sheet design",
+   "rev": "r1",
+   "stamp": "2 Dec 2026",
+   "what": "Anvar's marks of 2 Dec, borrowing OH-32. On Pulo: 'On Pulo', the shop's name, Your bills land at / They owe you, Disconnect. The bill sheet (tap a bill): the amount, 'Bill · <date>', the store on its own line, two facts, the amber 'Test Shop Pro paid' row when a payment waits for your OK, History ›. A disputed bill (sample) adds Send a corrected bill (main) and Cancel this bill (quiet). Options: shop payment waiting or none, light or dark."
+  },
+  {
    "file": "customer-sheets-r1.html",
    "title": "LOCKED · Customer: debt sheet and waiting payment (OH-35)",
    "rev": "r1",

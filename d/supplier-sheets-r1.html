@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Supplier sheets r1</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612021300">
+<!-- The app's own stylesheet as built on 2 Dec 2026, unedited. -->
+<link rel="stylesheet" href="../appcss/app-sheets-row1.css?v=202612021300">
+<style id="chg">
+/* ════ SUPPLIER ROW (Anvar's marks of 2 Dec): the shop's On Pulo sheet (OH-25-B) and the bill sheet (OH-25-C), borrowing OH-32. Below: the customer-row base styles reused. ════ */
+/* ════ (base) CUSTOMER ROW (Anvar's marks of 2 Dec): the customer's debt sheet (OH-9-B) and waiting payment (OH-9-C), borrowing OH-32.
+   B: the amount you owe (red), the date, the store on ITS OWN LINE under the date (Anvar: "Should always be under '23 Nov 2026'"),
+      cells Due and Paid (bar: amber = waiting), the amber "You paid" row (opens C), "History ›", "Pay" (main).
+      While a payment waits, Pay opens C (F25, unchanged rule).
+   C: "You paid", the amount (amber), "<D Mon>, <time> · debt of <D Mon>", the store line, cells "You owe now" and "After they confirm",
+      one line "<shop> confirms it first.", outlined "Call them" (OH-9-C). ════ */
+:root{--px-amber:#8A6100;--px-amber-bar:#E0B43C}
+:root[data-theme="dark"]{--px-amber:#E8C25A;--px-amber-bar:#C9A23A}
+.one-body{display:flex;flex-direction:column;padding-bottom:var(--s2)}
+.one-body[hidden]{display:none!important}
+.one-hero{margin:var(--s1) 0 0}
+.dpg-amt.out .v,.dpg-amt.out .c{color:var(--out)}
+.one-sub{margin:4px 0 0;font-size:var(--t-2);color:var(--text-3)}
+.one-sub2{margin-top:1px}
+.one-facts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s2);margin-top:var(--s4)}
+.one-cell{background:var(--ground);border-radius:var(--r-1);padding:10px 12px 11px;display:flex;flex-direction:column;min-width:0}
+.one-cell .k{font-size:var(--t-1);color:var(--text-3);font-weight:600}
+.one-cell .v{font-size:var(--t-4);font-weight:700;color:var(--text-1);margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.one-cell .v.out{color:var(--out)}
+.one-cell .s{font-size:var(--t-2);color:var(--text-2);margin-top:1px}
+.one-bar{display:flex;height:5px;border-radius:3px;background:var(--track);overflow:hidden;margin-top:8px}
+.one-bar i{display:block;height:100%}.one-bar .in{background:var(--in)}.one-bar .wait{background:var(--px-amber-bar)}
+.one-wait{display:flex;align-items:center;gap:10px;width:100%;margin-top:var(--s2);padding:11px 12px;border:0;border-radius:var(--r-1);background:var(--wait-bg);color:var(--text-1);text-align:left;font:inherit;cursor:pointer}
+.one-wait .dot{width:8px;height:8px;border-radius:4px;background:var(--px-amber-bar);flex:none}
+.one-wait .tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.one-wait b{font-size:var(--t-3);font-weight:400;color:var(--text-1)}
+.one-wait .tx>.amt{font-size:var(--t-5);font-weight:700;color:var(--px-amber);margin:1px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.one-wait .tx>span:not(.amt){font-size:var(--t-2);color:var(--text-2);margin-top:1px}
+.one-wait svg{color:var(--text-3);flex:none}
+.one-hist{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:var(--tap);margin-top:var(--s3);padding:0;border:0;background:none;font:inherit;font-size:var(--t-3);color:var(--text-1);cursor:pointer;text-align:left}
+.one-hist svg{color:var(--text-3)}
+.one-ev{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:10px;padding:9px 0}
+.one-ev .dot{width:8px;height:8px;border-radius:4px;grid-row:1/span 2;margin-top:7px}
+.one-ev .dot.wait{background:var(--px-amber-bar)}.one-ev .dot.outd{background:var(--out)}
+.one-ev .t{font-size:var(--t-3);color:var(--text-1);grid-column:2;grid-row:1/span 2}
+.one-ev .t small{display:block;font-size:var(--t-2);color:var(--text-2);margin-top:1px}
+.one-ev .a{font-size:var(--t-3);font-weight:700;grid-column:3;grid-row:1;text-align:right;font-variant-numeric:tabular-nums}
+.one-ev .a.wait{color:var(--px-amber)}.one-ev .a.out{color:var(--out)}
+.one-ev .d{grid-column:3;grid-row:2;font-size:var(--t-2);color:var(--text-3);text-align:right}
+.one-scroll{overflow-y:auto;overscroll-behavior:contain;margin:0 calc(-1 * var(--gut));padding:0 var(--gut) var(--s3)}
+.one-scroll.scrolled{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 18px);mask-image:linear-gradient(to bottom,transparent 0,#000 18px)}
+.one-pay{margin-top:var(--s5)}
+.ap1{padding-bottom:calc(var(--s4) + var(--pulo-layout-inset-bottom,0px))}
+.ap1-who{margin:var(--s2) 0 0;font-size:var(--t-3);color:var(--text-1)}
+.ap1-amt{display:flex;align-items:baseline;gap:6px;margin-top:2px}
+.ap1-amt .v{font-size:var(--t-7);font-weight:700;letter-spacing:-.02em;color:var(--px-amber)}
+.ap1-amt .c{font-size:var(--t-1);font-weight:600;color:var(--px-amber);text-transform:uppercase}
+.ap1-note{display:flex;align-items:center;gap:8px;margin:var(--s3) 0 0;font-size:var(--t-2);color:var(--text-2)}
+.ap1 svg.i,.one svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ap1-note svg.i{width:16px;height:16px}
+.ap1-call{margin-top:var(--s4);width:100%;display:flex;align-items:center;justify-content:center;gap:8px}
+.one-cell .v.sm{font-size:var(--t-3)}
+.one-cell .v.in{color:var(--in)}
+.dpg-amt.in .v,.dpg-amt.in .c{color:var(--in)} .dpg-amt.grey .v,.dpg-amt.grey .c{color:var(--text-2)}
+.one-cell.amber .v{color:var(--px-amber)} .one-cell.red .v,.one-cell.red .s{color:var(--out)}
+.sp-name{margin:2px 0 0;font-size:var(--t-6);font-weight:700;color:var(--text-1)}
+.sp-disc{color:var(--out)!important;border-color:color-mix(in srgb,var(--out) 35%,transparent)!important}
+.bl-more{display:flex;justify-content:center;margin-top:var(--s2)}
+.bl-more button{flex:1;min-height:var(--tap);border:0;background:none;font:inherit;font-size:var(--t-2);color:var(--text-2)}
+.pp-onpulo{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 12px;border:0;border-radius:999px;background:var(--surface);color:var(--text-1);font:inherit;font-size:var(--t-2);font-weight:600}
+.pp-onpulo svg.i{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.9}
+
+/* Preview only: options (Telegram ⋯ → Settings, or the Options button outside Telegram). */
+html:not(.pv-opts) .pvbar{display:none}
+.pvbar{position:fixed;z-index:90;left:10px;right:10px;top:calc(var(--pulo-layout-inset-top,0px) + 54px);background:var(--surface);border-radius:14px;padding:10px;box-shadow:0 8px 24px #0003;font-size:13px;color:var(--text-2)}
+.pvbar .row{display:flex;align-items:center;gap:8px;margin:4px 0}
+.pvbar .row span{width:84px;flex:none}
+.pvbar .seg{display:flex;flex:1;background:var(--ground);border-radius:10px;padding:3px;gap:3px}
+.pvbar .seg button{flex:1;border:0;border-radius:8px;padding:8px 4px;background:transparent;font:inherit;color:var(--text-2)}
+.pvbar .seg button.on{background:var(--text-1);color:var(--ground);font-weight:700}
+.pv-toast{position:fixed;left:50%;top:calc(var(--pulo-layout-inset-top,0px) + 14px);transform:translateX(-50%) translateY(-120px);background:var(--text-1);color:var(--ground);font-size:13px;padding:9px 14px;border-radius:999px;z-index:99;transition:transform .25s;white-space:nowrap}
+.pv-toast.on{transform:translateX(-50%) translateY(0)}
+.pv-optb{position:fixed;z-index:95;right:10px;top:10px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--surface);color:var(--text-2);font:600 14px/1 -apple-system,system-ui,sans-serif}
+.fb-back{position:fixed;z-index:95;left:10px;top:10px;height:34px;padding:0 12px;border:0;border-radius:999px;background:var(--surface);color:var(--text-2);font:600 14px/1 -apple-system,system-ui,sans-serif}
+</style>
+</head>
+<body>
+<div id="root">
+<div class="pulo-app" style="height:100%">
+<div class="pp-screen redrawn"><header class="pp-head"><div class="pp-namerow"><p class="pp-name cf">Test Shop Pro</p></div>
+<p class="pp-sub"><button type="button" class="pp-onpulo" id="pg-pill"><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"></path></svg>On Pulo<svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button></p></header>
+<div class="pp-pane"><section class="pp-card"><div class="pp-c-top"><p class="pp-c-lab">They owe me</p></div><div class="pp-amt in"><span class="v cf">250 000</span><span class="c">UZS</span></div></section>
+<div class="pp-lab"><span>Bills</span></div><div class="pp-list">
+<button type="button" class="feel-press pp-debt" id="pg-b1"><span class="pp-d-top"><span class="pp-d-amt cf"><span class="v" style="color:var(--text-2)">120 000</span> <span class="c">UZS</span></span></span><span class="pp-d-date">Sent 23 Nov · waiting for them</span><svg class="i xs pp-d-go" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+<button type="button" class="feel-press pp-debt" id="pg-b2"><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">250 000</span> <span class="c">UZS</span></span></span><span class="pp-d-date">23 Nov · due in 5 days</span><svg class="i xs pp-d-go" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+<button type="button" class="feel-press pp-debt" id="pg-b3"><span class="pp-d-top"><span class="pp-d-amt cf"><span class="v" style="color:var(--text-2)">80 000</span> <span class="c">UZS</span></span></span><span class="pp-d-date">Disputed by them</span><svg class="i xs pp-d-go" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+</div></div>
+<div class="pp-acts"><button type="button" class="pp-pay" id="pg-bill">+ Bill</button></div></div>
+<div class="feel-sheet-layer" style="--feel-sheet-layer-top:0px">
+<button type="button" class="feel-scrim" id="scrim" aria-label="Close"></button>
+
+<!-- S1 · the shop on Pulo -->
+<div role="dialog" class="feel-sheet one ap1" id="sh-conn">
+  <div class="feel-sheet-grab"></div>
+  <p class="ap1-who">On Pulo</p>
+  <p class="sp-name">Test Shop Pro</p>
+  <div class="one-facts">
+    <div class="one-cell"><span class="k">Your bills land at</span><span class="v sm">Test Second Store</span></div>
+    <div class="one-cell"><span class="k">They owe you</span><span class="v in">250 000</span><span class="s">1 bill waiting</span></div>
+  </div>
+  <button type="button" class="ds-out ap1-call sp-disc" data-done="Opens today's Disconnect confirmation (unchanged)">Disconnect</button>
+</div>
+
+<!-- S2 · a bill, as one sheet (waiting / agreed / disputed) -->
+<div role="dialog" class="feel-sheet tall ds one" id="sh-bill" data-tall="true" style="--feel-sheet-kb:0px">
+  <div class="feel-sheet-grab"></div>
+  <div class="feel-sheet-body">
+  <div class="one-body" id="v-main">
+    <div class="dpg-amt one-hero" id="bl-amt"><span class="v">250 000</span><span class="c">UZS</span></div>
+    <p class="one-sub" id="bl-date">Bill · 23 Nov 2026</p>
+    <p class="one-sub one-sub2">Lands at their Test Second Store</p>
+    <div class="one-facts">
+      <div class="one-cell" id="bl-c1"><span class="k">Due</span><span class="v">7 Dec</span><span class="s">in 5 days</span></div>
+      <div class="one-cell" id="bl-c2"><span class="k">Collected</span><span class="v">0</span><span class="s">of 250 000</span><span class="one-bar"><i class="in" style="width:0%"></i><i class="wait w-on" style="width:20%"></i></span></div>
+    </div>
+    <button type="button" class="one-wait w-on" id="b-wait"><span class="dot"></span><span class="tx"><b>Test Shop Pro paid</b><span class="amt">50 000</span><span>27 Nov · needs your OK</span></span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+    <button type="button" class="one-hist" id="b-hist"><span>History</span><svg class="i xs" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button>
+    <div id="bl-acts"></div>
+  </div>
+  <div class="one-body" id="v-hist" hidden>
+    <div class="ds-head"><button type="button" class="ds-back" id="b-hback" aria-label="Back"><svg class="i sm" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg></button><h3 class="ds-title">History</h3></div>
+    <div class="dpg-amt" id="hs-amt" style="margin-top:var(--s3)"><span class="v" data-fit="t-6">250 000</span><span class="c">UZS</span></div>
+    <p class="one-sub" id="hs-date">Bill · 23 Nov 2026 · due 7 Dec</p>
+    <p class="one-sub one-sub2" style="margin-bottom:var(--s3)">Lands at their Test Second Store</p>
+    <div class="one-scroll" id="h-list"></div>
+  </div>
+  </div>
+</div>
+</div>
+</div>
+</div>
+<div class="pv-toast" id="toast"></div>
+<div class="pvbar">
+  <div class="row"><span>Shop paid</span><div class="seg" id="seg-wait"><button data-v="yes" class="on">50 000</button><button data-v="no">None</button></div></div>
+  <div class="row"><span>Theme</span><div class="seg" id="seg-theme"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div></div>
+</div>
+<script src="../tg.js?v=202612021430"></script>
+<script src="../frame.js?v=202612021430"></script>
+<script>
+(function(){
+  var TG=window.Telegram&&window.Telegram.WebApp, inTG=!!(TG&&TG.platform&&TG.platform!=='unknown');
+  function insets(){if(!inTG)return;var a=TG.safeAreaInset||{},c=TG.contentSafeAreaInset||{},r=document.documentElement.style;
+    r.setProperty('--pulo-layout-inset-top',((a.top||0)+(c.top||0))+'px');r.setProperty('--pulo-layout-inset-bottom',((a.bottom||0)+(c.bottom||0))+'px');
+    if(TG.viewportStableHeight)r.setProperty('--pulo-viewport-height',TG.viewportStableHeight+'px')}
+  if(inTG){try{TG.onEvent('safeAreaChanged',insets);TG.onEvent('contentSafeAreaChanged',insets);TG.onEvent('viewportChanged',insets);TG.onEvent('fullscreenChanged',insets)}catch(e){}}
+  window.addEventListener('load',insets); insets();
+  var $=function(id){return document.getElementById(id)}, all=function(q){return Array.prototype.slice.call(document.querySelectorAll(q))};
+  var PT=window.PT||{pushBack:function(){},popBack:function(){},haptic:function(){}};
+  var scrim=$('scrim'), sheets=['sh-conn','sh-bill'], cur=null, stack=[], shopPaid=true, kind='agreed';
+  var CH='<svg class="i xs" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"></path></svg>';
+  function ev(dot,t,s,a,ac,d){ return '<div class="one-ev"><span class="dot" style="background:'+dot+'"></span><span class="t">'+t+'<small>'+s+'</small></span><span class="a" style="color:'+ac+'">'+a+'</span><span class="d">'+d+'</span></div>'; }
+  var K={
+    waiting:{amt:'120 000',cls:'grey',date:'Bill · sent 23 Nov 2026',hdate:'Bill · sent 23 Nov 2026 · due 23 Dec',
+      c1:['Due','23 Dec','in 21 days',''], c2:['Accepted','Not yet','waiting for them','amber'], bar:false, wait:false,
+      acts:'', hist:ev('var(--px-amber-bar)','Sent to Test Shop Pro','Waiting for them','120 000','var(--px-amber)','23 Nov')},
+    agreed:{amt:'250 000',cls:'in',date:'Bill · 23 Nov 2026',hdate:'Bill · 23 Nov 2026 · due 7 Dec',
+      c1:['Due','7 Dec','in 5 days',''], c2:['Collected','0','of 250 000',''], bar:true, wait:true,
+      acts:'', hist:''},
+    disputed:{amt:'80 000',cls:'grey',date:'Bill · sent 20 Nov 2026',hdate:'Bill · sent 20 Nov 2026 · due 20 Dec',
+      c1:['Due','20 Dec','in 18 days',''], c2:['Accepted','No','Test Shop Pro didn’t agree','red'], bar:false, wait:false,
+      acts:'<button type="button" class="dd-pay one-pay" data-done="Opens today’s corrected-bill step (OH-25 C2, unchanged)">Send a corrected bill</button><div class="bl-more"><button type="button" data-done="Opens today’s Cancel this bill hold (OH-25 C3, unchanged)">Cancel this bill</button></div>',
+      hist:ev('var(--out)','Test Shop Pro didn’t agree','Disputed','80 000','var(--out)','21 Nov')+ev('var(--text-3)','Sent to Test Shop Pro','','80 000','var(--text-2)','20 Nov')}
+  };
+  function cell(el,c){ el.className='one-cell'+(c[3]?' '+c[3]:''); el.innerHTML='<span class="k">'+c[0]+'</span><span class="v">'+c[1]+'</span><span class="s">'+c[2]+'</span>'; }
+  function fill(k){ kind=k; var x=K[k];
+    $('bl-amt').className='dpg-amt one-hero '+x.cls; $('bl-amt').querySelector('.v').textContent=x.amt;
+    $('hs-amt').className='dpg-amt '+x.cls; $('hs-amt').querySelector('.v').textContent=x.amt;
+    $('bl-date').textContent=x.date; $('hs-date').textContent=x.hdate;
+    cell($('bl-c1'),x.c1); cell($('bl-c2'),x.c2);
+    if(x.bar) $('bl-c2').insertAdjacentHTML('beforeend','<span class="one-bar"><i class="in" style="width:0%"></i><i class="wait" style="width:'+(shopPaid?20:0)+'%"></i></span>');
+    $('b-wait').style.display=(x.wait&&shopPaid)?'':'none';
+    $('bl-acts').innerHTML=x.acts;
+    var h=x.hist; if(k==='agreed'){ h=(shopPaid?ev('var(--px-amber-bar)','Test Shop Pro paid','Needs your OK','50 000','var(--px-amber)','27 Nov'):'')+ev('var(--in)','They accepted the bill','Lands at their Test Second Store','250 000','var(--in)','23 Nov'); }
+    $('h-list').innerHTML=h;
+    all('#bl-acts [data-done]').forEach(function(b){ b.onclick=function(){ toast(b.getAttribute('data-done')); }; }); }
+  function hist(on){ var sh=$('sh-bill'), L=$('h-list'), bd=sh.querySelector('.feel-sheet-body');
+    if(on){ sh.style.height=sh.offsetHeight+'px'; $('v-main').hidden=true; $('v-hist').hidden=false; L.scrollTop=0; bd.style.overflowY='hidden'; bd.scrollTop=0;
+      var room=bd.getBoundingClientRect().bottom-parseFloat(getComputedStyle(bd).paddingBottom)-L.getBoundingClientRect().top; L.style.maxHeight=Math.max(96,Math.floor(room))+'px'; }
+    else { bd.style.overflowY=''; sh.style.height=''; L.style.maxHeight=''; $('v-main').hidden=false; $('v-hist').hidden=true; } }
+  function show(id){ if(id!=='sh-bill') hist(false); sheets.forEach(function(s){ $(s).classList.toggle('open', s===id); }); scrim.classList.toggle('open', !!id); cur=id; }
+  function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('on')},2100); }
+  function open(id){ var fn=function(){ back(); }; stack.push({id:id,fn:fn}); PT.pushBack(fn); show(id); }
+  function back(){ if(cur==='sh-bill' && !$('v-hist').hidden){ hist(false); return; } var top=stack.pop(); if(top) PT.popBack(top.fn); var prev=stack[stack.length-1]; show(prev?prev.id:null); }
+  function closeAll(){ while(stack.length){ var t=stack.pop(); PT.popBack(t.fn); } show(null); }
+  $('pg-pill').onclick=function(){ open('sh-conn'); };
+  $('pg-b1').onclick=function(){ fill('waiting'); open('sh-bill'); };
+  $('pg-b2').onclick=function(){ fill('agreed'); open('sh-bill'); };
+  $('pg-b3').onclick=function(){ fill('disputed'); open('sh-bill'); };
+  $('pg-bill').onclick=function(){ toast('Opens Send a bill (unchanged)'); };
+  $('b-wait').onclick=function(){ toast('Opens the Confirm sheet (OH-33 D)'); };
+  $('b-hist').onclick=function(){ hist(true); }; $('b-hback').onclick=function(){ hist(false); };
+  $('h-list').addEventListener('scroll',function(){ this.classList.toggle('scrolled', this.scrollTop>2); });
+  all('#sh-conn [data-done]').forEach(function(b){ b.onclick=function(){ toast(b.getAttribute('data-done')); }; });
+  scrim.onclick=closeAll;
+  function seg(id,fn){ all('#'+id+' button').forEach(function(b){ b.onclick=function(){ all('#'+id+' button').forEach(function(x){x.classList.toggle('on',x===b)}); fn(b.getAttribute('data-v')); }; }); }
+  seg('seg-wait',function(v){ shopPaid=v==='yes'; closeAll(); fill(kind); });
+  seg('seg-theme',function(v){ if(window.PT&&PT.setTheme) PT.setTheme(v); else document.documentElement.setAttribute('data-theme',v); });
+  var th=document.documentElement.getAttribute('data-theme'); all('#seg-theme button').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-v')===th)});
+  fill('agreed');
+})();
+</script>
+</body>
+</html>
