@@ -1,6 +1,13 @@
 {
- "updated": "2026-11-20",
+ "updated": "2026-12-02",
  "designs": [
+  {
+   "file": "sheets-row1.html",
+   "title": "Bottom sheets, row 1: owner debt sheet, History, Close this debt",
+   "rev": "r1",
+   "stamp": "2 Dec 2026",
+   "what": "From Anvar's marks of 2 Dec (SHEETS-REVIEW row 1), on the app's own stylesheet. Debt sheet: amount on top, date and store under it, the waiting payment in the status line, a bar of collected and waiting. History: as tall as the debt sheet, every event with its amount. Close this debt: the amount on its own row. Write it off and Replace this record unchanged. Tap the debt row. Options (Telegram menu, then Settings): shop or personal book, a payment waiting or none, light or dark."
+  },
   {
    "file": "onboarding-r11.html",
    "title": "Onboarding r15 (Phase 1): Welcome, business name, day-one Home, Me, Your books",
