@@ -184,8 +184,8 @@ html:not(.pv-opts) .pvbar{display:none}
   var scrim=$('scrim'), sheets=['sh-debt','sh-wo','sh-ir'], book='shop', cur=null, stack=[];
   function hist(on){ var sh=$('sh-debt'), L=$('h-list');
     if(on){ var h=sh.offsetHeight; sh.style.height=h+'px'; $('v-main').hidden=true; $('v-hist').hidden=false; L.scrollTop=0; L.classList.remove('scrolled');
-      var room=sh.getBoundingClientRect().bottom - L.getBoundingClientRect().top - 12; L.style.maxHeight=Math.max(120,room)+'px'; }
-    else { sh.style.height=''; L.style.maxHeight=''; $('v-main').hidden=false; $('v-hist').hidden=true; } }
+      var bd=sh.querySelector('.feel-sheet-body'); bd.style.overflowY='hidden'; bd.scrollTop=0; var room=bd.getBoundingClientRect().bottom-parseFloat(getComputedStyle(bd).paddingBottom)-L.getBoundingClientRect().top; L.style.maxHeight=Math.max(96,Math.floor(room))+'px'; }
+    else { sh.querySelector('.feel-sheet-body').style.overflowY=''; sh.style.height=''; L.style.maxHeight=''; $('v-main').hidden=false; $('v-hist').hidden=true; } }
   function show(id){ if(id!=='sh-debt') hist(false); sheets.forEach(function(s){ $(s).classList.toggle('open', s===id); }); scrim.classList.toggle('open', !!id); cur=id; }
   function toast(t){ var el=$('toast'); el.textContent=t; el.classList.add('on'); clearTimeout(toast.t); toast.t=setTimeout(function(){el.classList.remove('on')},1900); }
   function open(id){ var fn=function(){ back(); }; stack.push({id:id,fn:fn}); PT.pushBack(fn); show(id); }
