@@ -2,8 +2,15 @@
  "updated": "2 Dec 2026",
  "designs": [
   {
+   "file": "home-totals-r5-locked.html",
+   "title": "LOCKED · Home totals: the command-centre card (OH-39)",
+   "rev": "r5",
+   "stamp": "2 Dec 2026",
+   "what": "Locked by Anvar, 2 Dec 2026 ('lets roll with G1 for bright more, the dark theme stays untouched. Now everything is Approved and Locked.'). Bright = G1 Pewter light, dark = E Frosted. No stroke; the ring in the top-right corner (fat in bright, as approved in dark). Labels on one line, amounts on one bottom line, long amounts shrink, and I owe moves under They owe me when they cannot fit. No 'Suppliers' line: the third line only when it says something ('2 overdue', '2 bills')."
+  },
+  {
    "file": "home-totals-r4.html",
-   "title": "DECIDE · Home totals: E dark (approved) + four grey bright options, big amounts (r4)",
+   "title": "SUPERSEDED · Home totals: E dark (approved) + four grey bright options, big amounts (r4)",
    "rev": "r4",
    "stamp": "2 Dec 2026",
    "what": "Bright mode in four greys G1–G4 (figures checked for contrast), the ring fat again in its corner, and the two sides aligned: labels on one line, amounts on one bottom line, long amounts shrink, and when they cannot fit side by side I owe moves under They owe me. Switch 'Today / Bills / Long / Both long / Huge / 2 cur' to test. Dark = E, untouched."
@@ -31,10 +38,10 @@
   },
   {
    "file": "plan-rows-which-r4.html",
-   "title": "Plan rows, Which one? and reading rhythm (r4, to lock)",
+   "title": "LOCKED · List rows, Which one? and reading rhythm (r4, OH-38)",
    "rev": "r4",
    "stamp": "2 Dec 2026",
-   "what": "r3 plus Anvar's second spacing point: a sentence that wraps onto two lines now has room between its lines (the app's text gets one base line spacing of 1.4; the font's own is 1.11). Rows keep r3's rhythm."
+   "what": "Locked by Anvar, 2 Dec 2026 (\"Now everything is Approved and Locked\"). r3 plus Anvar's second spacing point: a sentence that wraps onto two lines now has room between its lines (the app's text gets one base line spacing of 1.4; the font's own is 1.11). Rows keep r3's rhythm."
   },
   {
    "file": "plan-rows-which-r3.html",
