@@ -2,8 +2,15 @@
  "updated": "2 Dec 2026",
  "designs": [
   {
+   "file": "home-totals-r2.html",
+   "title": "DECIDE · Home totals: the ink card in five strengths (r2)",
+   "rev": "r2",
+   "stamp": "2 Dec 2026",
+   "what": "Anvar chose the ink card (option 2). Same design, five strengths per theme: A Graphite, B Slate, C Forest ink, D Night, E Frosted, plus 'Was' (r1) for comparison. Switches: strength, bills, light/dark, EN/UZ."
+  },
+  {
    "file": "home-totals-r1.html",
-   "title": "DECIDE · Home totals card: five directions (r1)",
+   "title": "SUPERSEDED · Home totals card: five directions (r1)",
    "rev": "r1",
    "stamp": "2 Dec 2026",
    "what": "Now (the tinted tiles) and five new directions for the Home totals card: 1 Hero + whisper, 2 The ink card, 3 Tug of war, 4 The tiles are the filters, 5 Collection ring. Switches at the top: option, no bills / 2 bills, light / dark, EN / UZ. Every option drops the fixed 'Suppliers' line: line 3 appears only when it says something."
