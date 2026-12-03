@@ -2,6 +2,13 @@
  "updated": "2 Dec 2026",
  "designs": [
   {
+   "file": "qr-scan-test-r1.html",
+   "title": "TEST · QR scan speed: Shop QR today vs fixes (r1)",
+   "rev": "r1",
+   "stamp": "3 Dec 2026",
+   "what": "Sample codes only (each holds an example.com link of the real length; nothing of Pulo's). Today: 49×49 with the logo inside. Fix 1: 37×37, no logo inside, the P under the code. Fix 2: 33×33 with a shorter shop code. Supplier code now (190 px tile) and fixed (full width). Scan each from another phone at arm's length."
+  },
+  {
    "file": "home-totals-r5-locked.html",
    "title": "LOCKED · Home totals: the command-centre card (OH-39)",
    "rev": "r5",
