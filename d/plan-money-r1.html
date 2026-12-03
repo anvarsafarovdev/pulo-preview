@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>OH-42 · The Plan page shows the money before the tap (r1)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css"><link rel="stylesheet" href="../appcss/app-sheets-row1.css">
+<style>
+html,body{margin:0;background:var(--ground);color:var(--text-1);font-family:'Pulo Round',-apple-system,system-ui,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+.dstrip{position:fixed;z-index:50;left:0;right:0;top:0;padding:calc(var(--it,0px) + 8px) 8px 8px;background:#1d1d1f;color:#fff;font-family:-apple-system,system-ui,sans-serif}
+.dstrip .seg{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px}
+.dstrip .seg+.seg{margin-top:5px}
+.dstrip .seg button{flex:1;border:0;border-radius:8px;padding:7px 2px;background:transparent;color:#fffc;font:600 12px/1.15 -apple-system,system-ui,sans-serif}
+.dstrip .seg button.on{background:#fff;color:#111}
+.dstrip .cap{margin:6px 3px 0;font-size:11.5px;line-height:1.35;color:#fffd;min-height:31px}
+.page{position:fixed;left:0;right:0;top:calc(var(--it,0px) + 118px);bottom:0;display:flex;flex-direction:column;padding:0 23px}
+.body{flex:1;overflow:auto;padding-top:14px}
+.head{display:flex;align-items:baseline;justify-content:space-between}
+.head h1{margin:0;font-size:var(--t-6);font-weight:600} .head span{font-size:var(--t-2);color:var(--text-2)}
+.sw{display:flex;background:var(--surface);border-radius:12px;padding:4px;margin-top:16px}
+.sw b{flex:1;text-align:center;padding:11px 0;border-radius:9px;font-size:var(--t-3);font-weight:500;color:var(--text-2)}
+.sw b.on{background:var(--text-1);color:var(--ground);font-weight:700}
+.cap2{margin:14px 0 4px;font-size:var(--t-2);color:var(--text-2)}
+ul{list-style:none;margin:0;padding:0} li{display:flex;align-items:center;gap:14px;padding:7px 0;font-size:var(--t-3)}
+li svg{width:20px;height:20px;fill:none;stroke:var(--text-3);stroke-width:1.8;opacity:.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* the money block: OH-32's cells */
+.money{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:14px}
+.money+div .cap2{margin-top:16px}
+.cell{background:var(--surface);border-radius:10px;padding:11px 13px 12px}
+.cell .k{display:block;font-size:var(--t-2);color:var(--text-2);line-height:1.3}
+.cell .v{display:block;font-size:var(--t-5);font-weight:700;margin-top:4px;line-height:1.15;font-variant-numeric:tabular-nums}
+.cell .v small{font-size:var(--t-1);font-weight:600;margin-left:4px;color:var(--text-2)}
+.cell .s{display:block;font-size:var(--t-1);color:var(--text-3);margin-top:4px;line-height:1.3}
+.cell.pay{grid-column:1/-1;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.cell.pay .v{font-size:var(--t-6);margin:0} .cell.pay .k{font-size:var(--t-3);color:var(--text-1);font-weight:600}
+.cell.left .v{color:var(--px-amber,#8A6100)}
+.cards .c{display:flex;justify-content:space-between;align-items:center;height:56px;border-radius:10px;background:var(--surface);padding:0 16px;margin-top:8px;font-size:var(--t-3);color:var(--text-2)}
+.cards .c.on{box-shadow:inset 0 0 0 1.5px var(--text-1);color:var(--text-1);font-weight:700}
+.cards .c i{font-style:normal;font-size:var(--t-1);background:rgba(0,0,0,.07);border-radius:6px;padding:2px 7px;margin-left:8px;font-weight:600;color:var(--text-2)}
+.foot{padding:10px 0 calc(16px + var(--ib,0px))}
+.pin{margin:0 0 10px;text-align:center;font-size:var(--t-1);color:var(--text-3);line-height:1.4}
+.btn{display:flex;align-items:center;justify-content:center;height:56px;border-radius:10px;background:#1d1d1f;color:#fff;font-size:var(--t-3);font-weight:600}
+.btn.off{background:var(--surface);color:var(--text-3)}
+[data-case] {display:none}
+html[data-c="gap"] [data-case~="gap"],html[data-c="free"] [data-case~="free"],html[data-c="down"] [data-case~="down"]{display:revert}
+html[data-c="gap"] .money[data-case~="gap"],html[data-c="free"] .money[data-case~="free"]{display:grid}
+html[data-c="gap"] .cell.pay[data-case~="gap"],html[data-c="free"] .cell.pay[data-case~="free"]{display:flex}
+html[data-c="gap"] .btn[data-case~="gap"],html[data-c="free"] .btn[data-case~="free"],html[data-c="down"] .btn[data-case~="down"]{display:flex}
+html[data-c="gap"] .sw b[data-case~="gap"],html[data-c="free"] .sw b[data-case~="free"],html[data-c="down"] .sw b[data-case~="down"]{display:block}
+.pv-optb{display:none!important}
+</style></head><body>
+<div class="dstrip">
+  <div class="seg" id="seg"><button data-v="gap" class="on">Upgrade · pays</button><button data-v="free">Upgrade · pays nothing</button><button data-v="down">Pro → Starter</button></div>
+  <div class="seg" id="seg-t"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div>
+  <p class="cap" id="cap"></p>
+</div>
+<div class="page">
+ <div class="body">
+  <div class="head"><h1>Plan</h1><span data-case="gap free">Starter · to 12 Mar 2027</span><span data-case="down">Pro · to 12 Mar 2027</span></div>
+  <div class="sw"><b data-case="gap free">Starter</b><b class="on" data-case="gap free">Pro</b><b class="on" data-case="down">Starter</b><b data-case="down">Pro</b></div>
+  <div class="money" data-case="gap">
+    <div class="cell"><span class="k">Starter time left</span><span class="v">283<small>Stars</small></span><span class="s">58 days, to 12 Mar</span></div>
+    <div class="cell"><span class="k">Pro to 12 Mar</span><span class="v">645<small>Stars</small></span><span class="s">the same end date</span></div>
+    <div class="cell pay" data-case="gap"><span class="k">You pay</span><span class="v">362<small>Stars</small></span></div>
+  </div>
+  <div class="money" data-case="free">
+    <div class="cell"><span class="k">Starter time left</span><span class="v">700<small>Stars</small></span><span class="s">58 days, to 12 Mar</span></div>
+    <div class="cell"><span class="k">Pro to 12 Mar</span><span class="v">645<small>Stars</small></span><span class="s">the same end date</span></div>
+    <div class="cell"><span class="k">You pay</span><span class="v">Nothing</span><span class="s">your time covers it</span></div>
+    <div class="cell left"><span class="k">Left over</span><span class="v">55<small>Stars</small></span><span class="s">not refunded</span></div>
+  </div>
+  <div data-case="gap free"><p class="cap2">Everything in Starter, plus:</p><ul><li><svg viewBox="0 0 24 24"><path d="M4 10v9h16v-9M3 10l1.5-5h15L21 10M3 10h18"/></svg>Up to 5 stores</li><li><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Split a debt into installments</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 1.5M5 4L3 6M19 4l2 2"/></svg>Reminders for each installment</li><li><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9M3 20h18"/></svg>One dashboard for all stores</li><li><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export to CSV</li></ul></div>
+  <div data-case="down"><ul><li><svg viewBox="0 0 24 24"><path d="M4 10v9h16v-9M3 10l1.5-5h15L21 10M3 10h18"/></svg>Up to 3 stores</li><li><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 10v3l2 1.5M5 4L3 6M19 4l2 2"/></svg>Reminders until it's paid</li><li><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>10 photos and longer notes</li><li><svg viewBox="0 0 24 24"><path d="M5 20V12M10 20V6M15 20v-9M20 20V9M3 20h18"/></svg>A filter for disputed debts</li></ul>
+    <div class="cards"><div class="c">1 month<span>39 000 UZS</span></div><div class="c on"><span>6 months<i>−10%</i></span><span>210 600 UZS</span></div><div class="c"><span>12 months<i>−15%</i></span><span>397 800 UZS</span></div></div></div>
+ </div>
+ <div class="foot">
+  <p class="pin" data-case="gap">Unused time only lowers what you pay. Nothing is refunded.</p>
+  <p class="pin" data-case="free">Your unused time covers the move. What's left over is not refunded.</p>
+  <p class="pin" data-case="down">Your term runs to 12 Mar 2027. You can pick Starter after it ends.</p>
+  <div class="btn" data-case="gap">Upgrade to Pro · 362 Telegram Stars</div>
+  <div class="btn" data-case="free">Switch to Pro</div>
+  <div class="btn off" data-case="down">Switch to Starter</div>
+ </div>
+</div>
+<script src="../tg.js"></script><script src="../frame.js"></script>
+<script>
+(function(){var TG=window.Telegram&&window.Telegram.WebApp;if(TG&&TG.platform&&TG.platform!=='unknown'){try{TG.expand();var a=TG.safeAreaInset||{},c=TG.contentSafeAreaInset||{};document.documentElement.style.setProperty('--it',((a.top||0)+(c.top||0))+'px');document.documentElement.style.setProperty('--ib',((a.bottom||0)+(c.bottom||0))+'px')}catch(e){}}
+var CAP={gap:'Starter running, Pro shown: the money sits right under the switch, in place of the term cards (a move up keeps your end date, so there is no term to pick); on a short phone the benefit lines scroll, never the money. Sample figures.',free:'The credit covers the move: you pay nothing, and what is left over is said, not refunded. Sample figures.',down:'Pro running, Starter shown: unchanged. No move down exists mid-term (DECISION-323 §7; OQ-D187 open); the line says when Starter can be picked.'};
+var H=document.documentElement;function set(v){H.setAttribute('data-c',v);document.getElementById('cap').textContent=CAP[v]}
+[].slice.call(document.querySelectorAll('#seg button')).forEach(function(b){b.onclick=function(){[].slice.call(document.querySelectorAll('#seg button')).forEach(function(x){x.classList.toggle('on',x===b)});set(b.getAttribute('data-v'))}});
+[].slice.call(document.querySelectorAll('#seg-t button')).forEach(function(b){b.onclick=function(){[].slice.call(document.querySelectorAll('#seg-t button')).forEach(function(x){x.classList.toggle('on',x===b)});var v=b.getAttribute('data-v');if(window.PT&&PT.setTheme)PT.setTheme(v);else H.setAttribute('data-theme',v)}});
+set('gap');})();
+</script></body></html>
