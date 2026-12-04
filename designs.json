@@ -2,8 +2,15 @@
  "updated": "4 Dec 2026",
  "designs": [
   {
+   "file": "supplier-home-shops-locked.html",
+   "title": "LOCKED · OH-41 + OH-43 Supplier Home: every shop; the chosen chip is ink",
+   "rev": "locked",
+   "stamp": "4 Dec 2026",
+   "what": "Locked by Anvar 4 Dec. Spec: briefs/OH-41-43-supplier-shops-and-chips-LOCKED/."
+  },
+  {
    "file": "supplier-home-shops-r2.html",
-   "title": "DECIDE · OH-41 + OH-43 Supplier Home: every shop; the chosen chip is ink (r2)",
+   "title": "SUPERSEDED · OH-41 + OH-43 (r2)",
    "rev": "r2",
    "stamp": "4 Dec 2026",
    "what": "OH-41 rows as r1 (every connected shop; Disputed by them > Waiting for them > No bills yet; paid-off and disconnected-with-nothing under Settled; newest first). OH-43, Anvar's chip rule app-wide: the chosen filter chip is ink (bright black/white, dark reversed); a tap on a card total chooses its chip (again: back to All); 'All' flashes ink and fades back to the plain chip."
