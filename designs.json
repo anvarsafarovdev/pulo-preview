@@ -2,6 +2,13 @@
  "updated": "2 Dec 2026",
  "designs": [
   {
+   "file": "plan-upgrade-options-r2.html",
+   "title": "DECIDE · OH-42 Plan page: three ways to show an upgrade (r2)",
+   "rev": "r2",
+   "stamp": "4 Dec 2026",
+   "what": "A Receipt (the move as a tiny bill on the page), B Review sheet (the page says what you pay; a sheet shows the bill before paying), C Timeline (your remaining days turn into Pro). Each with 'Upgrade, pays' and 'Upgrade, free'. Pro → Starter: no dead switch, a card says Pro stays until it ends. Every benefit line has an icon. Sample figures."
+  },
+  {
    "file": "supplier-home-shops-r1.html",
    "title": "DECIDE · OH-41 The supplier's Home lists every shop (r1)",
    "rev": "r1",
@@ -10,7 +17,7 @@
   },
   {
    "file": "plan-money-r1.html",
-   "title": "DECIDE · OH-42 The Plan page shows the money before the tap (r1)",
+   "title": "SUPERSEDED · OH-42 The Plan page shows the money before the tap (r1)",
    "rev": "r1",
    "stamp": "3 Dec 2026",
    "what": "Moving up mid-term: the money right under the switch, in place of the term cards: 'Starter time left', 'Pro to <date>', 'You pay' (and in the pays-nothing case 'Left over · not refunded'). Pro → Starter unchanged. Sample figures."
