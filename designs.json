@@ -2,8 +2,15 @@
  "updated": "2 Dec 2026",
  "designs": [
   {
+   "file": "plan-upgrade-simple-r3.html",
+   "title": "DECIDE · OH-42 Plan page: the upgrade, simplified (r3)",
+   "rev": "r3",
+   "stamp": "4 Dec 2026",
+   "what": "Fewer words: 1 Sale price (Pro's price crossed out, what you pay big, one chip for the credit), 2 Equation (645 − 283 = 362), 3 Button only (the price line on the button's shoulder). Free case and Pro → Starter (two short lines). Icons on every benefit line. Sample figures."
+  },
+  {
    "file": "plan-upgrade-options-r2.html",
-   "title": "DECIDE · OH-42 Plan page: three ways to show an upgrade (r2)",
+   "title": "SUPERSEDED · OH-42 Plan page: three ways to show an upgrade (r2)",
    "rev": "r2",
    "stamp": "4 Dec 2026",
    "what": "A Receipt (the move as a tiny bill on the page), B Review sheet (the page says what you pay; a sheet shows the bill before paying), C Timeline (your remaining days turn into Pro). Each with 'Upgrade, pays' and 'Upgrade, free'. Pro → Starter: no dead switch, a card says Pro stays until it ends. Every benefit line has an icon. Sample figures."
