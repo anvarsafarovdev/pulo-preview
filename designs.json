@@ -2,8 +2,15 @@
  "updated": "4 Dec 2026",
  "designs": [
   {
+   "file": "plan-upgrade-add-time-locked.html",
+   "title": "LOCKED · OH-42 Plan: upgrade and add time",
+   "rev": "locked",
+   "stamp": "4 Dec 2026",
+   "what": "Locked by Anvar 4 Dec. Term payers: Starter tab 'Upgrade to Pro' + 'Add more Starter time'; Pro tab 'Pay only the difference' with its confirmation sheet; Pro owners 'Add more Pro time' and 'Included in your Pro'. Monthly payers: same, with 'Your monthly payment stops.' (server part S2). Spec: briefs/OH-42-plan-upgrade-add-time-LOCKED/. Sample figures."
+  },
+  {
    "file": "plan-upgrade-add-time-r6.html",
-   "title": "DECIDE · OH-42 Upgrade and add time (r6)",
+   "title": "SUPERSEDED · OH-42 Upgrade and add time (r6)",
    "rev": "r6",
    "stamp": "4 Dec 2026",
    "what": "r5 plus Anvar's 4 Dec notes. Starter tab: black 'Upgrade to Pro' and a quiet 'Add more Starter time' (sheet: 3/6/12 months, now ends → new end, you pay, Stars button). On Pro: Pro tab has one button 'Add more Pro time'; Starter tab says 'Included in your Pro', no price, no button. Upgrade sheet loses the 'nothing is refunded' line. Two monthly-plan screens (renews in Telegram) that need Anvar's yes: Pulo stops the monthly renewal. Sample figures."
