@@ -2,6 +2,13 @@
  "updated": "4 Dec 2026",
  "designs": [
   {
+   "file": "supplier-home-shops-r2.html",
+   "title": "DECIDE · OH-41 + OH-43 Supplier Home: every shop; the chosen chip is ink (r2)",
+   "rev": "r2",
+   "stamp": "4 Dec 2026",
+   "what": "OH-41 rows as r1 (every connected shop; Disputed by them > Waiting for them > No bills yet; paid-off and disconnected-with-nothing under Settled; newest first). OH-43, Anvar's chip rule app-wide: the chosen filter chip is ink (bright black/white, dark reversed); a tap on a card total chooses its chip (again: back to All); 'All' flashes ink and fades back to the plain chip."
+  },
+  {
    "file": "plan-upgrade-add-time-locked.html",
    "title": "LOCKED · OH-42 Plan: upgrade and add time",
    "rev": "locked",
@@ -45,7 +52,7 @@
   },
   {
    "file": "supplier-home-shops-r1.html",
-   "title": "DECIDE · OH-41 The supplier's Home lists every shop (r1)",
+   "title": "SUPERSEDED · OH-41 Supplier Home: every shop (r1)",
    "rev": "r1",
    "stamp": "3 Dec 2026",
    "what": "Every connected shop has a row. Owing shops show their sum (as today). A shop with nothing agreed owing shows one line instead: 'Disputed by them' (red), 'Waiting for them' (amber), 'No bills yet', 'Disconnected'. Paid-off and disconnected shops sit under Settled. Newest first. Chips work; 'No shops yet' shows the empty Home."
