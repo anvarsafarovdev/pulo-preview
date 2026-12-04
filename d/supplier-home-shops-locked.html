@@ -248,7 +248,7 @@ html,body{margin:0;background:var(--ground);color:var(--text-1);font-family:'Pul
      apply(c)}
    window.__choose=choose;
    chips.forEach(function(ch){ch.onclick=function(){choose(ch.getAttribute('data-c'))}});
-   [].slice.call(document.querySelectorAll('.ink .tap')).forEach(function(b){b.onclick=function(e){e.stopPropagation();var c=b.getAttribute('data-f')==='in'?'owes':'iowe';choose(cur===c?'all':c)}});
+   [].slice.call(document.querySelectorAll('.ink .tap')).forEach(function(b){b.onclick=function(e){e.stopPropagation();var c=b.getAttribute('data-f')==='in'?'owes':'iowe';choose(c)}});
    choose('all',true);
    [].slice.call(document.querySelectorAll('#seg-v button')).forEach(function(b){b.onclick=function(){[].slice.call(document.querySelectorAll('#seg-v button')).forEach(function(x){x.classList.toggle('on',x===b)});var e=b.getAttribute('data-v')==='empty';document.getElementById('listview').style.display=e?'none':'';document.getElementById('emptyview').style.display=e?'':'none';var A=document.getElementById('a-in');if(A)A.innerHTML=e?'<span class="ln">0<small>uzs</small></span>':'<span class="ln">370 000<small>uzs</small></span>'}});
   })();
