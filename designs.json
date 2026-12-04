@@ -1,9 +1,16 @@
 {
- "updated": "2 Dec 2026",
+ "updated": "4 Dec 2026",
  "designs": [
   {
+   "file": "plan-upgrade-add-time-r6.html",
+   "title": "DECIDE · OH-42 Upgrade and add time (r6)",
+   "rev": "r6",
+   "stamp": "4 Dec 2026",
+   "what": "r5 plus Anvar's 4 Dec notes. Starter tab: black 'Upgrade to Pro' and a quiet 'Add more Starter time' (sheet: 3/6/12 months, now ends → new end, you pay, Stars button). On Pro: Pro tab has one button 'Add more Pro time'; Starter tab says 'Included in your Pro', no price, no button. Upgrade sheet loses the 'nothing is refunded' line. Two monthly-plan screens (renews in Telegram) that need Anvar's yes: Pulo stops the monthly renewal. Sample figures."
+  },
+  {
    "file": "plan-upgrade-difference-r5.html",
-   "title": "DECIDE · OH-42 Upgrade: pay only the difference (r5)",
+   "title": "SUPERSEDED · OH-42 Upgrade: pay only the difference (r5)",
    "rev": "r5",
    "stamp": "4 Dec 2026",
    "what": "Anvar's direction 2. On Starter, the Starter tab: your plan + one button 'Upgrade to Pro' (opens the Pro tab, as does tapping Pro). The Pro tab: 'Pay only the difference' with a soft + mark, 86 000 UZS and 362 Telegram Stars; button 'Pay 86 000 UZS'; 'UZS is approximate. You pay in Telegram Stars.' A confirmation sheet holds the figures and the Stars button. Free case and Pro → Starter. Sample figures."
