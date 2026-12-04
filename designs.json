@@ -2,8 +2,15 @@
  "updated": "2 Dec 2026",
  "designs": [
   {
+   "file": "plan-upgrade-difference-r5.html",
+   "title": "DECIDE · OH-42 Upgrade: pay only the difference (r5)",
+   "rev": "r5",
+   "stamp": "4 Dec 2026",
+   "what": "Anvar's direction 2. On Starter, the Starter tab: your plan + one button 'Upgrade to Pro' (opens the Pro tab, as does tapping Pro). The Pro tab: 'Pay only the difference' with a soft + mark, 86 000 UZS and 362 Telegram Stars; button 'Pay 86 000 UZS'; 'UZS is approximate. You pay in Telegram Stars.' A confirmation sheet holds the figures and the Stars button. Free case and Pro → Starter. Sample figures."
+  },
+  {
    "file": "plan-upgrade-everyone-r4.html",
-   "title": "DECIDE · OH-42 The upgrade, for everyone (r4)",
+   "title": "SUPERSEDED · OH-42 The upgrade, for everyone (r4)",
    "rev": "r4",
    "stamp": "4 Dec 2026",
    "what": "For an owner already paying for Starter. 1 Now → After (Starter until 12 Mar → Pro until 12 Mar; You pay 86 000 UZS, 362 Telegram Stars under it), 2 Pay the difference (one sentence, one price), 3 Just the button. 'How is this counted?' opens the sum. Free case and Pro → Starter. Sample figures in UZS."
