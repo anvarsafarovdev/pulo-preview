@@ -2,10 +2,17 @@
  "updated": "9 Dec 2026",
  "designs": [
   {
+   "file": "family-accounts-r4.html",
+   "rev": "r4",
+   "stamp": "9 Dec 2026",
+   "title": "DECIDE · OH-44 Family accounts (r4)",
+   "what": "r3 plus Anvar's two marks. The request form has no name field: one quiet line 'As Aziz · Change', filled from Telegram on the phone (needs Anvar's yes: DECISION-300 says Pulo never takes a customer's name from Telegram; today the person types it once per business). Change opens an edit sheet with a real-looking field (outlined, cursor). The 'Put it on' sheet, opened by Send: just Me, Dad, Mum; the extra lines are gone."
+  },
+  {
    "file": "family-accounts-r3.html",
    "rev": "r3",
    "stamp": "9 Dec 2026",
-   "title": "DECIDE · OH-44 Family accounts (r3)",
+   "title": "SUPERSEDED · OH-44 Family accounts (r3)",
    "what": "Anvar's marks on r2. The request form is today's for everyone; for someone on a family list, Send opens one 'Put it on' sheet (Me first, then Dad, Mum) where one tap chooses and sends, replacing the confirm page. Dad's name typed once ever, not once per shop. No family: Send opens a confirm sheet. Shorter owner card for every request ('Request', name, amount, one quiet line, 'Owes … already' chip). Fewer steps: no empty Family page (the row opens Invite), Telegram's own number popup instead of a page. 'Who hears what' is a note for Anvar, not a screen. Child's 'Dad's account' list unchanged."
   },
   {
