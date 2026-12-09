@@ -99,6 +99,9 @@ table.wh{width:100%;border-collapse:collapse;font-size:var(--t-2)}
 .pick span{padding:11px 16px;border-radius:12px;background:var(--surface);font-size:var(--t-3);color:var(--text-3);max-width:100%;overflow-wrap:break-word;line-height:1.3}
 .pick span.on{background:#1d1d1f;color:#fff;font-weight:600}
 :root[data-theme=dark] .pick span.on{background:var(--text-1);color:var(--ground)}
+.lockimg{flex:1;overflow:hidden;background:var(--ground)}.lockimg img{width:100%;display:block}
+.lockimg .ld{display:none}:root[data-theme=dark] .lockimg .li{display:none}:root[data-theme=dark] .lockimg .ld{display:block}
+.up-tx b{overflow-wrap:break-word}
 .pv-optb{display:none!important}
 </style></head><body>
 <div class="dstrip">
@@ -360,19 +363,7 @@ table.wh{width:100%;border-collapse:collapse;font-size:var(--t-2)}
  </div>
 </div></section>
 
-<section class="scr" data-s="d3"><div class="rd-screen">
- <div class="behind"><h1 class="rd-title nB">Rustam aka</h1></div>
- <div class="scrim"></div>
- <div class="sh"><div class="grab"></div>
-  <p class="bigamt in"><span class="v1">50 000</span><small>UZS</small></p>
-  <p class="sub">9 Dec 2026 · requested by <span class="nM">Aziz</span></p>
-  <p class="sub">Main store</p>
-  <div class="cells"><div><i>Due</i><b>23 Dec</b></div><div><i>Collected</i><b>0</b></div></div>
-  <div class="hist"><span>History</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
-  <div class="rd-save" style="margin-top:var(--s2)">Record payment</div>
-  <div class="q">Write it off</div>
- </div>
-</div></section>
+<section class="scr" data-s="d3"><div class="lockimg"><img class="li" src="oh44/locked-d3-light.png" alt=""><img class="ld" src="oh44/locked-d3-dark.png" alt=""></div></section>
 
 <!-- ═════════════ E · EVERYONE HEARS ═════════════ -->
 <section class="scr" data-s="e1"><div class="ac-screen">
@@ -395,29 +386,16 @@ table.wh{width:100%;border-collapse:collapse;font-size:var(--t-2)}
  </div></div>
 </div></section>
 
-<section class="scr" data-s="e3"><div class="ac-screen">
- <header class="ac-appbar"><h1 class="ac-title">Updates</h1></header>
- <div class="ac-body">
-  <div class="ac-rows">
-   <div class="ac-row"><span class="txt"><span class="k w"><span class="nM">Aziz</span> joined your family</span><span class="d">Today, 10:02</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
-   <div class="ac-row"><span class="txt"><span class="k w">New debt <span class="v1">50 000</span> UZS</span><span class="d w"><span class="nS">Test Shop Pro</span> · requested by <span class="nM">Aziz</span></span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
-  </div>
+<section class="scr" data-s="e3"><div class="ap-screen">
+ <header class="ap-appbar"><h1 class="ap-title">Updates</h1></header>
+ <div class="ap-body">
+  <div class="up-row act"><span class="up-dot"></span><span class="up-tx"><b><span class="nM">Aziz</span> joined your family</b><em>Today, 10:02</em></span><svg viewBox="0 0 24 24" style="width:18px;height:18px;color:var(--text-3);flex:none;margin-top:2px"><path d="M9 5l7 7-7 7"/></svg></div>
+  <div class="up-row act"><span class="up-dot"></span><span class="up-tx"><b><span class="nS">Test Shop Pro</span>: new debt <span class="v1">50 000</span> UZS · requested by <span class="nM">Aziz</span></b><em>Today, 14:26</em></span><svg viewBox="0 0 24 24" style="width:18px;height:18px;color:var(--text-3);flex:none;margin-top:2px"><path d="M9 5l7 7-7 7"/></svg></div>
+  <div class="up-row read"><span class="up-dot seen"></span><span class="up-tx"><b><span class="nX">Nilufar</span> left your family</b><em>Yesterday</em></span></div>
  </div>
 </div></section>
 
-<section class="scr" data-s="e4"><div class="rd-screen">
- <div class="behind"><h1 class="rd-title nS">Test Shop Pro</h1></div>
- <div class="scrim"></div>
- <div class="sh"><div class="grab"></div>
-  <p class="bigamt out"><span class="v1">50 000</span><small>UZS</small></p>
-  <p class="sub">9 Dec 2026 · requested by <span class="nM">Aziz</span></p>
-  <p class="sub">Main store</p>
-  <div class="cells"><div><i>Due</i><b>23 Dec</b></div><div><i>Paid</i><b>0</b></div></div>
-  <div class="hist"><span>History</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
-  <div class="rd-save" style="margin-top:var(--s2)">Pay</div>
-  <div class="q">Dispute</div>
- </div>
-</div></section>
+<section class="scr" data-s="e4"><div class="lockimg"><img class="li" src="oh44/locked-e4-light.png" alt=""><img class="ld" src="oh44/locked-e4-dark.png" alt=""></div></section>
 
 
 <section class="scr" data-s="n1"><div class="ac-screen note">
@@ -471,11 +449,11 @@ var CAP={
 "c6": "Removed while waiting: the row says so.",
 "d1": "Shorter card, for every request: Request · time, the name, the amount, one quiet line (by Aziz · store; for an ordinary customer, the number · store), and 'Owes 80 000 already' as a chip instead of a sentence.",
 "d2": "Approve after the parent removed Aziz: the card closes with one line.",
-"d3": "Owner's debt sheet (OH-32): 'requested by Aziz' joins the date line.",
+"d3": "The LOCKED OH-32 sheet itself, unchanged except one line: the date line reads '23 Nov 2026 · requested by Aziz'. Record payment opens today's payment sheet; Write it off and Correct amount as locked.",
 "e1": "The parent's Telegram. 'Your yes?' marks one waiting for your answer.",
 "e2": "The child's Telegram. 'Your yes?' marks one waiting for your answer.",
-"e3": "Someone Telegram can't reach gets the same lines in Updates.",
-"e4": "The parent's own debt sheet (OH-35): same date line.",
+"e3": "Updates as built (dot, line, date): the same lines for anyone Telegram can't reach.",
+"e4": "The LOCKED OH-35 sheet itself, unchanged except the same date line. Pay opens today's payment sheet. No Dispute button (OH-35 has none).",
 "n1": "NOT A SCREEN. A note for you only: who gets a message for what. Nothing like this is built into the app.",
 "c1d": "Dad chosen: Dad is ink, Aziz and Mum go grey. Nothing to type: the shop gets Dad's name from Dad's Telegram (or its own name for him, if he's in its book).",
 "c1n": "Someone in no family: his name from Telegram, no Change (your rule). Send sends."
