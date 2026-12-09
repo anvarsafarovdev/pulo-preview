@@ -2,10 +2,17 @@
  "updated": "9 Dec 2026",
  "designs": [
   {
+   "file": "family-accounts-r5.html",
+   "rev": "r5",
+   "stamp": "9 Dec 2026",
+   "title": "DECIDE · OH-44 Family accounts (r5)",
+   "what": "Anvar's marks on r4. Names come from Telegram and can't be changed (Anvar's ruling, 9 Dec; changes DECISION-300 for customers). Request form: 'Put it on' chips under the amount, his own name chosen by default, Dad and Mum grey (OH-43 chip look: chosen is ink); Send sends, no confirm step, no sheet. No family: 'As Aziz'. Following from the ruling: no name fields left anywhere: the parent's invite is only Dad or Mum + Share; the shop gets Dad's name from Dad's Telegram (or its own book name)."
+  },
+  {
    "file": "family-accounts-r4.html",
    "rev": "r4",
    "stamp": "9 Dec 2026",
-   "title": "DECIDE · OH-44 Family accounts (r4)",
+   "title": "SUPERSEDED · OH-44 Family accounts (r4)",
    "what": "r3 plus Anvar's two marks. The request form has no name field: one quiet line 'As Aziz · Change', filled from Telegram on the phone (needs Anvar's yes: DECISION-300 says Pulo never takes a customer's name from Telegram; today the person types it once per business). Change opens an edit sheet with a real-looking field (outlined, cursor). The 'Put it on' sheet, opened by Send: just Me, Dad, Mum; the extra lines are gone."
   },
   {
