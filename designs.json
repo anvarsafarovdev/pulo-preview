@@ -2,10 +2,17 @@
  "updated": "9 Dec 2026",
  "designs": [
   {
+   "file": "family-accounts-r2.html",
+   "rev": "r2",
+   "stamp": "9 Dec 2026",
+   "title": "DECIDE · OH-44 Family accounts (r2, redesign)",
+   "what": "Anvar's marks of 9 Dec: far fewer words; the app's own Me rows, request screen and owner card (no avatars or initials on people); one line per family member with the last 4 digits dimmed; the parent must choose Dad or Mum when inviting and the child sees that word (no typed names, at most one Dad and one Mum); 'Put it on: Me | Dad | Mum'; confirm is a sheet; no full Waiting page: after Send the shop page lists his requests there; the child's 'Dad's account' list; the owner's card and debt sheet with 'requested by Aziz'; messages and who hears what. Switches: dark, long names, 10 digits, 320 wide."
+  },
+  {
    "file": "family-accounts-r1.html",
    "rev": "r1",
    "stamp": "9 Dec 2026",
-   "title": "DECIDE · OH-44 Family accounts (r1)",
+   "title": "SUPERSEDED · OH-44 Family accounts (r1)",
    "what": "All five groups. A the holder: Family on Me, invite sheet (name + Telegram share, 7-day one-person link), members with joined date and last 4 digits, remove, cancel invite, number first. B the member: invite page ('What do you call them?'), used and ended links, 'Accounts you can use' on Me, his own list of what he put on each account (Anvar's choice B), Leave. C the request (51): 'Put it on' Me / Dad, Dad's name once per shop, shop already knows him, two lists, confirm, waiting / approved / declined / removed. D the owner: card 'requested by Aziz', approve refused, debt sheet line. E messages for everyone, Updates fallback, holder's debt sheet, and a 'Who hears what' table with three rows for Anvar's yes. Switches: dark, long names, 10 digits, 320 wide. Sample names and figures."
   },
   {
