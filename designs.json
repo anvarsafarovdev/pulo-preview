@@ -2,6 +2,13 @@
  "updated": "9 Dec 2026",
  "designs": [
   {
+   "file": "family-accounts-every-screen.html",
+   "rev": "locked",
+   "stamp": "9 Dec 2026",
+   "title": "LOCKED · OH-44 Family accounts: every screen on one page",
+   "what": "All 27 screens and sheets of the locked design, numbered in the order people meet them, grouped: parent, child joins, the request, the shop owner, messages. Light / Dark switch."
+  },
+  {
    "file": "family-accounts-locked.html",
    "rev": "locked",
    "stamp": "9 Dec 2026",
