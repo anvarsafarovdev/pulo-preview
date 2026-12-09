@@ -2,10 +2,17 @@
  "updated": "9 Dec 2026",
  "designs": [
   {
+   "file": "family-accounts-locked.html",
+   "rev": "locked",
+   "stamp": "9 Dec 2026",
+   "title": "LOCKED · OH-44 Family accounts",
+   "what": "Locked by Anvar 9 Dec ('approved and locked'). Identical to r5. Spec: briefs/OH-44-family-accounts-LOCKED/."
+  },
+  {
    "file": "family-accounts-r5.html",
    "rev": "r5",
    "stamp": "9 Dec 2026",
-   "title": "DECIDE · OH-44 Family accounts (r5)",
+   "title": "SUPERSEDED · OH-44 Family accounts (r5)",
    "what": "Anvar's marks on r4. Names come from Telegram and can't be changed (Anvar's ruling, 9 Dec; changes DECISION-300 for customers). Request form: 'Put it on' chips under the amount, his own name chosen by default, Dad and Mum grey (OH-43 chip look: chosen is ink); Send sends, no confirm step, no sheet. No family: 'As Aziz'. Following from the ruling: no name fields left anywhere: the parent's invite is only Dad or Mum + Share; the shop gets Dad's name from Dad's Telegram (or its own book name)."
   },
   {
