@@ -1,0 +1,523 @@
+<!DOCTYPE html><html lang="en" data-theme="light"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>OH-44 · Family accounts (r3)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css"><link rel="stylesheet" href="../appcss/app-sheets-row1.css">
+<style>
+html,body{margin:0;background:var(--ground);color:var(--text-1);font-family:'Pulo Round',-apple-system,system-ui,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box} p{margin:0}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* ── design strip (not part of the design) ── */
+.dstrip{position:fixed;z-index:60;left:0;right:0;top:0;padding:calc(var(--it,0px) + 8px) 8px 8px;background:#1d1d1f;color:#fff;font-family:-apple-system,system-ui,sans-serif}
+.dstrip .seg{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px;overflow-x:auto;scrollbar-width:none}
+.dstrip .seg::-webkit-scrollbar{display:none}
+.dstrip .seg+.seg{margin-top:5px}
+.dstrip .seg button{flex:1 0 auto;border:0;border-radius:8px;padding:7px 7px;background:transparent;color:#fffc;font:600 11px/1.15 -apple-system,system-ui,sans-serif;white-space:nowrap}
+.dstrip .seg button.on{background:#fff;color:#111}
+.dstrip .cap{margin:6px 3px 0;font-size:11.5px;line-height:1.35;color:#fffd}
+/* ── frame ── */
+.page{position:fixed;left:0;right:0;top:var(--top,170px);bottom:0;overflow:hidden;background:var(--ground)}
+html.w320 .page{left:calc(50% - 160px);right:auto;width:320px;box-shadow:0 0 0 1px #ff3b30}
+.scr{display:none;position:absolute;inset:0;flex-direction:column}
+.scr.on{display:flex}
+.scr>.ac-screen,.scr>.rd-screen,.scr>.ap-screen{flex:1}
+/* ── app classes, used as built; three small additions marked NEW ── */
+.ac-row .k.w{white-space:normal;overflow:visible;overflow-wrap:break-word}  /* long names wrap, never cut */
+.ac-row .go{width:18px;height:18px;color:var(--text-3);flex:none}
+.dimn{color:var(--text-3);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ac-row .ac-val.dimv{color:var(--text-3);font-weight:600}
+.lead{font-size:var(--t-2);color:var(--text-3);line-height:1.55;margin-top:var(--s3)}
+.lead.c{text-align:center}
+.q{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;font-size:var(--t-3);color:var(--text-2);font-weight:600}
+.q.red{color:var(--out)}
+.rd-save.red{background:var(--out);color:#fff}
+/* NEW 1 · whose account: the segmented control of the Plan page (OH-42) */
+.sw{display:flex;background:var(--surface);border-radius:12px;padding:4px}
+.sw b{flex:1;text-align:center;padding:11px 0;border-radius:9px;font-size:var(--t-3);font-weight:500;color:var(--text-2)}
+.sw b.on{background:var(--text-1);color:var(--ground);font-weight:700}
+.sw.off b{color:var(--text-2)}
+/* NEW 2 · request row: amount, one quiet line, a state chip */
+.rq .k{font-variant-numeric:tabular-nums}
+.rq .k small{font-size:var(--t-1);font-weight:600;color:var(--text-2);margin-left:5px}
+.chip{border-radius:var(--r-btn);height:26px;font-size:var(--t-2);white-space:nowrap;background:var(--dim-plate);color:var(--text-dim);align-items:center;padding:0 9px;font-weight:600;display:inline-flex;flex:none}
+.chip.w{background:var(--wait-bg);color:var(--text-2)}
+.chip.ok{color:var(--in)}
+.ac-row.new{box-shadow:inset 0 0 0 2px var(--text-1)}
+/* sheets: as the locked sheets (OH-32 / OH-42) */
+.scrim{position:absolute;inset:0;background:#0007;z-index:20}
+.sh{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--ground);border-radius:20px 20px 0 0;padding:10px var(--gut) calc(12px + var(--ib,0px));max-height:92%;overflow:auto}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--text-3);opacity:.4;margin:0 auto 16px}
+.sh h3{margin:0;font-size:var(--t-5);font-weight:700;text-align:center;overflow-wrap:break-word;letter-spacing:-.015em}
+.sh .sub{text-align:center;font-size:var(--t-2);color:var(--text-3);margin-top:4px;overflow-wrap:break-word}
+.sh .rd-save{margin-top:var(--s5)}
+.sh .rd-lab:first-of-type{margin-top:var(--s4)}
+.bigamt{text-align:center;font-size:min(var(--t-7),9.6vw);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bigamt small{font-size:.42em;font-weight:600;margin-left:6px}
+.bigamt.in{color:var(--in)}.bigamt.out{color:var(--out)}
+.cells{display:flex;gap:8px;margin-top:var(--s4)}.cells div{flex:1;background:var(--surface);border-radius:12px;padding:10px 12px}
+.cells i{display:block;font-style:normal;font-size:var(--t-1);color:var(--text-3)}.cells b{display:block;font-size:var(--t-3);margin-top:2px;font-variant-numeric:tabular-nums}
+.hist{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;font-size:var(--t-3);font-weight:700;margin-top:4px}
+.hist svg{width:18px;height:18px;color:var(--text-3)}
+.sh .rd-save+.q{margin-top:2px}
+/* the faint page behind a sheet */
+.behind{padding:var(--s5) var(--gut)}
+.behind .rd-title{opacity:.9}
+/* empty / info pages */
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 var(--gut);text-align:center}
+.mid .rd-title{font-size:var(--t-6)}
+/* toast (F4-style) */
+.toast{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);background:var(--text-1);color:var(--ground);font-size:var(--t-2);font-weight:600;padding:9px 14px;border-radius:999px;white-space:nowrap;z-index:9}
+/* telegram mock */
+.chat{border-radius:16px;padding:6px 10px 12px;background:color-mix(in srgb,var(--in) 7%,var(--ground))}
+.who{font-size:var(--t-1);color:var(--text-3);margin:10px 4px 4px;display:flex;align-items:center;gap:6px}
+.bub{background:var(--ground);border-radius:14px 14px 14px 4px;padding:9px 12px;font-size:var(--t-3);max-width:94%;overflow-wrap:break-word}
+:root[data-theme=dark] .bub{background:var(--surface)}
+.bub .tm{float:right;font-size:var(--t-1);color:var(--text-3);margin:6px 0 0 10px}
+.ib{max-width:94%;margin-top:4px;border-radius:10px;background:color-mix(in srgb,var(--text-1) 9%,transparent);text-align:center;padding:9px;font-size:var(--t-2);font-weight:600}
+.ask{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:var(--wait-bg);color:var(--text-2);border-radius:6px;padding:2px 6px}
+/* who hears what */
+table.wh{width:100%;border-collapse:collapse;font-size:var(--t-2)}
+.wh th{text-align:left;font-weight:700;color:var(--text-2);padding:8px 4px;border-bottom:1px solid var(--track)}
+.wh td{padding:10px 4px;border-bottom:1px solid var(--track);vertical-align:top}
+.wh td:first-child{width:44%}
+.wh .y{color:var(--in);font-weight:700}.wh .n{color:var(--text-3)}
+.ap-for.fam,.ap-res.fam{white-space:normal;overflow-wrap:break-word;display:block}
+.ac-row.pick{min-height:64px}
+.chip.owes{margin-top:var(--s2);background:var(--wait-bg);color:var(--text-2)}
+.tgpop{position:absolute;z-index:22;left:50%;top:40%;transform:translate(-50%,-50%);width:min(290px,86%);background:var(--ground);border-radius:14px;padding:18px 18px 6px;box-shadow:0 12px 40px #0006;font-family:-apple-system,system-ui,sans-serif}
+.tgt{font-weight:600;font-size:16px}.tgb{font-size:14px;color:var(--text-2);margin-top:6px}
+.tga{display:flex;justify-content:flex-end;gap:22px;margin-top:14px;padding:8px 0;font-weight:600;font-size:14px;color:#2481cc}
+.ac-screen.note{background:repeating-linear-gradient(45deg,var(--ground) 0 14px,color-mix(in srgb,var(--wait-bg) 45%,var(--ground)) 14px 28px)}
+.notetag{display:inline-block;margin-top:6px;font-size:var(--t-2);font-weight:700;background:var(--wait-bg);color:var(--text-2);padding:4px 10px;border-radius:8px}
+.pv-optb{display:none!important}
+</style></head><body>
+<div class="dstrip">
+ <div class="seg" id="grp"></div>
+ <div class="seg" id="scr"></div>
+ <div class="seg" id="opt"><button data-o="theme">Dark</button><button data-o="long">Long names</button><button data-o="huge">10 digits</button><button data-o="w320">320 wide</button></div>
+ <p class="cap" id="cap"></p>
+</div>
+<div class="page">
+
+<!-- ═════════════ A · THE HOLDER (Rustam) ═════════════ -->
+<section class="scr" data-s="a1"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Me</h1></header>
+ <div class="ac-body">
+  <div class="ac-me ac-me-p"><span class="txt"><span class="nm nF">Rustam</span><span class="ph">+998 90 123 45 67</span></span></div>
+  <p class="ac-lab">Family</p>
+  <div class="ac-rows">
+   <div class="ac-row"><span class="txt"><span class="k">Your family</span><span class="d w"><span class="nM">Aziz</span>, <span class="nX">Nilufar</span></span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+  <div class="ac-rows ac-group">
+   <div class="ac-row"><span class="txt"><span class="k">Language</span></span><span class="ac-val">English</span></div>
+   <div class="ac-row"><span class="txt"><span class="k">Dark mode</span></span></div>
+   <div class="ac-row"><span class="txt"><span class="k">Vibration</span></span></div>
+   <div class="ac-row"><span class="txt"><span class="k">Terms of use</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+ </div></div></section>
+
+<section class="scr" data-s="a2"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Me</h1></header>
+ <div class="ac-body"><div class="ac-me ac-me-p"><span class="txt"><span class="nm nF">Rustam</span><span class="ph">+998 90 123 45 67</span></span></div>
+ <p class="ac-lab">Family</p><div class="ac-rows"><div class="ac-row"><span class="txt"><span class="k">Your family</span><span class="d">Let family buy on your account</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3>Invite</h3>
+  <p class="rd-lab">Their name</p>
+  <div class="sr-field" style="color:var(--text-3)">Name</div>
+  <p class="rd-lab">You are their</p>
+  <div class="sw off"><b>Dad</b><b>Mum</b></div>
+  <p class="lead">They can buy on your account at any Pulo shop. You're told about each purchase.</p>
+  <div class="rd-save" aria-disabled="true">Share in Telegram</div>
+ </div>
+</div></section>
+
+<section class="scr" data-s="a3"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Your family</h1></header>
+ <div class="ac-body">
+  <div class="ac-rows">
+   <div class="ac-row"><span class="txt"><span class="k w"><span class="nM">Aziz</span> <span class="dimn">· ••45 67</span></span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="ac-row"><span class="txt"><span class="k w"><span class="nX">Nilufar</span> <span class="dimn">· ••08 19</span></span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="ac-row"><span class="txt"><span class="k w"><span class="nP">Sardor</span> <span class="dimn">· invited</span></span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+ </div>
+ <div class="rd-foot"><div class="rd-save">Invite</div></div>
+</div></section>
+
+<section class="scr" data-s="a4"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Your family</h1></header>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3>Invite</h3>
+  <p class="rd-lab">Their name</p>
+  <div class="sr-field nM">Aziz</div>
+  <p class="rd-lab">You are their</p>
+  <div class="sw"><b class="on">Dad</b><b>Mum</b></div>
+  <p class="lead">The link works once, for 7 days.</p>
+  <div class="rd-save"><svg viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M21 4L3 11l6 2.5L11.5 20 21 4z"/><path d="M9 13.5L21 4"/></svg>Share in Telegram</div>
+ </div>
+</div></section>
+
+<section class="scr" data-s="a4b"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Your family</h1></header>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3>Invite</h3>
+  <p class="rd-lab">Their name</p>
+  <div class="sr-field nM">Aziz</div>
+  <p class="rd-lab">You are their</p>
+  <div class="sw off"><b>Dad</b><b>Mum</b></div>
+  <p class="lead">The link works once, for 7 days.</p>
+  <p class="rd-why" style="margin:var(--s5) 0 var(--s3)">Choose Dad or Mum.</p>
+  <div class="rd-save" aria-disabled="true" style="margin-top:0">Share in Telegram</div>
+ </div>
+</div></section>
+
+<section class="scr" data-s="a5"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Your family</h1></header>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3 class="nM">Aziz</h3>
+  <p class="sub">••45 67 · joined 9 Dec</p>
+  <p class="lead c">Removing stops new purchases on your account. What's recorded stays yours.</p>
+  <div class="rd-save red">Remove</div>
+  <div class="q">Not now</div>
+ </div>
+</div></section>
+
+<section class="scr" data-s="a6"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Your family</h1></header>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3 class="nP">Sardor</h3>
+  <p class="sub">Invited 9 Dec · link ends 16 Dec</p>
+  <div class="rd-save red">Cancel invite</div>
+  <div class="q">Keep it</div>
+ </div>
+</div></section>
+
+<section class="scr" data-s="a7"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Me</h1></header>
+ <div class="ac-body"><div class="ac-me ac-me-p"><span class="txt"><span class="nm nF">Rustam</span></span></div>
+ <p class="ac-lab">Family</p><div class="ac-rows"><div class="ac-row"><span class="txt"><span class="k">Your family</span><span class="d">Let family buy on your account</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div></div></div>
+ <div class="scrim"></div>
+ <div class="tgpop"><p class="tgt">Share your phone number?</p><p class="tgb">Pulo will see your phone number. Shops record debts by number.</p><div class="tga"><span>Cancel</span><span>Share</span></div></div>
+</div></section>
+
+<!-- ═════════════ B · THE MEMBER (Aziz) ═════════════ -->
+<section class="scr" data-s="b1"><div class="rd-screen">
+ <div class="mid">
+  <h1 class="rd-title"><span class="role">Dad</span> invites you</h1>
+  <p class="lead c">as <span class="nM">Aziz</span> · from ••12 34</p>
+  <p class="lead c" style="font-size:var(--t-3);color:var(--text-2);margin-top:var(--s5)">Buy on <span class="role">Dad</span>'s account at any Pulo shop. You won't see <span class="role">Dad</span>'s debts.</p>
+ </div>
+ <div class="rd-foot"><div class="rd-save">Join</div><div class="q">Not now</div></div>
+</div></section>
+
+<section class="scr" data-s="b2"><div class="rd-screen">
+ <div class="mid"><h1 class="rd-title">Link already used</h1><p class="lead c">Ask for a new one.</p></div>
+ <div class="rd-foot"><div class="rd-save">Open Pulo</div></div>
+</div></section>
+
+<section class="scr" data-s="b3"><div class="rd-screen">
+ <div class="mid"><h1 class="rd-title">Link has ended</h1><p class="lead c">Ask for a new one.</p></div>
+ <div class="rd-foot"><div class="rd-save">Open Pulo</div></div>
+</div></section>
+
+<section class="scr" data-s="b4"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Me</h1></header>
+ <div class="ac-body">
+  <div class="ac-me ac-me-p"><span class="txt"><span class="nm nM">Aziz</span><span class="ph">+998 93 765 45 67</span></span></div>
+  <p class="ac-lab">Family</p>
+  <div class="ac-rows">
+   <div class="ac-row"><span class="txt"><span class="k">Dad's account</span><span class="d">1 waiting</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="ac-row"><span class="txt"><span class="k">Mum's account</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="ac-row"><span class="txt"><span class="k">Your family</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+  <div class="ac-rows ac-group">
+   <div class="ac-row"><span class="txt"><span class="k">Language</span></span><span class="ac-val">English</span></div>
+   <div class="ac-row"><span class="txt"><span class="k">Dark mode</span></span></div>
+  </div>
+ </div></div></section>
+
+<section class="scr" data-s="b5"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Dad's account</h1></header>
+ <div class="ac-body">
+  <div class="ac-rows">
+   <div class="ac-row rq"><span class="txt"><span class="k"><span class="v1">50 000</span><small>UZS</small></span><span class="d w nS">Test Shop Pro</span></span><span class="chip w">Waiting</span></div>
+   <div class="ac-row rq"><span class="txt"><span class="k"><span class="v2">120 000</span><small>UZS</small></span><span class="d w nS2">Oila Market</span></span><span class="chip ok">Approved</span></div>
+   <div class="ac-row rq"><span class="txt"><span class="k"><span class="v3">35 000</span><small>UZS</small></span><span class="d w nS">Test Shop Pro</span></span><span class="chip">Declined</span></div>
+  </div>
+ </div>
+ <div class="rd-foot"><div class="q red">Leave</div></div>
+</div></section>
+
+<section class="scr" data-s="b6"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Dad's account</h1></header>
+ <div class="mid"><p class="lead c" style="font-size:var(--t-3)">Nothing yet. At a shop, choose Dad.</p></div>
+ <div class="rd-foot"><div class="q red">Leave</div></div>
+</div></section>
+
+<section class="scr" data-s="b7"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Dad's account</h1></header>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3>Leave Dad's account?</h3>
+  <p class="lead c">Anything still waiting won't be recorded. Dad is told.</p>
+  <div class="rd-save red">Leave</div>
+  <div class="q">Not now</div>
+ </div>
+</div></section>
+
+<!-- ═════════════ C · THE REQUEST (drawing 51, redrawn) ═════════════ -->
+<section class="scr" data-s="c1"><div class="rd-screen">
+ <header class="rd-appbar"><div class="rd-head"><h1 class="rd-title nS">Test Shop Pro</h1></div></header>
+ <div class="rd-body">
+  <p class="rd-lab" style="margin-top:0">Amount</p><div class="rd-amt"><b class="v1" style="font-size:min(var(--t-7),9.4vw);font-variant-numeric:tabular-nums;letter-spacing:-.02em">50 000</b><br><span class="rd-cur">UZS</span></div>
+  <p class="rd-lab">Your name</p>
+  <div class="sr-field nM">Aziz</div>
+ </div>
+ <div class="rd-foot"><div class="rd-save">Send</div></div>
+</div></section>
+
+<section class="scr" data-s="c2"><div class="rd-screen">
+ <header class="rd-appbar"><div class="rd-head"><h1 class="rd-title nS">Test Shop Pro</h1></div></header>
+ <div class="rd-body"><p class="rd-lab" style="margin-top:0">Amount</p><div class="rd-amt"><b class="v1" style="font-size:min(var(--t-7),9.4vw);font-variant-numeric:tabular-nums;letter-spacing:-.02em">50 000</b><br><span class="rd-cur">UZS</span></div></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <p class="bigamt"><span class="v1">50 000</span><small>UZS</small></p>
+  <p class="sub nS">Test Shop Pro</p>
+  <p class="rd-lab" style="margin-top:var(--s5)">Put it on</p>
+  <div class="ac-rows">
+   <div class="ac-row pick"><span class="txt"><span class="k">Me</span><span class="d">Your name and number</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="ac-row pick"><span class="txt"><span class="k">Dad</span><span class="d">Dad's name and number</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="ac-row pick"><span class="txt"><span class="k">Mum</span><span class="d">Mum's name and number</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+  <p class="lead c">It's a debt once the shop approves.</p>
+ </div>
+</div></section>
+<section class="scr" data-s="c3"><div class="rd-screen">
+ <header class="rd-appbar"><div class="rd-head"><h1 class="rd-title nS">Test Shop Pro</h1></div></header>
+ <div class="rd-body"><p class="rd-lab" style="margin-top:0">Amount</p><div class="rd-amt"><b class="v1" style="font-size:min(var(--t-7),9.4vw);font-variant-numeric:tabular-nums;letter-spacing:-.02em">50 000</b><br><span class="rd-cur">UZS</span></div></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <p class="bigamt"><span class="v1">50 000</span><small>UZS</small></p>
+  <p class="sub">on Dad's account · <span class="nS">Test Shop Pro</span></p>
+  <p class="rd-lab">Dad's name</p>
+  <div class="sr-field" style="color:var(--text-3)">Name</div>
+  <p class="lead">Asked once. Every shop then gets this name.</p>
+  <div class="rd-save" aria-disabled="true">Send</div>
+  <div class="q">Back</div>
+ </div>
+</div></section>
+<section class="scr" data-s="c4"><div class="rd-screen">
+ <header class="rd-appbar"><div class="rd-head"><h1 class="rd-title nS">Test Shop Pro</h1></div></header>
+ <div class="rd-body"><p class="rd-lab" style="margin-top:0">Amount</p><div class="rd-amt"><b class="v1" style="font-size:min(var(--t-7),9.4vw);font-variant-numeric:tabular-nums;letter-spacing:-.02em">50 000</b><br><span class="rd-cur">UZS</span></div></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <p class="bigamt"><span class="v1">50 000</span><small>UZS</small></p>
+  <p class="sub nS">Test Shop Pro</p>
+  <p class="lead c">It's a debt once the shop approves.</p>
+  <div class="rd-save">Confirm</div>
+  <div class="q">Change</div>
+ </div>
+</div></section>
+
+
+
+<section class="scr" data-s="c5"><div class="rd-screen">
+ <header class="rd-appbar"><div class="rd-head"><h1 class="rd-title nS">Test Shop Pro</h1></div></header>
+ <div class="rd-body">
+  <div class="ac-rows">
+   <div class="ac-row rq new"><span class="txt"><span class="k"><span class="v1">50 000</span><small>UZS</small></span><span class="d">Dad · now</span></span><span class="chip w">Waiting</span></div>
+   <div class="ac-row rq"><span class="txt"><span class="k"><span class="v2">120 000</span><small>UZS</small></span><span class="d">Me · 14:02</span></span><span class="chip w">Waiting</span></div>
+   <div class="ac-row rq"><span class="txt"><span class="k"><span class="v3">35 000</span><small>UZS</small></span><span class="d">Dad · 3 Dec</span></span><span class="chip">Declined</span></div>
+   <div class="ac-row rq"><span class="txt"><span class="k">18 000<small>UZS</small></span><span class="d">Me · 28 Nov</span></span><span class="chip ok">Approved</span></div>
+  </div>
+ </div>
+ <span class="toast">Sent</span>
+ <div class="rd-foot"><div class="rd-save">New request</div></div>
+</div></section>
+
+<section class="scr" data-s="c6"><div class="rd-screen">
+ <header class="rd-appbar"><div class="rd-head"><h1 class="rd-title nS">Test Shop Pro</h1></div></header>
+ <div class="rd-body">
+  <div class="ac-rows">
+   <div class="ac-row rq"><span class="txt"><span class="k"><span class="v1">50 000</span><small>UZS</small></span><span class="d">Dad · removed you</span></span><span class="chip">Not recorded</span></div>
+   <div class="ac-row rq"><span class="txt"><span class="k"><span class="v2">120 000</span><small>UZS</small></span><span class="d">Me · 14:02</span></span><span class="chip ok">Approved</span></div>
+  </div>
+ </div>
+ <div class="rd-foot"><div class="rd-save">New request</div></div>
+</div></section>
+
+<!-- ═════════════ D · THE SHOP OWNER ═════════════ -->
+<section class="scr" data-s="d1"><div class="ap-screen">
+ <header class="ap-appbar"><h1 class="ap-title">Updates</h1></header>
+ <div class="ap-body">
+  <div class="ap-card">
+   <p class="ap-kind"><span class="ap-kind-word">Request</span><span class="ap-when">2 min ago</span></p>
+   <p class="ap-name nB">Rustam aka</p>
+   <p class="ap-amt"><span class="v1">50 000</span> <span class="ap-cur">UZS</span></p>
+   <p class="ap-for fam">by <b class="nM">Aziz</b> · Main store</p>
+   <span class="chip owes">Owes 80 000 already</span>
+   <div class="ap-acts"><span class="ap-yes">Approve</span><span class="ap-no" style="display:inline-flex;align-items:center;justify-content:center">Decline</span></div>
+  </div>
+  <div class="ap-card" style="margin-top:var(--s3)">
+   <p class="ap-kind"><span class="ap-kind-word">Request</span><span class="ap-when">5 min ago</span></p>
+   <p class="ap-name">Gulnora</p>
+   <p class="ap-amt">18 000 <span class="ap-cur">UZS</span></p>
+   <p class="ap-for fam">+998 90 555 12 34 · Main store</p>
+   <div class="ap-acts"><span class="ap-yes">Approve</span><span class="ap-no" style="display:inline-flex;align-items:center;justify-content:center">Decline</span></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="scr" data-s="d2"><div class="ap-screen">
+ <header class="ap-appbar"><h1 class="ap-title">Updates</h1></header>
+ <div class="ap-body">
+  <div class="ap-card" data-decided="">
+   <p class="ap-kind"><span class="ap-kind-word">Request</span><span class="ap-when">2 min ago</span></p>
+   <p class="ap-name nB">Rustam aka</p>
+   <p class="ap-amt"><span class="v1">50 000</span> <span class="ap-cur">UZS</span></p>
+   <p class="ap-res fam">Not recorded · <span class="nM">Aziz</span> can no longer use this account.</p>
+  </div>
+ </div>
+</div></section>
+
+<section class="scr" data-s="d3"><div class="rd-screen">
+ <div class="behind"><h1 class="rd-title nB">Rustam aka</h1></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <p class="bigamt in"><span class="v1">50 000</span><small>UZS</small></p>
+  <p class="sub">9 Dec 2026 · requested by <span class="nM">Aziz</span></p>
+  <p class="sub">Main store</p>
+  <div class="cells"><div><i>Due</i><b>23 Dec</b></div><div><i>Collected</i><b>0</b></div></div>
+  <div class="hist"><span>History</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  <div class="rd-save" style="margin-top:var(--s2)">Record payment</div>
+  <div class="q">Write it off</div>
+ </div>
+</div></section>
+
+<!-- ═════════════ E · EVERYONE HEARS ═════════════ -->
+<section class="scr" data-s="e1"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Rustam's Telegram</h1></header>
+ <div class="ac-body"><div class="chat">
+  <p class="who">Pulo</p><div class="bub"><b class="nM">Aziz</b> joined your family.<span class="tm">10:02</span></div><div class="ib">Open</div>
+  <p class="who">Pulo <span class="ask">your yes?</span></p><div class="bub"><b class="nM">Aziz</b> asked <span class="nS">Test Shop Pro</span> for <span class="v1">50 000</span> UZS on your account.<span class="tm">14:20</span></div>
+  <p class="who">Pulo</p><div class="bub"><span class="nS">Test Shop Pro</span>: new debt <b><span class="v1">50 000</span> UZS</b> · requested by <span class="nM">Aziz</span><span class="tm">14:26</span></div><div class="ib">Open</div>
+  <p class="who">Pulo</p><div class="bub"><b class="nM">Aziz</b> left your family.<span class="tm">18:40</span></div>
+ </div></div>
+</div></section>
+
+<section class="scr" data-s="e2"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Aziz's Telegram</h1></header>
+ <div class="ac-body"><div class="chat">
+  <p class="who">Pulo</p><div class="bub"><span class="nS">Test Shop Pro</span> approved <b><span class="v1">50 000</span> UZS</b> on Dad's account.<span class="tm">14:26</span></div><div class="ib">Open</div>
+  <p class="who">Pulo</p><div class="bub"><span class="nS">Test Shop Pro</span> declined <b><span class="v1">50 000</span> UZS</b> on Dad's account.<span class="tm">14:31</span></div>
+  <p class="who">Pulo</p><div class="bub">Dad removed you. Anything waiting wasn't recorded.<span class="tm">19:05</span></div>
+  <p class="who">Pulo <span class="ask">your yes?</span></p><div class="bub">Dad disputed <b><span class="v1">50 000</span> UZS</b> at <span class="nS">Test Shop Pro</span>.<span class="tm">20:10</span></div>
+ </div></div>
+</div></section>
+
+<section class="scr" data-s="e3"><div class="ac-screen">
+ <header class="ac-appbar"><h1 class="ac-title">Updates</h1></header>
+ <div class="ac-body">
+  <div class="ac-rows">
+   <div class="ac-row"><span class="txt"><span class="k w"><span class="nM">Aziz</span> joined your family</span><span class="d">Today, 10:02</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="ac-row"><span class="txt"><span class="k w">New debt <span class="v1">50 000</span> UZS</span><span class="d w"><span class="nS">Test Shop Pro</span> · requested by <span class="nM">Aziz</span></span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+ </div>
+</div></section>
+
+<section class="scr" data-s="e4"><div class="rd-screen">
+ <div class="behind"><h1 class="rd-title nS">Test Shop Pro</h1></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <p class="bigamt out"><span class="v1">50 000</span><small>UZS</small></p>
+  <p class="sub">9 Dec 2026 · requested by <span class="nM">Aziz</span></p>
+  <p class="sub">Main store</p>
+  <div class="cells"><div><i>Due</i><b>23 Dec</b></div><div><i>Paid</i><b>0</b></div></div>
+  <div class="hist"><span>History</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  <div class="rd-save" style="margin-top:var(--s2)">Pay</div>
+  <div class="q">Dispute</div>
+ </div>
+</div></section>
+
+
+<section class="scr" data-s="n1"><div class="ac-screen note">
+ <header class="ac-appbar"><h1 class="ac-title">Who hears what</h1><p class="notetag">A note for you. Not a screen in the app.</p></header>
+ <div class="ac-body">
+  <table class="wh">
+   <tr><th>When</th><th>Parent</th><th>Child</th><th>Shop</th></tr>
+   <tr><td>Child joins</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+   <tr><td>Child sends</td><td class="y">✓ <span class="ask">yes?</span></td><td class="n">–</td><td class="y">✓</td></tr>
+   <tr><td>Shop approves</td><td class="y">✓</td><td class="y">✓</td><td class="n">–</td></tr>
+   <tr><td>Shop declines</td><td class="y">✓ <span class="ask">yes?</span></td><td class="y">✓</td><td class="n">–</td></tr>
+   <tr><td>Parent removes child</td><td class="n">–</td><td class="y">✓</td><td class="n">–</td></tr>
+   <tr><td>Child leaves</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+   <tr><td>Parent disputes</td><td class="n">–</td><td class="y">✓ <span class="ask">yes?</span></td><td class="y">✓</td></tr>
+   <tr><td>Parent deletes account</td><td class="n">–</td><td class="y">✓</td><td class="n">–</td></tr>
+   <tr><td>Invite ends unused</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+  </table>
+  <p class="lead">✓ = a Telegram message, and the same line in Updates. – = they did it, or it isn't theirs.</p>
+ </div>
+</div></section>
+</div>
+<script src="../tg.js"></script><script src="../frame.js"></script>
+<script>
+var H=document.documentElement;var TG=window.Telegram&&window.Telegram.WebApp;if(TG&&TG.platform&&TG.platform!=='unknown'){try{TG.expand();var a=TG.safeAreaInset||{},c=TG.contentSafeAreaInset||{};H.style.setProperty('--it',((a.top||0)+(c.top||0))+'px');H.style.setProperty('--ib',((a.bottom||0)+(c.bottom||0))+'px')}catch(e){}}
+var G=[
+ ['A','Parent',[['a1','Me'],['a2','Nobody yet'],['a3','Family'],['a4','Invite'],['a4b','Invite · not chosen'],['a5','Remove'],['a6','Cancel invite'],['a7','Number first']]],
+ ['B','Child joins',[['b1','Invite'],['b2','Link used'],['b3','Link ended'],['b4','Me'],['b5',"Dad's account"],['b6','Empty'],['b7','Leave']]],
+ ['C','Request',[['c1','Form'],['c2','Put it on'],['c3','Dad · first time'],['c4','No family'],['c5','After Send'],['c6','Removed']]],
+ ['D','Owner',[['d1','Cards'],['d2','Refused'],['d3','Debt sheet']]],
+ ['E','Messages',[['e1','Parent'],['e2','Child'],['e3','Updates'],['e4','Parent debt sheet']]],
+ ['N','Note',[['n1','Who hears what']]]
+];
+var CAP={
+"a1": "Me (OH-5). One row under Family: who can use the account.",
+"a2": "Nobody yet: the row opens the Invite sheet straight away. No empty page (one step less).",
+"a3": "One line per person: the name, the last 4 digits dimmed. 'invited' until they join. Tap a row to remove or cancel.",
+"a4": "Invite: their name, and Dad or Mum (the parent must choose). The child sees that word.",
+"a4b": "Neither chosen: Share stays grey.",
+"a5": "Remove in one sheet. Plain red button: no money moves, and they can be invited again.",
+"a6": "Cancel an invite.",
+"a7": "Number not shared yet: Telegram's own popup comes up when he taps Invite. No extra page (one step less).",
+"b1": "The link opens this. Nothing to type. Join or Not now.",
+"b2": "The link was already used.",
+"b3": "Older than 7 days, or cancelled.",
+"b4": "The child's Me: a row per account he can use, and his own family.",
+"b5": "Your choice B, as you approved it: everything he asked for on Dad's account, every shop.",
+"b6": "Before he has used it.",
+"b7": "Leave: one sentence, red button.",
+"c1": "The form is today's, for everyone: the amount, 'Your name' the first time at a shop, Send.",
+"c2": "Someone on a family list: Send opens this. Me is the first row. One tap chooses AND sends: this replaces today's confirm page (one step less).",
+"c3": "Dad chosen, and no name for Dad yet (the very first time only): type it once, Send. After that every shop gets it without asking.",
+"c4": "Someone in no family: Send opens a confirm sheet (was a page).",
+"c5": "After Send: his requests at this shop, newest on top, 'Sent' toast. No full Waiting page. This changes drawing 51 for every customer.",
+"c6": "Removed while waiting: the row says so.",
+"d1": "Shorter card, for every request: Request · time, the name, the amount, one quiet line (by Aziz · store; for an ordinary customer, the number · store), and 'Owes 80 000 already' as a chip instead of a sentence.",
+"d2": "Approve after the parent removed Aziz: the card closes with one line.",
+"d3": "Owner's debt sheet (OH-32): 'requested by Aziz' joins the date line.",
+"e1": "The parent's Telegram. 'Your yes?' marks one waiting for your answer.",
+"e2": "The child's Telegram. 'Your yes?' marks one waiting for your answer.",
+"e3": "Someone Telegram can't reach gets the same lines in Updates.",
+"e4": "The parent's own debt sheet (OH-35): same date line.",
+"n1": "NOT A SCREEN. A note for you only: who gets a message for what. Nothing like this is built into the app."
+};
+var L={nF:['Rustam','Rustamjon Abdurakhmonov Akbar'],nB:['Rustam aka','Rustamjon aka Abdurakhmonov 2'],nM:['Aziz','Azizbek Rustamjonovich Akbarov'],nS:['Test Shop Pro','Toshkent Oziq-Ovqat Do’koni 1'],nS2:['Oila Market','Oila Market Chilonzor filiali 3'],nX:['Nilufar','Nilufar Abdurakhmonova Rustamq.'],nP:['Sardor','Sardorbek Abdurakhmonov Rustam']};
+var V={v1:['50 000','1 250 000 000'],v2:['120 000','2 400 000 000'],v3:['35 000','9 999 999 999']};
+var cur='a1',grp='A';
+function q(s){return [].slice.call(document.querySelectorAll(s))}
+function setTop(){H.style.setProperty('--top',document.querySelector('.dstrip').offsetHeight+'px')}
+function drawGroups(){var g=document.getElementById('grp');g.innerHTML='';G.forEach(function(x){var b=document.createElement('button');b.textContent=x[0]+' · '+x[1];b.className=x[0]===grp?'on':'';b.onclick=function(){go(x[2][0][0])};g.appendChild(b)})}
+function drawScreens(){var s=document.getElementById('scr');s.innerHTML='';G.filter(function(x){return x[0]===grp})[0][2].forEach(function(y){var b=document.createElement('button');b.textContent=y[1];b.className=y[0]===cur?'on':'';b.onclick=function(){go(y[0])};s.appendChild(b)})}
+function go(v){cur=v;grp=v.charAt(0).toUpperCase();q('.scr').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===v)});drawGroups();drawScreens();document.getElementById('cap').textContent=CAP[v]+(v==='n1'?'':' Sample names and figures.');setTop()}
+var O={theme:0,long:0,huge:0,w320:0};
+function apply(){var i=O.long?1:0,j=O.huge?1:0;Object.keys(L).forEach(function(k){q('.'+k).forEach(function(e){e.textContent=L[k][i]})});Object.keys(V).forEach(function(k){q('.'+k).forEach(function(e){e.textContent=V[k][j]})});
+ H.classList.toggle('w320',!!O.w320);var th=O.theme?'dark':'light';if(window.PT&&PT.setTheme)PT.setTheme(th);else H.setAttribute('data-theme',th);
+ q('#opt button').forEach(function(b){b.classList.toggle('on',!!O[b.getAttribute('data-o')])});setTop()}
+q('#opt button').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-o');O[k]=O[k]?0:1;apply()}});
+window.addEventListener('resize',setTop);
+go('a1');apply();
+</script></body></html>

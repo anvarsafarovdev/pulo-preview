@@ -2,10 +2,17 @@
  "updated": "9 Dec 2026",
  "designs": [
   {
+   "file": "family-accounts-r3.html",
+   "rev": "r3",
+   "stamp": "9 Dec 2026",
+   "title": "DECIDE · OH-44 Family accounts (r3)",
+   "what": "Anvar's marks on r2. The request form is today's for everyone; for someone on a family list, Send opens one 'Put it on' sheet (Me first, then Dad, Mum) where one tap chooses and sends, replacing the confirm page. Dad's name typed once ever, not once per shop. No family: Send opens a confirm sheet. Shorter owner card for every request ('Request', name, amount, one quiet line, 'Owes … already' chip). Fewer steps: no empty Family page (the row opens Invite), Telegram's own number popup instead of a page. 'Who hears what' is a note for Anvar, not a screen. Child's 'Dad's account' list unchanged."
+  },
+  {
    "file": "family-accounts-r2.html",
    "rev": "r2",
    "stamp": "9 Dec 2026",
-   "title": "DECIDE · OH-44 Family accounts (r2, redesign)",
+   "title": "SUPERSEDED · OH-44 Family accounts (r2)",
    "what": "Anvar's marks of 9 Dec: far fewer words; the app's own Me rows, request screen and owner card (no avatars or initials on people); one line per family member with the last 4 digits dimmed; the parent must choose Dad or Mum when inviting and the child sees that word (no typed names, at most one Dad and one Mum); 'Put it on: Me | Dad | Mum'; confirm is a sheet; no full Waiting page: after Send the shop page lists his requests there; the child's 'Dad's account' list; the owner's card and debt sheet with 'requested by Aziz'; messages and who hears what. Switches: dark, long names, 10 digits, 320 wide."
   },
   {
