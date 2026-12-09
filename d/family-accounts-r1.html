@@ -1,0 +1,691 @@
+<!DOCTYPE html><html lang="en" data-theme="light" data-c="a1"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>OH-44 · Family accounts (r1)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css"><link rel="stylesheet" href="../appcss/app-sheets-row1.css">
+<style>
+:root{--g:#1F7A3E;--r:#B3261E;--amb:#8A6100;--ambt:#F6EBD2;--line:color-mix(in srgb,var(--text-1) 9%,transparent)}
+:root[data-theme=dark]{--g:#5FD08A;--r:#F08A8A;--amb:#E8C25A;--ambt:#3A3220}
+html,body{margin:0;background:var(--ground);color:var(--text-1);font-family:'Pulo Round',-apple-system,system-ui,sans-serif;line-height:1.4;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}
+p{margin:0}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+/* design strip */
+.dstrip{position:fixed;z-index:60;left:0;right:0;top:0;padding:calc(var(--it,0px) + 8px) 8px 8px;background:#1d1d1f;color:#fff;font-family:-apple-system,system-ui,sans-serif}
+.dstrip .seg{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px;overflow-x:auto;scrollbar-width:none}
+.dstrip .seg::-webkit-scrollbar{display:none}
+.dstrip .seg+.seg{margin-top:5px}
+.dstrip .seg button{flex:1 0 auto;border:0;border-radius:8px;padding:7px 7px;background:transparent;color:#fffc;font:600 11px/1.15 -apple-system,system-ui,sans-serif;white-space:nowrap}
+.dstrip .seg button.on{background:#fff;color:#111}
+.dstrip .cap{margin:6px 3px 0;font-size:11.5px;line-height:1.35;color:#fffd;min-height:46px}
+/* page frame */
+.page{position:fixed;left:0;right:0;top:var(--top,190px);bottom:0;overflow:hidden}
+html.w320 .page{left:calc(50% - 160px);right:auto;width:320px;box-shadow:0 0 0 1px #ff3b30}
+.scr{display:none;position:absolute;inset:0;flex-direction:column}
+.scr.on{display:flex}
+.body{flex:1;overflow:auto;padding:6px 23px 20px}
+.foot{padding:10px 23px calc(16px + var(--ib,0px))}
+.ab{display:flex;align-items:center;gap:4px;height:48px;padding:0 10px;flex:none}
+.ab svg{width:24px;height:24px;color:var(--text-2)}
+.ab b{font-size:var(--t-4);font-weight:600}
+h1.t{margin:4px 0 0;font-size:var(--t-6);font-weight:600;overflow-wrap:break-word}
+.lead{font-size:var(--t-3);color:var(--text-2);margin-top:8px}
+.lab{font-size:var(--t-2);color:var(--text-3);margin:22px 4px 8px}
+/* rows (OH-38 rhythm) */
+.rows{background:var(--surface);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:14px 14px;min-height:64px}
+.row+.row{border-top:1px solid var(--line)}
+.row .mk{width:40px;height:40px;border-radius:20px;background:var(--ground);display:grid;place-items:center;font-weight:600;font-size:var(--t-3);flex:none;color:var(--text-2)}
+.row .mk svg{width:21px;height:21px}
+.row .tx{flex:1;min-width:0}
+.k{display:block;font-size:var(--t-3);font-weight:600;overflow-wrap:break-word}
+.d{display:block;font-size:var(--t-2);color:var(--text-2);margin-top:4px;overflow-wrap:break-word}
+.row>svg.go{width:18px;height:18px;color:var(--text-3);flex:none}
+.row .act{font-size:var(--t-2);color:var(--text-2);font-weight:600;flex:none;padding:8px 2px}
+.row .amt{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;flex:none}
+.row .amt small{display:block;font-size:var(--t-1);font-weight:500;color:var(--text-3)}
+.me{display:flex;align-items:center;gap:12px;margin-top:14px}
+.me .nm{font-size:var(--t-5);font-weight:600;display:block}.me .ph{font-size:var(--t-3);color:var(--text-2)}
+/* buttons */
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:56px;border-radius:10px;background:#1d1d1f;color:#fff;font-size:var(--t-3);font-weight:600;text-align:center;padding:8px 14px}
+:root[data-theme=dark] .btn{background:var(--text-1);color:var(--ground)}
+.btn.red{background:var(--r);color:#fff}:root[data-theme=dark] .btn.red{color:#1a1a1a}
+.btn svg{width:20px;height:20px;flex:none}.btn>span,.btn2>span{display:inline}.btn>span>svg{vertical-align:-4px;margin-right:8px}
+.btn2{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:4px;font-size:var(--t-3);color:var(--text-2);text-align:center}
+.btn2.red{color:var(--r)}
+.why{font-size:var(--t-2);color:var(--text-3);text-align:center;margin-bottom:8px}
+/* fields */
+.fl{font-size:var(--t-2);color:var(--text-2);margin:18px 2px 6px}
+.fld{min-height:52px;border-radius:12px;background:var(--surface);display:flex;align-items:center;padding:10px 16px;font-size:var(--t-4);overflow-wrap:break-word}
+.fld.ph{color:var(--text-3)}
+.fld i{display:inline-block;width:2px;height:1.2em;background:var(--g);margin-left:2px;vertical-align:middle}
+.hint{font-size:var(--t-2);color:var(--text-3);margin:6px 2px 0}
+/* amount (request screen) */
+.amtf{display:flex;align-items:baseline;gap:8px;border-bottom:2px solid var(--text-1);padding:6px 0 8px;margin-top:4px}
+.amtf b{font-size:min(var(--t-7),9.4vw);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amtf span{font-size:var(--t-3);color:var(--text-2);font-weight:600}
+.big{font-size:min(var(--t-7),9.6vw);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:16px}
+.big.dim{color:var(--text-3);text-decoration:line-through;text-decoration-thickness:2px}
+.cur{font-size:var(--t-3);color:var(--text-2);font-weight:600}
+.onacc{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:7px 12px;border-radius:999px;background:var(--surface);font-size:var(--t-2);font-weight:600;max-width:100%}
+.onacc svg{width:16px;height:16px;flex:none}
+/* put it on (choice) */
+.opt{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:60px}
+.opt+.opt{border-top:1px solid var(--line)}
+.opt .rd{width:22px;height:22px;border-radius:11px;border:2px solid var(--text-3);flex:none;display:grid;place-items:center}
+.opt.on .rd{border-color:var(--text-1)}.opt.on .rd:after{content:"";width:10px;height:10px;border-radius:5px;background:var(--text-1)}
+.opt .tx{flex:1;min-width:0}
+/* ticks list */
+.pts{list-style:none;margin:16px 0 0;padding:0}
+.pts li{display:flex;gap:12px;align-items:flex-start;padding:7px 0;font-size:var(--t-3)}
+.pts li svg{width:21px;height:21px;color:var(--text-2);flex:none;margin-top:1px}
+.dots{list-style:none;margin:8px 0 14px;padding:0}
+.dots li{position:relative;padding:3px 0 3px 14px;font-size:var(--t-3);color:var(--text-2)}
+.dots li:before{content:"";position:absolute;left:2px;top:.78em;width:4px;height:4px;border-radius:2px;background:var(--text-3)}
+/* sheets */
+.scrim{position:absolute;inset:0;background:#0007;z-index:5}
+.sh{position:absolute;left:0;right:0;bottom:0;z-index:6;background:var(--ground);border-radius:20px 20px 0 0;padding:10px 23px calc(16px + var(--ib,0px));max-height:92%;overflow:auto}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--text-3);opacity:.4;margin:0 auto 14px}
+.sh h3{margin:0 0 4px;font-size:var(--t-5);font-weight:600;text-align:center;overflow-wrap:break-word}
+.sh .sub{text-align:center;font-size:var(--t-2);color:var(--text-2);overflow-wrap:break-word}
+.tile{width:52px;height:52px;border-radius:16px;background:var(--surface);display:grid;place-items:center;margin:0 auto 12px}
+.tile svg{width:26px;height:26px;color:var(--text-2)}
+/* chips */
+.chip{display:inline-block;font-size:var(--t-1);font-weight:600;padding:3px 8px;border-radius:999px;margin-top:5px}
+.chip.w{background:var(--ambt);color:var(--amb)}.chip.ok{background:color-mix(in srgb,var(--g) 14%,transparent);color:var(--g)}.chip.no{background:var(--ground);color:var(--text-2)}
+.tabs{display:flex;gap:4px;background:var(--surface);border-radius:12px;padding:4px;margin-top:14px}
+.tabs b{flex:1;min-width:0;text-align:center;padding:10px 6px;border-radius:9px;font-size:var(--t-3);font-weight:500;color:var(--text-2);overflow-wrap:break-word;line-height:1.25}
+.tabs b.on{background:var(--text-1);color:var(--ground);font-weight:700}
+/* owner card (49) */
+.card{background:var(--surface);border-radius:16px;padding:16px 16px 14px;margin-top:10px}
+.card .kd{font-size:var(--t-2);color:var(--text-2)}
+.card .nm{font-size:var(--t-5);font-weight:600;margin-top:4px;overflow-wrap:break-word}
+.card .by{display:flex;align-items:center;gap:6px;font-size:var(--t-2);color:var(--text-1);margin-top:4px;font-weight:600}
+.card .by svg{width:15px;height:15px;flex:none;color:var(--text-2)}
+.card .am{font-size:min(var(--t-6),7.6vw);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap;margin-top:10px}
+.card .am small{font-size:var(--t-2);color:var(--text-2);font-weight:600;margin-left:6px}
+.card .mt{font-size:var(--t-2);color:var(--text-2);margin-top:6px;overflow-wrap:break-word}
+.card .wn{font-size:var(--t-2);color:var(--amb);margin-top:6px}
+.card .acts{display:flex;gap:8px;margin-top:14px}
+.card .acts span{flex:1;min-height:48px;border-radius:10px;display:grid;place-items:center;font-weight:600;font-size:var(--t-3)}
+.card .acts .y{background:#1d1d1f;color:#fff}:root[data-theme=dark] .card .acts .y{background:var(--text-1);color:var(--ground)}
+.card .acts .n{background:var(--ground);color:var(--text-1)}
+.card .res{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--ground);font-size:var(--t-2);color:var(--text-1)}
+.card .res b{display:block;color:var(--r);margin-bottom:2px}
+/* debt sheet (OH-32 / OH-35) */
+.dsamt{text-align:center;font-size:min(var(--t-7),9.6vw);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dsamt small{font-size:.42em;font-weight:600;margin-left:6px}
+.dsamt.g{color:var(--g)}.dsamt.r{color:var(--r)}
+.dsl{text-align:center;font-size:var(--t-2);color:var(--text-2);margin-top:4px;overflow-wrap:break-word}
+.dsby{display:flex;justify-content:center;align-items:center;gap:6px;margin-top:8px;font-size:var(--t-2);font-weight:600}
+.dsby svg{width:15px;height:15px;color:var(--text-2)}
+.cells{display:flex;gap:8px;margin-top:14px}.cells div{flex:1;background:var(--surface);border-radius:12px;padding:10px 12px}
+.cells i{display:block;font-style:normal;font-size:var(--t-1);color:var(--text-3)}.cells b{display:block;font-size:var(--t-3);margin-top:2px;font-variant-numeric:tabular-nums}
+.hist{display:flex;justify-content:space-between;align-items:center;padding:14px 4px;font-size:var(--t-3);font-weight:600;margin-top:6px}
+.hist svg{width:18px;height:18px;color:var(--text-3)}
+/* telegram chat mock */
+.chat{background:color-mix(in srgb,var(--g) 8%,var(--ground));border-radius:16px;padding:12px 10px;margin-top:8px}
+.who{font-size:var(--t-1);color:var(--text-3);margin:10px 4px 4px}
+.bub{background:var(--ground);border-radius:14px 14px 14px 4px;padding:10px 12px;font-size:var(--t-3);max-width:94%;overflow-wrap:break-word}
+:root[data-theme=dark] .bub{background:var(--surface)}
+.bub b{font-weight:700}
+.bub .tm{display:block;text-align:right;font-size:var(--t-1);color:var(--text-3);margin-top:2px}
+.ib{max-width:94%;margin-top:4px;border-radius:10px;background:color-mix(in srgb,var(--text-1) 10%,transparent);text-align:center;padding:9px;font-size:var(--t-2);font-weight:600}
+.prop{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--amb);background:var(--ambt);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+/* updates rows */
+.up{display:flex;gap:12px;padding:14px 2px;align-items:flex-start}.up+.up{border-top:1px solid var(--line)}
+.up .mk{width:36px;height:36px;border-radius:18px;background:var(--surface);display:grid;place-items:center;flex:none}.up .mk svg{width:19px;height:19px;color:var(--text-2)}
+.up .tx{flex:1;min-width:0;font-size:var(--t-3);overflow-wrap:break-word}.up .tx span{display:block;font-size:var(--t-2);color:var(--text-3);margin-top:4px}
+/* who hears what */
+table.wh{width:100%;border-collapse:collapse;font-size:var(--t-2);margin-top:10px}
+.wh th{text-align:left;font-weight:600;color:var(--text-3);padding:6px 4px;border-bottom:1px solid var(--line)}
+.wh td{padding:9px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.wh td:first-child{font-weight:600;width:34%}
+.wh .y{color:var(--g);font-weight:700}.wh .n{color:var(--text-3)}
+.mark{display:flex;justify-content:center;margin:18px 0 6px}.mark svg{width:56px;height:56px;color:var(--text-2)}
+.center{text-align:center}
+.pv-optb{display:none!important}
+</style></head><body>
+<div class="dstrip">
+ <div class="seg" id="grp"></div>
+ <div class="seg" id="scr"></div>
+ <div class="seg" id="opt">
+  <button data-o="theme">Dark</button><button data-o="long">Long names</button><button data-o="huge">10 digits</button><button data-o="w320">320 wide</button>
+ </div>
+ <p class="cap" id="cap"></p>
+</div>
+
+<div class="page">
+
+<!-- ═══════════ A · THE ACCOUNT HOLDER (Rustam) ═══════════ -->
+<section class="scr" data-s="a1">
+ <div class="body">
+  <h1 class="t" style="margin-top:10px">Me</h1>
+  <div class="me"><div><span class="nm nF">Rustam</span><span class="ph">+998 90 123 45 67</span></div></div>
+  <p class="lab">Family</p>
+  <div class="rows">
+   <div class="row"><span class="mk"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.6 14.2c2.4.1 4.2 1.7 4.9 4.8"/></svg></span>
+    <span class="tx"><span class="k">Family</span><span class="d"><span class="nM">Aziz</span> and <span class="nX">Nilufar</span> can put purchases on your account</span></span>
+    <svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+  <div class="rows" style="margin-top:22px">
+   <div class="row"><span class="tx"><span class="k">Language</span></span><span class="act" style="font-weight:500">English</span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="row"><span class="tx"><span class="k">Dark mode</span></span></div>
+   <div class="row"><span class="tx"><span class="k">Vibration</span></span></div>
+   <div class="row"><span class="tx"><span class="k">Terms of use</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+ </div>
+</section>
+
+<section class="scr" data-s="a2">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Family</b></div>
+ <div class="body">
+  <div class="mark"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.6 14.2c2.4.1 4.2 1.7 4.9 4.8"/></svg></div>
+  <h1 class="t center">Let family use your account</h1>
+  <ul class="pts">
+   <li><svg viewBox="0 0 24 24"><path d="M4 9.4L5.4 4.8h13.2L20 9.4a3 3 0 01-5.3 2 3 3 0 01-5.4 0 3 3 0 01-5.3-2z"/><path d="M5.4 11.4V19.2h13.2v-7.8"/></svg><span>At any shop on Pulo, they can put a purchase on your account.</span></li>
+   <li><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 003.4 0"/></svg><span>You get a message for each one, and pay it like any debt.</span></li>
+   <li><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><span>They never see your debts or your shops.</span></li>
+  </ul>
+ </div>
+ <div class="foot"><div class="btn">Invite someone</div></div>
+</section>
+
+<section class="scr" data-s="a3">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Family</b></div>
+ <div class="body">
+  <p class="lab" style="margin-top:6px">Can use your account</p>
+  <div class="rows">
+   <div class="row"><span class="mk nMi">A</span><span class="tx"><span class="k nM">Aziz</span><span class="d">Joined 9 Dec · number ends 45 67</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="row"><span class="mk">N</span><span class="tx"><span class="k nX">Nilufar</span><span class="d">Joined 2 Dec · number ends 08 19</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+  <p class="lab">Invited</p>
+  <div class="rows">
+   <div class="row"><span class="mk"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></span><span class="tx"><span class="k nP">Sardor</span><span class="d">Invited · link ends 16 Dec</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+  <p class="hint" style="margin-top:14px">Each purchase they put on your account shows "Requested by" with their name, in your book at that shop.</p>
+ </div>
+ <div class="foot"><div class="btn">Invite someone</div></div>
+</section>
+
+<section class="scr" data-s="a4">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Family</b></div>
+ <div class="body"><p class="lab">Can use your account</p><div class="rows"><div class="row"><span class="mk">N</span><span class="tx"><span class="k nX">Nilufar</span><span class="d">Joined 2 Dec</span></span></div></div></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3>Invite someone</h3>
+  <p class="fl">Their name</p>
+  <div class="fld"><span class="nM">Aziz</span><i></i></div>
+  <p class="hint">Shops see this name on each purchase.</p>
+  <ul class="dots">
+   <li>Purchases <span class="nM">Aziz</span> puts on your account are yours to pay. You'll get a message for each one.</li>
+   <li>The link works for one person and ends in 7 days.</li>
+  </ul>
+  <div class="btn"><svg viewBox="0 0 24 24"><path d="M21 4L3 11l6 2.5L11.5 20 21 4z"/><path d="M9 13.5L21 4"/></svg>Share the link in Telegram</div>
+ </div>
+</section>
+
+<section class="scr" data-s="a5">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Family</b></div>
+ <div class="body"></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3 class="nM">Aziz</h3>
+  <p class="sub">Joined 9 Dec 2026 · number ends 45 67</p>
+  <ul class="dots" style="margin-top:16px">
+   <li>Can put purchases on your account at any shop on Pulo.</li>
+   <li>Sees only what they asked for, never your debts.</li>
+  </ul>
+  <div class="btn red">Remove <span class="nM">Aziz</span></div>
+  <div class="btn2">Not now</div>
+ </div>
+</section>
+
+<section class="scr" data-s="a6">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Family</b></div>
+ <div class="body"></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3>Remove <span class="nM">Aziz</span>?</h3>
+  <ul class="dots" style="margin-top:14px">
+   <li>From now on, <span class="nM">Aziz</span> can't put purchases on your account.</li>
+   <li>A request still waiting at a shop won't be recorded.</li>
+   <li>What is already recorded stays yours to pay.</li>
+   <li><span class="nM">Aziz</span> gets a message.</li>
+  </ul>
+  <div class="btn red">Remove</div>
+  <div class="btn2">Not now</div>
+ </div>
+</section>
+
+<section class="scr" data-s="a7">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Family</b></div>
+ <div class="body"></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3>Cancel the invite to <span class="nP">Sardor</span>?</h3>
+  <ul class="dots" style="margin-top:14px"><li>The link stops working at once.</li></ul>
+  <div class="btn red">Cancel the invite</div>
+  <div class="btn2">Keep it</div>
+ </div>
+</section>
+
+<section class="scr" data-s="a8">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Family</b></div>
+ <div class="body">
+  <h1 class="t" style="margin-top:14px">Confirm your number</h1>
+  <p class="lead">Shops record debts by number, so your number comes first. Telegram will ask you to share it. One tap, and you never type it.</p>
+ </div>
+ <div class="foot"><div class="btn">Share my number</div></div>
+</section>
+
+<!-- ═══════════ B · THE MEMBER (Aziz): joining and leaving ═══════════ -->
+<section class="scr" data-s="b1">
+ <div class="body">
+  <div class="mark"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.6 14.2c2.4.1 4.2 1.7 4.9 4.8"/></svg></div>
+  <h1 class="t center">Family invite</h1>
+  <p class="lead center">From the number ending 12 34. They invited you as <b class="nM">Aziz</b>.</p>
+  <ul class="pts">
+   <li><svg viewBox="0 0 24 24"><path d="M4 9.4L5.4 4.8h13.2L20 9.4a3 3 0 01-5.3 2 3 3 0 01-5.4 0 3 3 0 01-5.3-2z"/><path d="M5.4 11.4V19.2h13.2v-7.8"/></svg><span>At any shop on Pulo, you can put a purchase on their account.</span></li>
+   <li><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10.3 20a1.9 1.9 0 003.4 0"/></svg><span>They get a message for each one and pay it.</span></li>
+   <li><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><span>You won't see their debts. Your own account stays as it is.</span></li>
+  </ul>
+  <p class="fl">What do you call them?</p>
+  <div class="fld"><span class="nC">Dad</span><i></i></div>
+  <p class="hint">Only you see this, when you choose whose account.</p>
+ </div>
+ <div class="foot"><div class="btn">Join</div><div class="btn2">Not now</div></div>
+</section>
+
+<section class="scr" data-s="b2">
+ <div class="body">
+  <div class="mark"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/><path d="M4 4l16 16"/></svg></div>
+  <h1 class="t center">This link was already used</h1>
+  <p class="lead center">Each family link works for one person. Ask for a new one.</p>
+ </div>
+ <div class="foot"><div class="btn">Open Pulo</div></div>
+</section>
+
+<section class="scr" data-s="b3">
+ <div class="body">
+  <div class="mark"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.6V12l2.9 1.9"/></svg></div>
+  <h1 class="t center">This link has ended</h1>
+  <p class="lead center">Family links last 7 days. Ask for a new one.</p>
+ </div>
+ <div class="foot"><div class="btn">Open Pulo</div></div>
+</section>
+
+<section class="scr" data-s="b4">
+ <div class="body">
+  <h1 class="t" style="margin-top:10px">Me</h1>
+  <div class="me"><div><span class="nm nM">Aziz</span><span class="ph">+998 93 765 45 67</span></div></div>
+  <p class="lab">Family</p>
+  <div class="rows">
+   <div class="row"><span class="mk"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.6 14.2c2.4.1 4.2 1.7 4.9 4.8"/></svg></span>
+    <span class="tx"><span class="k">Accounts you can use</span><span class="d"><span class="nC">Dad</span> · <span class="nC2">Mum</span></span></span>
+    <svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+   <div class="row"><span class="mk" style="background:var(--surface)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    <span class="tx"><span class="k">Your family</span><span class="d">Let someone use your account</span></span>
+    <svg class="go" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  </div>
+  <p class="hint" style="margin-top:10px">Both rows sit together. Someone who is in no family sees only "Family" (as Rustam's screen, empty).</p>
+ </div>
+</section>
+
+<section class="scr" data-s="b5">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Accounts you can use</b></div>
+ <div class="body">
+  <div class="tabs" style="margin-top:4px"><b class="on nC">Dad</b><b class="nC2">Mum</b></div>
+  <p class="d" style="margin:10px 4px 0">Number ends 12 34 · since 9 Dec</p>
+  <p class="lab">What you put on <span class="nC">Dad</span>'s account</p>
+  <div class="rows">
+   <div class="row"><span class="tx"><span class="k nS">Test Shop Pro</span><span class="d">Today, 14:20</span><span class="chip w">Waiting for the shop</span></span><span class="amt"><span class="v1">50 000</span><small>UZS</small></span></div>
+   <div class="row"><span class="tx"><span class="k">Oila Market</span><span class="d">7 Dec</span><span class="chip ok">Approved</span></span><span class="amt"><span class="v2">120 000</span><small>UZS</small></span></div>
+   <div class="row"><span class="tx"><span class="k nS">Test Shop Pro</span><span class="d">3 Dec</span><span class="chip no">Declined</span></span><span class="amt" style="color:var(--text-3)"><span class="v3">35 000</span><small>UZS</small></span></div>
+  </div>
+  <p class="hint" style="margin-top:10px">Only what you asked for. Never <span class="nC">Dad</span>'s total or anyone else's purchases.</p>
+ </div>
+ <div class="foot"><div class="btn2 red">Leave <span class="nC">Dad</span>'s account</div></div>
+</section>
+
+<section class="scr" data-s="b6">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Accounts you can use</b></div>
+ <div class="body"></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <h3>Leave <span class="nC">Dad</span>'s account?</h3>
+  <ul class="dots" style="margin-top:14px">
+   <li>You can't put purchases on it any more.</li>
+   <li>A request still waiting at a shop won't be recorded.</li>
+   <li><span class="nC">Dad</span> gets a message.</li>
+  </ul>
+  <div class="btn red">Leave</div>
+  <div class="btn2">Not now</div>
+ </div>
+</section>
+
+<section class="scr" data-s="b7">
+ <div class="ab"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><b>Accounts you can use</b></div>
+ <div class="body">
+  <p class="lab" style="margin-top:6px">What you put on <span class="nC">Dad</span>'s account</p>
+  <div class="center" style="padding:28px 10px"><p class="lead">Nothing yet. At a shop, choose <b class="nC">Dad</b> under "Put it on".</p></div>
+ </div>
+ <div class="foot"><div class="btn2 red">Leave <span class="nC">Dad</span>'s account</div></div>
+</section>
+
+<!-- ═══════════ C · THE MEMBER sends a request (drawing 51) ═══════════ -->
+<section class="scr" data-s="c1">
+ <div class="ab"><b class="nS" style="padding-left:12px">Test Shop Pro</b></div>
+ <div class="body">
+  <p class="fl" style="margin-top:4px">Amount</p>
+  <div class="amtf"><b class="v1">50 000</b><span>UZS</span></div>
+  <p class="fl">Put it on</p>
+  <div class="rows">
+   <div class="opt on"><span class="rd"></span><span class="tx"><span class="k">Me</span><span class="d">Your name and number</span></span></div>
+   <div class="opt"><span class="rd"></span><span class="tx"><span class="k nC">Dad</span><span class="d">Their name and number</span></span></div>
+  </div>
+  <p class="fl">Your name</p>
+  <div class="fld"><span class="nM">Aziz</span><i></i></div>
+  <p class="lead" style="margin-top:14px"><span class="nS">Test Shop Pro</span> will see your name, your number and the amount.</p>
+  <p class="lead">It is not a debt until they approve it.</p>
+ </div>
+ <div class="foot"><div class="btn">Send</div></div>
+</section>
+
+<section class="scr" data-s="c2">
+ <div class="ab"><b class="nS" style="padding-left:12px">Test Shop Pro</b></div>
+ <div class="body">
+  <p class="fl" style="margin-top:4px">Amount</p>
+  <div class="amtf"><b class="v1">50 000</b><span>UZS</span></div>
+  <p class="fl">Put it on</p>
+  <div class="rows">
+   <div class="opt"><span class="rd"></span><span class="tx"><span class="k">Me</span><span class="d">Your name and number</span></span></div>
+   <div class="opt on"><span class="rd"></span><span class="tx"><span class="k nC">Dad</span><span class="d">Their name and number</span></span></div>
+  </div>
+  <p class="fl"><span class="nC">Dad</span>'s name, for this shop</p>
+  <div class="fld"><span class="nF">Rustam</span><i></i></div>
+  <p class="hint">Filled in from last time. Asked once per shop.</p>
+  <p class="lead" style="margin-top:14px"><span class="nS">Test Shop Pro</span> will see <span class="nC">Dad</span>'s name and number, the amount, and that you asked.</p>
+  <p class="lead">It is not a debt until they approve it.</p>
+ </div>
+ <div class="foot"><div class="btn">Send</div></div>
+</section>
+
+<section class="scr" data-s="c3">
+ <div class="ab"><b class="nS" style="padding-left:12px">Test Shop Pro</b></div>
+ <div class="body">
+  <p class="fl" style="margin-top:4px">Amount</p>
+  <div class="amtf"><b class="v1">50 000</b><span>UZS</span></div>
+  <p class="fl">Put it on</p>
+  <div class="rows">
+   <div class="opt"><span class="rd"></span><span class="tx"><span class="k">Me</span><span class="d">Your name and number</span></span></div>
+   <div class="opt on"><span class="rd"></span><span class="tx"><span class="k nC">Dad</span><span class="d">Their name and number</span></span></div>
+  </div>
+  <p class="hint" style="margin-top:10px"><span class="nS">Test Shop Pro</span> knows <span class="nC">Dad</span> as <b class="nB">Rustam aka</b>, so there is no name to type.</p>
+  <p class="lead" style="margin-top:14px"><span class="nS">Test Shop Pro</span> will see <span class="nC">Dad</span>'s name and number, the amount, and that you asked.</p>
+  <p class="lead">It is not a debt until they approve it.</p>
+ </div>
+ <div class="foot"><div class="btn">Send</div></div>
+</section>
+
+<section class="scr" data-s="c4">
+ <div class="ab"><b class="nS" style="padding-left:12px">Test Shop Pro</b></div>
+ <div class="body">
+  <p class="fl" style="margin-top:4px">Amount</p>
+  <div class="amtf"><b class="v1">50 000</b><span>UZS</span></div>
+  <p class="fl">Put it on</p>
+  <div class="rows">
+   <div class="opt on"><span class="rd"></span><span class="tx"><span class="k">Me</span><span class="d">Your name and number</span></span></div>
+   <div class="opt"><span class="rd"></span><span class="tx"><span class="k nC">Dad</span><span class="d">Their name and number</span></span></div>
+   <div class="opt"><span class="rd"></span><span class="tx"><span class="k nC2">Mum</span><span class="d">Their name and number</span></span></div>
+  </div>
+  <p class="lead" style="margin-top:14px"><span class="nS">Test Shop Pro</span> will see your name, your number and the amount.</p>
+  <p class="lead">It is not a debt until they approve it.</p>
+ </div>
+ <div class="foot"><div class="btn">Send</div></div>
+</section>
+
+<section class="scr" data-s="c5">
+ <div class="ab"><b class="nS" style="padding-left:12px">Test Shop Pro</b></div>
+ <div class="body">
+  <p class="lead" style="margin-top:20px">You are asking <span class="nS">Test Shop Pro</span> to record</p>
+  <p class="big v1">50 000</p><p class="cur">UZS</p>
+  <span class="onacc"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.6 7-5.6s6.3 2 7 5.6"/></svg><span>on <span class="nC">Dad</span>'s account</span></span>
+ </div>
+ <div class="foot"><div class="btn">Confirm</div><div class="btn2">Change</div></div>
+</section>
+
+<section class="scr" data-s="c6">
+ <div class="ab"><b class="nS" style="padding-left:12px">Test Shop Pro</b></div>
+ <div class="body">
+  <h1 class="t" style="margin-top:14px">Waiting for <span class="nS">Test Shop Pro</span></h1>
+  <p class="lead">They have your request. It is not a debt until they approve it.</p>
+  <p class="big v1">50 000</p><p class="cur">UZS</p>
+  <span class="onacc"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.6 7-5.6s6.3 2 7 5.6"/></svg><span>on <span class="nC">Dad</span>'s account</span></span>
+  <p class="lead" style="margin-top:16px">You'll get a message when they answer.</p>
+ </div>
+</section>
+
+<section class="scr" data-s="c7">
+ <div class="ab"><b class="nS" style="padding-left:12px">Test Shop Pro</b></div>
+ <div class="body">
+  <h1 class="t" style="margin-top:14px"><span class="nS">Test Shop Pro</span> approved it</h1>
+  <p class="lead">It is now a debt on <span class="nC">Dad</span>'s account. <span class="nC">Dad</span> got a message.</p>
+  <p class="big v1">50 000</p><p class="cur">UZS</p>
+  <span class="onacc"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.6 7-5.6s6.3 2 7 5.6"/></svg><span>on <span class="nC">Dad</span>'s account</span></span>
+ </div>
+ <div class="foot"><div class="btn2">Send a new request</div></div>
+</section>
+
+<section class="scr" data-s="c8">
+ <div class="ab"><b class="nS" style="padding-left:12px">Test Shop Pro</b></div>
+ <div class="body">
+  <h1 class="t" style="margin-top:14px"><span class="nS">Test Shop Pro</span> declined it</h1>
+  <p class="lead">Nothing was recorded.</p>
+  <p class="big dim v1">50 000</p><p class="cur">UZS</p>
+  <span class="onacc"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.6 7-5.6s6.3 2 7 5.6"/></svg><span>on <span class="nC">Dad</span>'s account</span></span>
+ </div>
+ <div class="foot"><div class="btn2">Send a new request</div></div>
+</section>
+
+<section class="scr" data-s="c9">
+ <div class="ab"><b class="nS" style="padding-left:12px">Test Shop Pro</b></div>
+ <div class="body">
+  <h1 class="t" style="margin-top:14px">Not recorded</h1>
+  <p class="lead"><span class="nC">Dad</span> removed you from the family before <span class="nS">Test Shop Pro</span> answered, so nothing was recorded.</p>
+  <p class="big dim v1">50 000</p><p class="cur">UZS</p>
+  <span class="onacc"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.6 7-5.6s6.3 2 7 5.6"/></svg><span>on <span class="nC">Dad</span>'s account</span></span>
+ </div>
+ <div class="foot"><div class="btn2">Send a new request</div></div>
+</section>
+
+<!-- ═══════════ D · THE SHOP OWNER (drawing 49, OH-32) ═══════════ -->
+<section class="scr" data-s="d1">
+ <div class="body">
+  <h1 class="t" style="margin-top:10px">Updates</h1>
+  <div class="card">
+   <p class="kd">Asks you to record · 2 min ago</p>
+   <p class="nm nB">Rustam aka</p>
+   <p class="by"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.6 7-5.6s6.3 2 7 5.6"/></svg><span>requested by <span class="nM">Aziz</span></span></p>
+   <p class="am"><span class="v1">50 000</span><small>UZS</small></p>
+   <p class="mt">+998 90 123 45 67 · Main store</p>
+   <p class="wn">You already have 80 000 UZS from <span class="nB">Rustam aka</span> in your book.</p>
+   <div class="acts"><span class="y">Approve</span><span class="n">Decline</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="scr" data-s="d2">
+ <div class="body">
+  <h1 class="t" style="margin-top:10px">Updates</h1>
+  <div class="card">
+   <p class="kd">Asks you to record · 2 min ago</p>
+   <p class="nm nF">Rustam</p>
+   <p class="by"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.6 7-5.6s6.3 2 7 5.6"/></svg><span>requested by <span class="nM">Aziz</span></span></p>
+   <p class="am"><span class="v1">50 000</span><small>UZS</small></p>
+   <p class="mt">+998 90 123 45 67 · Main store</p>
+   <div class="res"><b>Not recorded</b><span class="nM">Aziz</span> can no longer use this account, so this request can't be approved.</div>
+  </div>
+ </div>
+</section>
+
+<section class="scr" data-s="d3">
+ <div class="body"><h1 class="t" style="margin-top:10px">Rustam aka</h1></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <p class="dsamt g"><span class="v1">50 000</span><small>UZS</small></p>
+  <p class="dsl">9 Dec 2026</p>
+  <p class="dsl">Main store</p>
+  <p class="dsby"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.6 7-5.6s6.3 2 7 5.6"/></svg>Requested by <span class="nM">Aziz</span></p>
+  <div class="cells"><div><i>Due</i><b>23 Dec</b></div><div><i>Collected</i><b>0</b></div></div>
+  <div class="hist"><span>History</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  <div class="btn">Record payment</div>
+  <div class="btn2">Write it off</div>
+ </div>
+</section>
+
+<!-- ═══════════ E · MESSAGES: everyone hears ═══════════ -->
+<section class="scr" data-s="e1">
+ <div class="body">
+  <p class="lab" style="margin-top:4px">Rustam's Telegram (the account holder)</p>
+  <div class="chat">
+   <p class="who">Pulo</p>
+   <div class="bub"><b class="nM">Aziz</b> joined your family. They can now put purchases on your account at shops on Pulo. Not someone you invited? Remove them in Pulo.<span class="tm">10:02</span></div>
+   <div class="ib">Open Family</div>
+   <p class="who">Pulo <span class="prop">needs your yes</span></p>
+   <div class="bub"><b class="nM">Aziz</b> asked <span class="nS">Test Shop Pro</span> to put <span class="v1">50 000</span> UZS on your account. It becomes a debt only if the shop approves.<span class="tm">14:20</span></div>
+   <p class="who">Pulo</p>
+   <div class="bub"><b class="nS">Test Shop Pro</b>: new debt, <span class="v1">50 000</span> UZS · requested by <span class="nM">Aziz</span><span class="tm">14:26</span></div>
+   <div class="ib">Open</div>
+   <p class="who">Pulo</p>
+   <div class="bub"><b class="nM">Aziz</b> left your family. They can no longer put purchases on your account.<span class="tm">18:40</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="scr" data-s="e2">
+ <div class="body">
+  <p class="lab" style="margin-top:4px">Aziz's Telegram (the family member)</p>
+  <div class="chat">
+   <p class="who">Pulo</p>
+   <div class="bub"><b class="nS">Test Shop Pro</b> approved <span class="v1">50 000</span> UZS on <span class="nC">Dad</span>'s account.<span class="tm">14:26</span></div>
+   <div class="ib">Open</div>
+   <p class="who">Pulo</p>
+   <div class="bub"><b class="nS">Test Shop Pro</b> did not record <span class="v1">50 000</span> UZS on <span class="nC">Dad</span>'s account.<span class="tm">14:31</span></div>
+   <p class="who">Pulo</p>
+   <div class="bub">You can no longer put purchases on <b class="nC">Dad</b>'s account. A request still waiting was not recorded.<span class="tm">19:05</span></div>
+   <p class="who">Pulo <span class="prop">needs your yes</span></p>
+   <div class="bub"><b class="nC">Dad</b> disputed <span class="v1">50 000</span> UZS at <span class="nS">Test Shop Pro</span>, which you asked for.<span class="tm">20:10</span></div>
+  </div>
+  <p class="hint" style="margin-top:10px">Names in the member's messages are the member's own word ("Dad"). Pulo keeps no name on a person, so it never prints the holder's real name here.</p>
+ </div>
+</section>
+
+<section class="scr" data-s="e3">
+ <div class="body">
+  <h1 class="t" style="margin-top:10px">Updates</h1>
+  <p class="hint" style="margin:6px 2px 8px">For someone Pulo can't reach on Telegram, the same lines land here, so nothing is missed.</p>
+  <div class="up"><span class="mk"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M15.6 14.2c2.4.1 4.2 1.7 4.9 4.8"/></svg></span><div class="tx"><b class="nM">Aziz</b> joined your family<span>Today, 10:02 · Not someone you invited? Tap to remove</span></div></div>
+  <div class="up"><span class="mk"><svg viewBox="0 0 24 24"><path d="M4 9.4L5.4 4.8h13.2L20 9.4a3 3 0 01-5.3 2 3 3 0 01-5.4 0 3 3 0 01-5.3-2z"/><path d="M5.4 11.4V19.2h13.2v-7.8"/></svg></span><div class="tx"><b class="nS">Test Shop Pro</b>: new debt, <span class="v1">50 000</span> UZS<span>Today, 14:26 · requested by <span class="nM">Aziz</span></span></div></div>
+  <div class="up"><span class="mk"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><path d="M16 11h6"/></svg></span><div class="tx"><b class="nX">Nilufar</b> left your family<span>Yesterday</span></div></div>
+ </div>
+</section>
+
+<section class="scr" data-s="e4">
+ <div class="body"><h1 class="t" style="margin-top:10px">Test Shop Pro</h1></div>
+ <div class="scrim"></div>
+ <div class="sh"><div class="grab"></div>
+  <p class="dsamt r"><span class="v1">50 000</span><small>UZS</small></p>
+  <p class="dsl">9 Dec 2026</p>
+  <p class="dsl">Main store</p>
+  <p class="dsby"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c.7-3.6 3.5-5.6 7-5.6s6.3 2 7 5.6"/></svg>Requested by <span class="nM">Aziz</span></p>
+  <div class="cells"><div><i>Due</i><b>23 Dec</b></div><div><i>Paid</i><b>0</b></div></div>
+  <div class="hist"><span>History</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></div>
+  <div class="btn">Pay</div>
+  <div class="btn2">Dispute</div>
+ </div>
+</section>
+
+<section class="scr" data-s="e5">
+ <div class="body">
+  <h1 class="t" style="margin-top:10px">Who hears what</h1>
+  <p class="hint" style="margin:6px 2px 0">Telegram message, and the same line in Updates. ✓ = told. Rows marked "?" need your yes.</p>
+  <table class="wh">
+   <tr><th>When</th><th>Holder</th><th>Member</th><th>Shop</th></tr>
+   <tr><td>Member joins</td><td class="y">✓</td><td class="n">on screen</td><td class="n">–</td></tr>
+   <tr><td>Member sends a request</td><td class="y">✓ ?</td><td class="n">on screen</td><td class="y">✓ today</td></tr>
+   <tr><td>Shop approves</td><td class="y">✓</td><td class="y">✓</td><td class="n">on screen</td></tr>
+   <tr><td>Shop declines</td><td class="y">✓ ?</td><td class="y">✓</td><td class="n">on screen</td></tr>
+   <tr><td>Holder removes member</td><td class="n">on screen</td><td class="y">✓</td><td class="n">–</td></tr>
+   <tr><td>Member leaves</td><td class="y">✓</td><td class="n">on screen</td><td class="n">–</td></tr>
+   <tr><td>Approve refused (member removed)</td><td class="n">–</td><td class="y">✓</td><td class="n">on screen</td></tr>
+   <tr><td>Holder disputes the debt</td><td class="n">on screen</td><td class="y">✓ ?</td><td class="y">✓ today</td></tr>
+   <tr><td>Holder deletes his account</td><td class="n">–</td><td class="y">✓</td><td class="n">–</td></tr>
+   <tr><td>Invite ends unused</td><td class="y">✓</td><td class="n">–</td><td class="n">–</td></tr>
+  </table>
+ </div>
+</section>
+
+</div>
+
+<script src="../tg.js"></script><script src="../frame.js"></script>
+<script>
+var H=document.documentElement;var TG=window.Telegram&&window.Telegram.WebApp;if(TG&&TG.platform&&TG.platform!=='unknown'){try{TG.expand();var a=TG.safeAreaInset||{},c=TG.contentSafeAreaInset||{};H.style.setProperty('--it',((a.top||0)+(c.top||0))+'px');H.style.setProperty('--ib',((a.bottom||0)+(c.bottom||0))+'px')}catch(e){}}
+var G=[
+ ['A','Holder',[['a1','Me'],['a2','Family · empty'],['a3','Family'],['a4','Invite'],['a5','Member'],['a6','Remove'],['a7','Cancel invite'],['a8','No number yet']]],
+ ['B','Member joins',[['b1','Invite page'],['b2','Link used'],['b3','Link ended'],['b4','Me'],['b5','His list'],['b7','List · empty'],['b6','Leave']]],
+ ['C','Request',[['c1','Put it on · Me'],['c2','Dad · first time'],['c3','Shop knows him'],['c4','Two lists'],['c5','Confirm'],['c6','Waiting'],['c7','Approved'],['c8','Declined'],['c9','Removed']]],
+ ['D','Owner',[['d1','Request card'],['d2','Approve refused'],['d3','Debt sheet']]],
+ ['E','Messages',[['e1','Holder'],['e2','Member'],['e3','Updates'],['e4','Holder debt sheet'],['e5','Who hears what']]]
+];
+var CAP={
+a1:"Rustam, who holds the account. Me (OH-5) gets a 'Family' section above the settings rows. The row's second line says who can use the account (or 'Let family use your account' when nobody can).",
+a2:"Family, empty. Three lines on what it does, and one button. A person who is in no family never sees anything else of this.",
+a3:"Family with people. Each member: the name Rustam gave them, the day they joined and the last 4 digits of their number, so he can see the right person joined (brief A5). An invite waiting shows when its link ends; tap it to cancel.",
+a4:"Invite sheet. He names the person; the name is what shops see on each purchase ('requested by Aziz'). The button opens Telegram's share, so he picks the chat himself. The link: one person, 7 days (proposed).",
+a5:"Tap a member: who they are and what they can do, and Remove.",
+a6:"Remove: the four consequences, then a plain red button. Not a hold: it loses no money and he can invite them again.",
+a7:"Cancel a waiting invite.",
+a8:"Before the first invite, if he has not shared his number with Pulo yet: today's 'Confirm your number' step, with one line on why.",
+b1:"Aziz taps the link. He sees the number it came from (last 4 digits), the name he was invited as, three lines on what it means, and one field: what he calls the person (he types 'Dad'). Pulo keeps no name on a person, so this word is his. Join, or Not now.",
+b2:"The link was used by someone already.",
+b3:"The link is older than 7 days (or was cancelled: same page, 'This link has ended').",
+b4:"Aziz's own Me. 'Accounts you can use' lists Dad and Mum. Under it, his own Family row, because anyone can also be a holder.",
+b5:"Your choice B: Aziz's own list of what he put on Dad's account, at every shop, with Waiting / Approved / Declined. Two accounts: a tab each. Only his own requests, never Dad's total. Leave is at the bottom.",
+b7:"His list before he has used the account.",
+b6:"Leave: like Remove, from his side. Dad is told.",
+c1:"Drawing 51 with one new block, 'Put it on', shown only to someone on a list. Me is chosen by default and everything below is today's screen, unchanged.",
+c2:"Dad chosen at a shop that doesn't know him: one field for Dad's name at this shop, filled in with what Aziz typed last time. 'Your name' is gone: the shop sees the name Dad gave Aziz. The 'will see' line names whose number goes to the shop.",
+c3:"Dad chosen at a shop that already has him in its book: the book's name wins (decision 7), so there is nothing to type.",
+c4:"On two lists (Dad and Mum): one more row. A 30-character name wraps; nothing is cut.",
+c5:"Confirm: today's words, plus the account under the amount.",
+c6:"Waiting: today's page, plus 'on Dad's account'. 'Open this link again to see their answer' becomes 'You'll get a message when they answer', because he now does.",
+c7:"Approved. The debt is Dad's; Aziz is told it went through and that Dad was told.",
+c8:"Declined. Nothing recorded.",
+c9:"Dad removed Aziz while the request waited: the owner's Approve was refused, and Aziz sees why (decision 8).",
+d1:"The owner's card (drawing 49). The customer is the account holder, under the shop's own name for him ('Rustam aka'), with his number; one new line, 'requested by Aziz'. Aziz's number is never shown. Warnings are worked out for Rustam. Approve and Decline are today's.",
+d2:"The owner tapped Approve after Rustam removed Aziz: one sentence, and the card closes as Not recorded.",
+d3:"The owner's debt sheet (OH-32) with one new line under the store: 'Requested by Aziz'. History also gets 'Requested by Aziz' on its first event.",
+e1:"Rustam's Telegram. Joined, new debt and left, as you agreed. The second message (when Aziz sends, before the shop answers) needs your yes: it doubles the messages per purchase but means Rustam knows before it is a debt.",
+e2:"Aziz's Telegram. Approved, declined, removed. The last (Dad disputed something Aziz asked for) needs your yes.",
+e3:"Updates for someone Pulo can't reach on Telegram: the same lines, so nothing depends on Telegram alone.",
+e4:"Rustam's own debt sheet (OH-35) with 'Requested by Aziz'. Pay and Dispute as today.",
+e5:"Everyone in one table. Three 'needs your yes' rows: holder told when a request is sent and when it is declined; member told when the holder disputes."
+};
+var L={nF:['Rustam','Rustamjon Abdurakhmonov Akbarov'],nB:['Rustam aka','Rustamjon aka Abdurakhmonov 2'],nM:['Aziz','Azizbek Rustamjonovich Akbarov'],nMi:['A','A'],nC:['Dad','Otajonim Rustamjon Akbarovich'],nC2:['Mum','Onajonim Malika Abdurakhmonova'],nS:['Test Shop Pro','Toshkent Oziq-Ovqat Do’koni 1'],nX:['Nilufar','Nilufar Abdurakhmonova Rustamq.'],nP:['Sardor','Sardorbek Abdurakhmonov Rustam']};
+var V={v1:['50 000','1 250 000 000'],v2:['120 000','2 400 000 000'],v3:['35 000','9 999 999 999']};
+var cur='a1',grp='A';
+function q(s){return [].slice.call(document.querySelectorAll(s))}
+function drawGroups(){var g=document.getElementById('grp');g.innerHTML='';G.forEach(function(x){var b=document.createElement('button');b.textContent=x[0]+' · '+x[1];b.className=x[0]===grp?'on':'';b.onclick=function(){grp=x[0];go(x[2][0][0])};g.appendChild(b)})}
+function drawScreens(){var s=document.getElementById('scr');s.innerHTML='';G.filter(function(x){return x[0]===grp})[0][2].forEach(function(y){var b=document.createElement('button');b.textContent=y[1];b.className=y[0]===cur?'on':'';b.onclick=function(){go(y[0])};s.appendChild(b)})}
+function go(v){cur=v;grp=v.charAt(0).toUpperCase();H.setAttribute('data-c',v);q('.scr').forEach(function(s){s.classList.toggle('on',s.getAttribute('data-s')===v)});drawGroups();drawScreens();document.getElementById('cap').textContent=CAP[v]+' Sample names and figures.';if(typeof setTop==='function')setTop()}
+var O={theme:0,long:0,huge:0,w320:0};
+function apply(){var i=O.long?1:0,j=O.huge?1:0;Object.keys(L).forEach(function(k){q('.'+k).forEach(function(e){e.textContent=L[k][i]})});Object.keys(V).forEach(function(k){q('.'+k).forEach(function(e){e.textContent=V[k][j]})});
+ H.classList.toggle('w320',!!O.w320);var th=O.theme?'dark':'light';if(window.PT&&PT.setTheme)PT.setTheme(th);else H.setAttribute('data-theme',th);
+ q('#opt button').forEach(function(b){b.classList.toggle('on',!!O[b.getAttribute('data-o')])});setTop()}
+q('#opt button').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-o');O[k]=O[k]?0:1;apply()}});
+q('.btn,.btn2').forEach(function(b){var sp=document.createElement('span');while(b.firstChild){sp.appendChild(b.firstChild)}b.appendChild(sp)});
+function setTop(){H.style.setProperty('--top',document.querySelector('.dstrip').offsetHeight+'px')}
+window.addEventListener('resize',setTop);
+go('a1');apply();
+</script></body></html>

@@ -1,6 +1,13 @@
 {
- "updated": "4 Dec 2026",
+ "updated": "9 Dec 2026",
  "designs": [
+  {
+   "file": "family-accounts-r1.html",
+   "rev": "r1",
+   "stamp": "9 Dec 2026",
+   "title": "DECIDE · OH-44 Family accounts (r1)",
+   "what": "All five groups. A the holder: Family on Me, invite sheet (name + Telegram share, 7-day one-person link), members with joined date and last 4 digits, remove, cancel invite, number first. B the member: invite page ('What do you call them?'), used and ended links, 'Accounts you can use' on Me, his own list of what he put on each account (Anvar's choice B), Leave. C the request (51): 'Put it on' Me / Dad, Dad's name once per shop, shop already knows him, two lists, confirm, waiting / approved / declined / removed. D the owner: card 'requested by Aziz', approve refused, debt sheet line. E messages for everyone, Updates fallback, holder's debt sheet, and a 'Who hears what' table with three rows for Anvar's yes. Switches: dark, long names, 10 digits, 320 wide. Sample names and figures."
+  },
   {
    "file": "supplier-home-shops-locked.html",
    "title": "LOCKED · OH-41 + OH-43 Supplier Home: every shop; the chosen chip is ink",
