@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>A customer's request: only the new screens and sheets (r3)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612162300">
+<link rel="stylesheet" href="../appcss/app-1216.css?v=202612162300">
+<style>
+/* ── page chrome (not part of the design) ── */
+html,body{margin:0;background:#d9d9d9}
+:root[data-theme=dark] body{background:#000}
+.strip{position:sticky;top:0;z-index:100;background:#1d1d1f;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;font-family:-apple-system,system-ui,sans-serif}
+.strip .row{display:flex;gap:5px;margin-top:5px}.strip .row:first-child{margin-top:0}
+.strip .seg{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px;flex:1}
+.strip .seg button{flex:1;border:0;border-radius:8px;padding:7px 2px;background:transparent;color:#fffc;font:600 12px/1.15 -apple-system,system-ui,sans-serif;white-space:nowrap}
+.strip .seg button.on{background:#fff;color:#111}
+.strip .lab{font:600 10.5px -apple-system,system-ui;color:#fff9;align-self:center;min-width:44px}
+.intro{max-width:430px;margin:0 auto;padding:12px 14px 0;font:13.5px/1.45 -apple-system,system-ui,sans-serif;color:#333}
+:root[data-theme=dark] .intro,:root[data-theme=dark] .step-h p{color:#bbb}
+.step-h{max-width:430px;margin:26px auto 0;padding:0 14px;font-family:-apple-system,system-ui,sans-serif}
+.step-h h2{margin:0;font-size:16px;color:#111;display:flex;gap:8px;align-items:center}
+:root[data-theme=dark] .step-h h2{color:#fff}
+.step-h h2 .n{flex:none;width:26px;height:26px;border-radius:50%;background:#111;color:#fff;font-size:13px;display:grid;place-items:center}
+:root[data-theme=dark] .step-h h2 .n{background:#fff;color:#111}
+.step-h p{margin:4px 0 0 34px;font-size:13px;line-height:1.4;color:#444}
+.k{display:inline-block;font:700 9.5px -apple-system,system-ui;letter-spacing:.05em;border-radius:5px;padding:2px 6px;margin-left:2px}
+.k.ex{background:#d6d6d6;color:#333}.k.ch{background:#cfe0ff;color:#123d8a}.k.nw{background:#f3df9b;color:#5a4500}
+.stage{position:relative;max-width:390px;height:700px;margin:10px auto 0;overflow:hidden;border-radius:18px;box-shadow:0 2px 14px #0003;transform:translateZ(0);background:var(--ground)}
+.stage .pulo-app{position:absolute;inset:0;height:100%!important}
+.stage .hm-dock,.stage .feel-scrim,.stage .feel-sheet{position:absolute}
+.end{height:60px}
+/* Telegram chat (not Pulo's design; Telegram draws it) */
+.tgc{position:absolute;inset:0;background:#c8d7a7 linear-gradient(160deg,#cddcae,#a9c48d);font:15px/1.35 -apple-system,system-ui,sans-serif}
+:root[data-theme=dark] .tgc{background:#0e1621}
+.tgc .top{height:56px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid #0001}
+:root[data-theme=dark] .tgc .top{background:#17212b;color:#fff}
+.tgc .av{width:36px;height:36px;border-radius:50%;background:#111;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.tgc .bub{position:absolute;left:12px;right:60px;bottom:120px;background:#fff;border-radius:14px 14px 14px 4px;padding:9px 12px 22px;white-space:pre-line;box-shadow:0 1px 1px #0002}
+:root[data-theme=dark] .tgc .bub{background:#182533;color:#fff}
+.tgc .bub .t{position:absolute;right:10px;bottom:5px;font-size:11px;color:#8a8a8a}
+.tgc .btn{position:absolute;left:12px;right:60px;bottom:74px;height:40px;border-radius:10px;background:#ffffffcc;display:grid;place-items:center;font-weight:600;color:#2a7ab0}
+:root[data-theme=dark] .tgc .btn{background:#182533cc;color:#6ab3f3}
+/* owner side placeholder (unchanged pages) */
+.own{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;background:var(--ground);color:var(--text-2);font-size:var(--t-3);line-height:1.5}
+.own b{color:var(--text-1)}
+
+/* ═════════ THE DESIGN (COMPANION-PROPOSED) ═════════ */
+/* The yellow request card (Anvar: version 3, yellow because it draws the eye). Same card on the shop page and, as the hub, on Home. */
+.rq-own{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 14px;border:0;border-radius:var(--r-2,16px);background:var(--wait-bg);color:var(--text-1);font:inherit;text-align:left;cursor:pointer}
+.hm-body>.rq-own{width:calc(100% - 2*var(--gut));margin:14px var(--gut) 0}
+.rq-own .ic{flex:none;width:34px;height:34px;border-radius:50%;background:#ffffff66;display:grid;place-items:center;color:var(--text-2)}
+:root:not([data-theme=light]) .rq-own .ic{background:#00000033}
+.rq-own .ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rq-own .t{flex:1;min-width:0;display:grid;gap:2px}
+.rq-own .t b{font-size:var(--t-3);font-weight:700;font-variant-numeric:tabular-nums}
+.rq-own .t span{font-size:var(--t-2);color:var(--text-2)}
+.rq-own .go{flex:none;color:var(--text-3)}.rq-own .go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* the request sheet = the locked payment sheet (OH-35 C), with "You asked" */
+.cps[data-state=DECLINED] .cps-amt{color:var(--text-3)}
+.rq-sheet .feel-sheet-body{padding-bottom:calc(var(--s4) + var(--pulo-safe-area-bottom,0px))}
+/* the hub sheet: one row per shop */
+.hub h3{margin:0;font-size:var(--t-4);font-weight:700;color:var(--text-1)}
+.hub .rows{margin-top:6px}
+.hub .r{display:flex;align-items:center;gap:12px;width:100%;padding:14px 0;border:0;border-top:1px solid color-mix(in srgb,var(--text-1) 8%,transparent);background:none;color:var(--text-1);font:inherit;text-align:left}
+.hub .r:first-child{border-top:0}
+.hub .r .t{flex:1;min-width:0;display:grid;gap:3px}
+.hub .r .t b{font-size:var(--t-4);font-weight:600}
+.hub .r .t span{font-size:var(--t-2);color:var(--text-2)}
+.hub .r .a{font-size:var(--t-4);font-weight:700;color:var(--wait-ink);font-variant-numeric:tabular-nums}
+.hub .r .a small{font-size:var(--t-1);font-weight:600;margin-left:4px;color:var(--text-3)}
+.hub .r.no .a{color:var(--text-3)}
+.hub .r .go{color:var(--text-3)}.hub .r .go svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* new debt after approval: briefly marked */
+.hm-circles{display:flex;justify-content:center;gap:clamp(14px,6vw,34px);margin:16px var(--gut) 2px}
+.hm-circle{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:64px;border:0;background:none;padding:0;color:var(--text-2);font:inherit}
+.hm-circle .disc{width:56px;height:56px;border-radius:50%;background:var(--surface);color:var(--text-3);display:grid;place-items:center}
+.hm-circle .disc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hm-circle .lb{font-size:var(--t-1);color:var(--text-2)}
+:root:not([data-theme=light]) .hm-circle .moon{display:none}
+:root[data-theme=light] .hm-circle .sun{display:none}
+.rq-amt{color:var(--text-3)!important}
+</style>
+</head>
+<body>
+<div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div></div></div>
+<div class="intro"><b>Only what is new: 8 pictures, 5 pieces.</b> Everything else in the flow is built today. The request is never added to “You owe”. The sheet is the approved waiting-payment sheet with “You asked”. English words are provisional. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div id="flow"></div>
+<div class="end"></div>
+
+<script>
+const CLOCK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/></svg>';
+const XCIRC='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>';
+const CHEV='<svg viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const GO='<svg class="i sm" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const OUT='<svg class="i xs" viewBox="0 0 24 24"><path d="M7 17L17 7M7.6 7H17v9.4"/></svg>';
+const WARN='<svg class="i xs" viewBox="0 0 24 24"><path d="M10.3 4.9L3.3 17.2a2 2 0 001.7 3h14a2 2 0 001.7-3L13.7 4.9a2 2 0 00-3.4 0z"/><path d="M12 9.6v4M12 16.7v.15"/></svg>';
+const MOON='<svg class="moon" viewBox="0 0 24 24"><path d="M20.3 14.3A8.6 8.6 0 019.7 3.7a8.6 8.6 0 1010.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6L17 17M7 7L5.4 5.4"/></svg>';
+const ICL='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/></svg>';
+const ICX='<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>';
+const PHONE='<svg class="i" viewBox="0 0 24 24"><path d="M6.6 3.6h2.6l1.4 4.1-2 1.4a11.5 11.5 0 005.3 5.3l1.4-2 4.1 1.4v2.6a1.8 1.8 0 01-1.9 1.8A15.6 15.6 0 014.8 5.5a1.8 1.8 0 011.8-1.9z"/></svg>';
+const DOC='<svg viewBox="0 0 24 24"><path d="M4 6.5h16v9.5H9.5L5.5 19.5v-3.5H4z"/></svg>';
+const S={path:'ok',case:'owes',shops:'1',theme:'light'};
+const SHOP='Teddys', OTHER='Test Shop Pro', REQ='35 000';
+const fmt=n=>n.toLocaleString('en-US').replace(/,/g,' ');
+const owed=()=>S.case==='owes'?120000:0;
+
+/* ── words (EN provisional) ── */
+const W={
+  cardT:a=>'You asked '+a+' UZS',
+  cardWait:s=>'Waiting for '+s+' to confirm',
+  cardNo:s=>s+' declined it',
+  hubT:n=>n+' requests waiting',
+  hubS:'Waiting for shops to confirm',
+  hubH:'Your requests',
+  rowWait:'Waiting · today',
+  rowNo:'Declined',
+  youAsked:'You asked',
+  when:'Today, 14:20',
+  owNow:'You owe now', after:'After they confirm',
+  confirmsFirst:s=>s+' confirms it first.',
+  declined:s=>s+' declined it. Nothing was added.',
+  call:'Call them', gotIt:'Got it'
+};
+
+/* ── screens ── */
+function app(inner){return '<div class="pulo-app">'+inner+'</div>';}
+function form(){return app('<div class="rd-screen" data-dir="out"><header class="rd-appbar"><div class="rd-head"><h1 class="rd-title">'+SHOP+'</h1></div></header><div class="rd-body"><p class="rd-lab">Amount</p><div class="rd-amt sr-amt"><span style="font-size:var(--t-8,2.4rem);font-weight:700">35 000</span><span class="rd-cur"><span>UZS</span></span></div>'+(S.case==='first'?'<p class="rd-lab">Your name</p><input class="sr-field" value="Gulnora" readonly>':'')+'<p class="sr-lead">'+SHOP+' will see your name, your number and the amount.</p><p class="sr-lead">It is not a debt until they approve it.</p></div><div class="rd-foot"><p class="rd-why"></p><button class="rd-save" type="button">Send</button><p class="sr-terms">By sending you agree to Pulo’s <button class="sr-link" type="button">Terms</button></p></div></div>');}
+function confirmS(){return app('<div class="rd-screen"><header class="rd-appbar"><div class="rd-head"><h1 class="rd-title">'+SHOP+'</h1></div></header><div class="rd-body"><p class="sr-lead">You are asking '+SHOP+' to record</p><p class="sr-big">35 000</p><p class="sr-word">UZS</p></div><div class="rd-foot"><p class="rd-why"></p><button class="rd-save" type="button">Confirm</button><button class="sr-alt" type="button">Change</button></div></div>');}
+function doneS(){return app('<main class="dp" data-fam="neutral" data-state="landed" data-step="2"><div class="dp-mid"><div class="dp-ringbox"><div class="dp-ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="50"/><path class="dp-tick" data-on d="M36 58l13.5 13.5L77 43"/></svg></div></div><span class="dp-kind"><svg viewBox="0 0 24 24">'+DOC.replace(/<\/?svg[^>]*>/g,'')+'</svg><span class="dp-kind-t">Request</span></span><h1 id="dp-title">Request sent</h1><p class="dp-who">'+SHOP+'</p></div><div class="dp-foot"><button type="button" class="dp-btn">Done</button></div></main>');}
+function yellow(state,shop,amt){ amt=amt||REQ; // state: wait|no
+  return '<button type="button" class="rq-own"><span class="ic">'+(state==='no'?XCIRC:CLOCK)+'</span><span class="t"><b>'+W.cardT(amt)+'</b><span>'+(state==='no'?W.cardNo(shop):W.cardWait(shop))+'</span></span><span class="go">'+CHEV+'</span></button>';
+}
+function shopPage(st){ // st: wait|ok|no|gone
+  const add=st==='ok'?35000:0, tot=owed()+add;
+  const rows=[];
+  if(st==='ok') rows.push(['35 000','Today · due in 14 days']);
+  if(S.case==='owes'){rows.push(['80 000','10 Dec · due in 6 days']);rows.push(['40 000','28 Nov · due today']);}
+  const due=S.case==='owes'?'<div class="cs-foot"><span class="cs-due">Due today</span></div>':(st==='ok'?'<div class="cs-foot"><span class="cs-due">Due in 14 days</span></div>':'');
+  return app('<div class="rv-screen"><div class="rv-scroll"><h1 class="cs-title">'+SHOP+'</h1><section class="rv-hero cs-tot"><p class="rv-k">You owe</p><p class="rv-amt"'+(tot===0?' style="color:var(--text-1)"':'')+'>'+fmt(tot)+' <span class="rv-cur">UZS</span></p>'+due+'</section>'+
+   (st==='wait'||st==='no'?yellow(st,SHOP):'')+
+   '<div class="cc-seg" role="group"><button type="button" aria-pressed="true">Debts</button><button type="button" aria-pressed="false">Payments</button></div><section class="cs-tg">'+rows.map(r=>'<button class="cs-card cs-tap" type="button"><span class="cs-card-body"><p class="cs-amt">'+r[0]+'<span class="cur">uzs</span></p><p class="cs-r2">'+r[1]+'</p></span><span class="cs-chev">'+CHEV+'</span></button>').join('')+'</section></div>'+(tot>0?'<div class="cs-paybar"><button class="cs-pay" type="button">Pay</button></div>':'')+'</div>');
+}
+function reqSheet(st){
+  const now=owed(), aft=now+35000;
+  const body='<div class="cps" data-state="'+(st==='no'?'DECLINED':'WAITING')+'"><p class="cps-title">'+W.youAsked+'</p><p class="cps-amt">'+REQ+'<span class="cur">UZS</span></p><p class="cps-when">'+W.when+'</p>'+
+   (st==='no'?'':'<div class="ds-cells"><div class="ds-cell"><span class="ds-cell-l">'+W.owNow+'</span><span class="ds-cell-v"'+(now===0?' style="color:var(--text-1)"':'')+'>'+fmt(now)+'</span></div><div class="ds-cell"><span class="ds-cell-l">'+W.after+'</span><span class="ds-cell-v">'+fmt(aft)+'</span></div></div>')+
+   (st==='no'?'<p class="cps-state cps-no">'+ICX+'<span>'+W.declined(SHOP)+'</span></p>':'<p class="cps-state">'+ICL+'<span>'+W.confirmsFirst(SHOP)+'</span></p>')+
+   '<a class="cps-call" href="#" onclick="return false">'+PHONE+'<span>'+W.call+'</span></a>'+
+   (st==='no'?'<div class="dd-go" style="margin-top:var(--s2)"><button class="dd-cancel" type="button">'+W.gotIt+'</button></div>':'')+'</div>';
+  return shopPage(st).replace(/<\/div>$/,'<div class="feel-scrim open"></div><div role="dialog" class="feel-sheet open rq-sheet"><div class="feel-sheet-grab"></div><div class="feel-sheet-body">'+body+'</div></div></div>');
+}
+function home(st){ // st: wait|ok|no
+  const first=S.case==='first', two=S.shops==='2';
+  const add=st==='ok'?35000:0, tot=owed()+add+15000;
+  const shopsN=(S.case==='owes'||st==='ok')?2:1;
+  let hub='';
+  if(two){ hub=st==='wait'?'<button type="button" class="rq-own"><span class="ic">'+CLOCK+'</span><span class="t"><b>'+W.hubT(2)+'</b><span>'+W.hubS+'</span></span><span class="go">'+CHEV+'</span></button>':yellow('wait',OTHER,'12 000');
+    if(st==='no') hub='<button type="button" class="rq-own"><span class="ic">'+CLOCK+'</span><span class="t"><b>2 requests</b><span>1 waiting · 1 declined</span></span><span class="go">'+CHEV+'</span></button>';
+  } else if(st!=='ok'){ hub=yellow(st,SHOP); }
+  let teddys;
+  if(first && st!=='ok'){
+    teddys='<div role="button" class="feel-press hm-person"><div class="hm-top"><p class="hm-name cf">'+SHOP+'</p><div class="hm-slot"></div></div><p class="hm-when"><span class="cs-tag-wait">'+(st==='no'?'declined':'waiting to confirm')+'</span></p><div class="hm-amts"><div class="hm-amt"><span class="v cf rq-amt">'+REQ+'</span><span class="c">UZS</span><span class="go">'+GO+'</span></div></div></div>';
+  } else {
+    teddys='<div role="button" class="feel-press hm-person"><div class="hm-top"><p class="hm-name cf">'+SHOP+'</p><div class="hm-slot"></div></div><p class="hm-when" data-tone="calm">'+(first?'Due in 14 days':'Due today')+'</p><div class="hm-amts"><div class="hm-amt hm-out"><span class="v cf">'+fmt(owed()+add)+'</span><span class="c">UZS</span><span class="go">'+GO+'</span></div></div></div>';
+  }
+  if(first && st==='no') teddys=teddys;
+  const other='<div role="button" class="feel-press hm-person"><div class="hm-top"><p class="hm-name cf">'+OTHER+'</p><div class="hm-slot"></div></div><p class="hm-when hot" data-tone="late">'+WARN+'Overdue · 9 days</p><div class="hm-amts"><div class="hm-amt hm-out"><span class="v cf">15 000</span><span class="c">UZS</span><span class="go">'+GO+'</span></div></div></div>';
+  return app('<div class="hm-screen redrawn"><header class="hm-appbar"><div class="hm-who"><p class="hm-store cf"><span class="nm">Gulnora</span></p></div></header><div class="hm-body">'+
+   '<section class="hm-book solo" style="margin-top:10px;padding:16px 12px 14px"><span class="cc-ring"></span><div class="cc-grid" style="margin-top:0"><button type="button" class="hm-book-cell tap" style="padding-left:0"><p class="hm-book-lab hm-out">'+OUT+'<span class="hm-book-words">I owe</span></p><div class="hm-book-amts"><p class="hm-book-num hm-out cf" style="font-size:1.6rem"><span class="fig">'+fmt(tot)+'</span> <span class="cur">UZS</span></p></div><p class="hm-book-fact">Across '+shopsN+(shopsN===1?' shop':' shops')+'</p></button></div></section>'+
+   '<div class="hm-circles"><button type="button" class="hm-circle"><span class="disc">'+MOON+'</span><span class="lb">Mode</span></button></div>'+hub+
+   '<div class="hm-seclab"><span>People</span><span class="n">2</span></div><div class="hm-people">'+teddys+other+'</div></div></div>');
+}
+function hubSheet(st){
+  const rows=[[SHOP,REQ,st==='no'?'no':'wait'],[OTHER,'12 000','wait']];
+  const body='<div class="hub"><h3>'+W.hubH+'</h3><div class="rows">'+rows.map(r=>'<button type="button" class="r'+(r[2]==='no'?' no':'')+'"><span class="t"><b>'+r[0]+'</b><span>'+(r[2]==='no'?W.rowNo:W.rowWait)+'</span></span><span class="a">'+r[1]+'<small>UZS</small></span><span class="go">'+CHEV+'</span></button>').join('')+'</div></div>';
+  return home(st).replace(/<\/div>$/,'<div class="feel-scrim open"></div><div role="dialog" class="feel-sheet open"><div class="feel-sheet-grab"></div><div class="feel-sheet-body">'+body+'</div></div></div>');
+}
+function tg(kind){
+  const txt=kind==='ok'?SHOP+': request approved, 35 000 UZS.\nDue 30 Dec. You now owe '+fmt(owed()+35000)+' UZS.':SHOP+': request not recorded, 35 000 UZS.\nNothing was added to what you owe. If this is a mistake, please talk to them.';
+  return '<div class="tgc"><div class="top"><span class="av">P</span><b>Pulo</b></div><div class="bub">'+txt+'<span class="t">14:52</span></div><div class="btn">See the details</div></div>';
+}
+function owner(){return '<div class="own"><div><b>The shop owner’s side: unchanged</b><br><br>Updates → “Requests from customers” → the request page (the amount can’t be changed; the owner picks the due date) → <b>Approve</b> or <b>Decline</b>.<br><br>Drawn and locked already (drawing 49 r2). Nothing in this flow changes it.</div></div>';}
+
+/* ── only the new pieces ── */
+function withS(o,f){const keep=Object.assign({},S);Object.assign(S,o);const h=f();Object.assign(S,keep);return h;}
+function steps(){
+  return [
+   ['Shop’s page · waiting','<b>New: the yellow card</b> under “You owe”. A tap opens the sheet (3).','nw',withS({case:'owes'},()=>shopPage('wait'))],
+   ['Shop’s page · declined','The same card, still yellow: a cross instead of the clock, “Teddys declined it”. It stays until he taps Got it.','nw',withS({case:'owes'},()=>shopPage('no'))],
+   ['The sheet · waiting','<b>New sheet, approved design:</b> the waiting-payment sheet with “You asked”. What he owes now, what it becomes, who confirms, Call them.','nw',withS({case:'owes'},()=>reqSheet('wait'))],
+   ['The sheet · declined','“Teddys declined it. Nothing was added.” Call them, and Got it (removes the card).','nw',withS({case:'owes'},()=>reqSheet('no'))],
+   ['Home · one shop waiting','<b>New: the same yellow card on Home</b>, under the circles. A tap opens that shop’s page (1).','nw',withS({case:'owes',shops:'1'},()=>home('wait'))],
+   ['Home · two or more shops: the hub','The card counts them: “2 requests waiting”. A tap opens the list (7).','nw',withS({case:'owes',shops:'2'},()=>home('wait'))],
+   ['The hub’s list','<b>New:</b> one row per shop, the amount and its state. A tap opens that shop’s page.','nw',withS({case:'owes',shops:'2'},()=>hubSheet('wait'))],
+   ['Home · a first request','<b>New:</b> he has no row for this shop yet, so the shop’s row appears with “waiting to confirm” and a grey amount. Once approved, it becomes a normal row.','nw',withS({case:'first',shops:'1'},()=>home('wait'))]
+  ];
+}
+function render(){
+  document.documentElement.dataset.theme=S.theme;
+  const L=steps(), K={ex:'EXISTS',ch:'CHANGED',nw:'NEW'};
+  document.getElementById('flow').innerHTML=L.map((s,i)=>'<div class="step-h"><h2><span class="n">'+(i+1)+'</span>'+s[0]+' <span class="k '+s[2]+'">'+K[s[2]]+'</span></h2><p>'+s[1]+'</p></div><div class="stage">'+s[3]+'</div>').join('');
+}
+function sync(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',S[s.dataset.k]===b.dataset.v)));}
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[s.dataset.k]=b.dataset.v;sync();render();}));
+try{window.Telegram&&Telegram.WebApp&&Telegram.WebApp.expand()}catch(e){}
+const q=new URLSearchParams(location.search);for(const k in S){if(q.get(k))S[k]=q.get(k);}
+sync();render();
+</script>
+</body>
+</html>
