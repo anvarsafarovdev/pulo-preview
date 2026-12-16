@@ -2,6 +2,13 @@
  "updated": "16 Dec 2026",
  "designs": [
   {
+   "file": "debt-photo-viewer-locked.html",
+   "rev": "locked",
+   "stamp": "16 Dec 2026",
+   "title": "LOCKED · OH-46 Debt sheet photos: the photo inside the tile, full-screen viewer",
+   "what": "Locked by Anvar 16 Dec. The tiles stay as today with the photo inside each. Tap one: full screen at that photo, swipe left/right between photos, a round ✕ to close (and Telegram Back / Esc). Tap a tile to try it. Pictures are stand-ins."
+  },
+  {
    "file": "home-circles-locked.html",
    "rev": "locked",
    "stamp": "16 Dec 2026",
