@@ -2,6 +2,13 @@
  "updated": "16 Dec 2026",
  "designs": [
   {
+   "file": "customer-request-flow-r2.html",
+   "rev": "r2",
+   "stamp": "16 Dec 2026",
+   "title": "A customer's request: the whole flow, step by step",
+   "what": "Every page in order, from scanning the shop's QR to the shop's answer, marked EXISTS / CHANGED / NEW. The yellow card (version 3) on the shop page and as the hub on Home; the request sheet mirrors the waiting-payment sheet with Call them. Switches: approves / declines, already owes / first request, 1 shop / 2 shops, light / dark."
+  },
+  {
    "file": "customer-request-waiting-r1.html",
    "rev": "r1",
    "stamp": "16 Dec 2026",
