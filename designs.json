@@ -2,6 +2,13 @@
  "updated": "16 Dec 2026",
  "designs": [
   {
+   "file": "home-circles-r3.html",
+   "rev": "r3",
+   "stamp": "16 Dec 2026",
+   "title": "Home r3: card sides together up to 9 999 999, own rows above (A number right / B all left)",
+   "what": "Your third round. Side by side while every amount is 9 999 999 or less, one shared size. Above that, each side gets its own row with the label alone at the left; Big switch: A number right, B all left. The overdue line follows the number. Limit: designed for up to 999 999 999 999 UZS. People list as approved, untouched."
+  },
+  {
    "file": "home-circles-r2.html",
    "rev": "r2",
    "stamp": "16 Dec 2026",
