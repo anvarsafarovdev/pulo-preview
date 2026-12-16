@@ -2,6 +2,13 @@
  "updated": "16 Dec 2026",
  "designs": [
   {
+   "file": "customer-request-waiting-r1.html",
+   "rev": "r1",
+   "stamp": "16 Dec 2026",
+   "title": "A customer's request while it waits: three versions",
+   "what": "Round 6 question: how the customer sees a request the shop hasn't answered. Never added to “You owe”. 1 · amber pill in the card (like a waiting payment), 2 · first row of the Debts list, 3 · its own small amber card. Switch Waiting / Approved / Not recorded, tap it for the sheet, see Home on a first request. Light / Dark."
+  },
+  {
    "file": "debt-photo-viewer-locked.html",
    "rev": "locked",
    "stamp": "16 Dec 2026",
