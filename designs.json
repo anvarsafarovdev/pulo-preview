@@ -2,6 +2,13 @@
  "updated": "16 Dec 2026",
  "designs": [
   {
+   "file": "home-circles-locked.html",
+   "rev": "locked",
+   "stamp": "16 Dec 2026",
+   "title": "LOCKED · OH-45 Home: name alone, totals card re-cut, Shop QR · Supplier · Mode",
+   "what": "Locked by Anvar 16 Dec. Header is the name alone; card has no head line, content on the search icon's line; one shared amount size (max 1.6rem); currency codes in one column; overdue/bill ends with the currencies; side by side up to 9 999 999, own rows above with the number right. Three round buttons under the card, same behaviour as today. Debt photo shown but NOT locked."
+  },
+  {
    "file": "home-circles-r5.html",
    "rev": "r5",
    "stamp": "16 Dec 2026",
