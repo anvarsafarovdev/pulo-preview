@@ -2,6 +2,13 @@
  "updated": "16 Dec 2026",
  "designs": [
   {
+   "file": "home-circles-r2.html",
+   "rev": "r2",
+   "stamp": "16 Dec 2026",
+   "title": "Home r2: no date, matched card sides, softer circle icons · debt sheet photo preview",
+   "what": "Your second round of notes. The date line is removed, and the card content lines up with the search icon. They owe me and I owe share one size and sit level; below 1.6rem they go into two matching rows. Card switch: Teddys / Smaller / Bigger numbers. The circle icons use the search icon's grey and line weight. Rows, roles, languages and the debt photo carry over from r1."
+  },
+  {
    "file": "home-circles-r1.html",
    "rev": "r1",
    "stamp": "16 Dec 2026",
