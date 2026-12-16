@@ -1,6 +1,13 @@
 {
- "updated": "9 Dec 2026",
+ "updated": "16 Dec 2026",
  "designs": [
+  {
+   "file": "home-circles-r1.html",
+   "rev": "r1",
+   "stamp": "16 Dec 2026",
+   "title": "Home: three round buttons under the card, the date line, tighter rows · debt sheet photo preview",
+   "what": "Your 16 Dec notes, drawn on the app's real styles. Header is the name alone; the card sits under it and opens with the date (styles A/B/C in EN, UZ, ЎЗ, RU). Under the card: Shop QR · Supplier · Mode, larger and labelled. Rows: As now / Tight / Number right. Debt photo: the tile shows the photo. Shop, Supplier, Customer, Personal; Light / Dark."
+  },
   {
    "file": "family-accounts-every-screen.html",
    "rev": "locked",
