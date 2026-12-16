@@ -2,6 +2,13 @@
  "updated": "16 Dec 2026",
  "designs": [
   {
+   "file": "home-circles-r5.html",
+   "rev": "r5",
+   "stamp": "16 Dec 2026",
+   "title": "Home r5: overdue / bill line ends where the currencies end",
+   "what": "Your fifth round. “9 overdue” and “1 bill” end exactly where the currency codes end, level with each other; same rule in the big-number rows (A/B) and on Customer and Personal cards. Everything else as r4."
+  },
+  {
    "file": "home-circles-r4.html",
    "rev": "r4",
    "stamp": "16 Dec 2026",
