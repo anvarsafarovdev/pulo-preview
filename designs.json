@@ -2,6 +2,13 @@
  "updated": "16 Dec 2026",
  "designs": [
   {
+   "file": "home-circles-r4.html",
+   "rev": "r4",
+   "stamp": "16 Dec 2026",
+   "title": "Home r4: currency codes in one column, one number size for every card",
+   "what": "Your fourth round. With several currencies on one side, UZS and USD line up in one column (the shorter figure moves right); the overdue line stays put. Every card uses the approved side-by-side card's number size (1.6rem at most), so the big-number rows are smaller and the card shrinks with them. Big: A number right / B all left."
+  },
+  {
    "file": "home-circles-r3.html",
    "rev": "r3",
    "stamp": "16 Dec 2026",
