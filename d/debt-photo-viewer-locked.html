@@ -82,29 +82,36 @@ html,body{margin:0;background:#d9d9d9}
 /* 2 · The viewer: full screen over everything, black in both themes */
 .pv{position:absolute;inset:0;z-index:80;background:#000;color:#fff;display:none;flex-direction:column;opacity:0;transition:opacity .18s ease-out}
 .pv.open{display:flex;opacity:1}
-.pv-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:calc(var(--pulo-content-safe-area-top,0px) + var(--pulo-safe-area-top,0px) + 10px) 12px 10px;background:linear-gradient(#0009,#0000);pointer-events:none}
+.pv-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:center;padding:calc(var(--pulo-layout-inset-top,0px) + 10px) 12px 10px;background:linear-gradient(#0009,#0000);pointer-events:none}
 .pv-count{font:600 var(--t-2)/1 'Pulo Round',system-ui;letter-spacing:.02em;color:#fffd;font-variant-numeric:tabular-nums}
-.pv-x{pointer-events:auto;position:absolute;right:12px;top:calc(var(--pulo-content-safe-area-top,0px) + var(--pulo-safe-area-top,0px) + 4px);width:44px;height:44px;border-radius:50%;border:0;background:#ffffff26;color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pv-x{pointer-events:auto;position:absolute;right:calc(var(--pulo-layout-inset-right,0px) + 12px + var(--pulo-header-exit-gutter,0px));top:calc(var(--pulo-layout-inset-top,0px) + 4px);width:44px;height:44px;border-radius:50%;border:0;background:#ffffff26;color:#fff;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pv-x svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
 .pv-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
 .pv-track::-webkit-scrollbar{display:none}
-.pv-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:64px 0 56px;position:relative}
+.pv-slide{flex:0 0 100%;scroll-snap-align:center;scroll-snap-stop:always;display:grid;place-items:center;padding:calc(var(--pulo-layout-inset-top,0px) + 64px) 0 calc(var(--pulo-layout-inset-bottom,0px) + 56px);position:relative}
 .pv-slide img{max-width:100%;max-height:100%;object-fit:contain;display:block}
 .pv-slide .pv-wait{color:#fffb;font-size:var(--t-2);display:grid;justify-items:center;gap:10px}
 .pv-slide .pv-wait svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.6}
-.pv-dots{position:absolute;left:0;right:0;bottom:calc(var(--pulo-safe-area-bottom,0px) + 22px);display:flex;justify-content:center;gap:7px}
+.pv-dots{position:absolute;left:0;right:0;bottom:calc(var(--pulo-layout-inset-bottom,0px) + 22px);display:flex;justify-content:center;gap:7px}
 .pv-dots i{width:6px;height:6px;border-radius:50%;background:#fff5}
 .pv-dots i.on{background:#fff}
 .pv-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:#ffffff1f;color:#fff;display:none;place-items:center;cursor:pointer}
 .pv-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .pv-nav.l{left:12px}.pv-nav.r{right:12px}
 @media (hover:hover) and (pointer:fine){.pv.multi .pv-nav{display:grid}.pv-nav[disabled]{opacity:.3}}
+.tg{position:absolute;left:0;right:0;top:0;z-index:200;pointer-events:none;display:none}
+.tgfs .tg{display:block}
+.tg .bar{position:absolute;top:0;left:0;right:0;height:47px;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 15px -apple-system,system-ui;color:#fff;mix-blend-mode:difference}
+.tg .pill{position:absolute;top:53px;height:36px;border-radius:18px;background:#7f7f7f99;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:600 15px -apple-system,system-ui}
+.tg .pill.l{left:16px}.tg .pill.r{right:16px}
+.tgfs .pulo-app{padding-top:99px}.tgfs{--pulo-safe-area-top:47px;--pulo-content-safe-area-top:52px;--pulo-layout-inset-top:99px;--pulo-layout-inset-bottom:34px}
 </style>
 </head>
 <body>
 <div class="strip" id="strip">
   <div class="row"><span class="lab">Photos</span><div class="seg" data-k="count"><button data-v="1">1</button><button data-v="2">2</button><button data-v="3" class="on">3</button></div><div class="seg" data-k="photo"><button data-v="new" class="on">Loaded</button><button data-v="loading">Loading</button></div></div>
   <div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div><div class="seg" data-k="lang"><button data-v="en" class="on">EN</button><button data-v="uz">UZ</button></div></div>
+  <div class="row"><span class="lab">Telegram</span><div class="seg" data-k="tg"><button data-v="normal" class="on">Normal</button><button data-v="full">Full screen</button></div></div>
 </div>
 <div class="cap" id="cap"></div>
 <div class="stage" id="stage"></div>
@@ -171,7 +178,7 @@ const NUMS={
        long:[{side:'in',amts:[['48 249 000','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['1 500 000','UZS','t-5','1rem']],fact:null}],
        huge:[{side:'in',amts:[['999 999 999 999','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['2 400 000 000','UZS','t-5','1rem']],fact:null}]},
 };
-const S={screen:'sheet',role:'shop',nums:'real',big:'A',lang:'en',rows:'now',photo:'new',count:'3',theme:'light'};
+const S={screen:'sheet',role:'shop',nums:'real',big:'A',lang:'en',rows:'now',photo:'new',count:'3',tg:'normal',theme:'light'};
 
 function cell(c,w){
   const lab=c.side==='in'?I.inA+'<span class="hm-book-words">'+w.owe+'</span>':I.outA+'<span class="hm-book-words">'+w.iowe+'</span>';
@@ -222,7 +229,7 @@ function sheet(){
   let slides='';
   for(let i=0;i<n;i++) slides+='<div class="pv-slide" role="group" aria-roledescription="slide" aria-label="'+pw.of(i+1,n)+'">'+(L?'<div class="pv-wait">'+I.cam.replace('class="i xs"','')+'<span>'+pw.loading+'</span></div>':'<img alt="'+pw.of(i+1,n)+'" src="'+IMGS[i]+'">')+'</div>';
   const pv='<div class="pv'+(n>1?' multi':'')+'" role="dialog" aria-modal="true" aria-label="'+pw.of(1,n)+'"><div class="pv-top">'+(n>1?'<span class="pv-count">1 / '+n+'</span>':'')+'<button type="button" class="pv-x" aria-label="'+pw.close+'">'+X+'</button></div><div class="pv-track">'+slides+'</div>'+(n>1?'<button type="button" class="pv-nav l" aria-label="Previous">'+PREV+'</button><button type="button" class="pv-nav r" aria-label="Next">'+NEXT+'</button><div class="pv-dots">'+Array.from({length:n},(_,i)=>'<i'+(i?'':' class="on"')+'></i>').join('')+'</div>':'')+'</div>';
-  return home(false).replace(/<\/div><\/div>$/,ds+pv+'</div></div>');
+  return home(false).replace(/<\/div><\/div>$/,ds+'</div></div>')+pv;
 }
 function wireViewer(){
   const st=document.getElementById('stage'), pv=st.querySelector('.pv'); if(!pv) return;
@@ -236,10 +243,11 @@ function wireViewer(){
   const l=pv.querySelector('.pv-nav.l'); if(l){l.onclick=()=>go(cur()-1); pv.querySelector('.pv-nav.r').onclick=()=>go(cur()+1);}
   document.onkeydown=e=>{if(!pv.classList.contains('open'))return; if(e.key==='Escape')pv.classList.remove('open'); if(e.key==='ArrowRight')go(cur()+1); if(e.key==='ArrowLeft')go(cur()-1);};
 }
-const CAP='<b>OH-46 · LOCKED by Anvar, 16 Dec 2026.</b> The photo tiles stay where and how they are today, but each tile shows its photo inside it. Tap a tile: the photo opens full screen, at that photo. With more than one, swipe left and right; on a computer, arrows and the keyboard do the same. The round ✕ closes it, and so do Telegram\'s Back and Esc. <b>Tap a tile to try it.</b> The pictures are stand-ins.';
+const CAP='<b>OH-46 · LOCKED by Anvar, 16 Dec 2026.</b> The photo tiles stay where and how they are today, but each tile shows its photo inside it. Tap a tile: the photo opens full screen, at that photo. With more than one, swipe left and right; on a computer, arrows and the keyboard do the same. The round ✕ closes it, and so do Telegram\'s Back and Esc. The ✕ always sits below Telegram\'s own two buttons: switch Telegram to “Full screen” to see it. <b>Tap a tile to try it.</b> The pictures are stand-ins.';
 function render(){
   document.documentElement.dataset.theme=S.theme;
-  document.getElementById('stage').innerHTML=sheet();
+  const stg=document.getElementById('stage'); stg.classList.toggle('tgfs',S.tg==='full');
+  stg.innerHTML=sheet()+'<div class="tg"><div class="bar"><span>9:41</span><span>●●● ▮</span></div><div class="pill l">‹&nbsp; Back</div><div class="pill r">⌄ &nbsp;•••</div></div>';
   document.getElementById('cap').innerHTML=CAP;
   wireViewer();
 }
