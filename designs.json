@@ -2,18 +2,39 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "customer-request-built.html",
+   "rev": "as built",
+   "stamp": "22 Dec 2026",
+   "title": "OH-47 as built (WRAP-21): the waiting request on the shop page, and the one-file fix it needs",
+   "what": "Your phone today (no card: its server is older than the code); what the committed code draws (broken by a class-name clash); with PATCH-006: the yellow card while waiting and after a decline."
+  },
+  {
+   "file": "books-channel-r4.html",
+   "rev": "r4",
+   "stamp": "22 Dec 2026",
+   "title": "Books switch, the Pulo channel and Me (r4): Me back to its locked picture",
+   "what": "Steps 1–3 unchanged (Anvar: Ok). Me: row titles in the normal weight as in the locked OH-5 picture (the bold came from a clash in the Preview kit and from the build's later 700), both book rows the same height (Personal: “Your own debts”)."
+  },
+  {
    "file": "scan-page-r3.html",
    "rev": "r3",
    "stamp": "22 Dec 2026",
-   "title": "Scanning a shop's QR (r3): the onboarding phone page for a first scan; the app's amount size in ink; a quiet grey “After they approve”",
-   "what": "Step 1: the first-scan page laid out as the onboarding phone page (the small grey 96px mark at the top, as on drawing 51; the block centred), UZ/ЎЗ/RU/EN. Steps 2–4: the pill; “After they approve” in the app's grey line with no dot, changing with every key; the typed amount at the app's largest size (--t-7) in ink. 360 and 320."
+   "title": "OH-50 LOCKED · Scanning a shop's QR: first-scan page and scan page",
+   "what": "Locked 22 Dec: “Ok, approved”."
   },
   {
    "file": "updates-r3.html",
    "rev": "r3",
    "stamp": "22 Dec 2026",
-   "title": "Updates (r3): “Mark all as read” is a small round button with a double tick",
-   "what": "The words are gone: a 38px round button (the app's round-button style, as Me's pencil) with a double tick, at the end of the title line. The red dashed marking is gone. The real Confirm/Dispute and empty-state styles. Light/dark."
+   "title": "OH-49a LOCKED · Updates: the round “Mark all as read” button",
+   "what": "Locked 22 Dec: “all ok, approved”."
+  },
+  {
+   "file": "sheets-r2.html",
+   "rev": "r2",
+   "stamp": "22 Dec 2026",
+   "title": "OH-51 LOCKED · History never short; the keypad comes up with the payment sheet",
+   "what": "Locked 22 Dec: “Ok, approved”."
   },
   {
    "file": "books-channel-r3.html",
@@ -21,13 +42,6 @@
    "stamp": "22 Dec 2026",
    "title": "Books switch, the Pulo channel and Me (r3): drawn from the app's own screens",
    "what": "The invite is an ordinary Pulo sheet with a small plain logo, the short-sheet title size, Join without an icon, a quiet Later. The books sheet is the stores sheet without letter tiles and without black (light plate and tick on the current row). Me as locked (OH-5): one group of plain rows, no icons, with Pulo channel, Questions and Message the Pulo team."
-  },
-  {
-   "file": "sheets-r2.html",
-   "rev": "r2",
-   "stamp": "22 Dec 2026",
-   "title": "Two sheets (r2): History never shorter than two-thirds of the screen; “+ Payment” raises the keypad with the sheet",
-   "what": "Drawn from the app's own sheet code: the bill sheet and its History (today they share one height, so a short bill gives a short History; new: a two-thirds floor that holds until the sheet closes), and the payment sheet sitting on the number pad after one tap."
   },
   {
    "file": "scan-page-r2.html",

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>OH-47 as built (WRAP-21): the customer's waiting request on the shop page</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612222300">
+<link rel="stylesheet" href="../appcss/app-1222.css?v=202612222300">
+<link rel="stylesheet" href="kit-1222.css?v=202612222330">
+<style>
+/* Nothing designed here: the markup of CustomerMerchantScreen.tsx and RequestCard.tsx (MICRO-FAM-1) on the built app CSS. */
+.stage .rv-screen{position:absolute;inset:0;display:flex;flex-direction:column}
+.stage .rv-scroll{flex:1;min-height:0;overflow:hidden}
+/* PATCH-006, exactly as the patch writes it, applied only to the stages marked "with PATCH-006". */
+.p6 .rq-card .rq-go,.p6 .rql-row .rq-go{flex:none;display:flex;width:auto;height:auto;min-height:0;padding:0;border-radius:0;background:none;color:var(--text-3)}
+</style>
+</head>
+<body>
+<div class="intro"><b>The waiting request on the shop page, as the code now draws it.</b> This is not a new design: it is OH-47 (locked 16 Dec) as built in MICRO-FAM-1 and committed in WRAP-21 today, drawn from that code’s own markup and CSS, with the shop and amounts from your screenshot. Your phone does not show it yet because the server it talks to does not have this code. Drawing it also showed that the committed card is broken by a clash of class names; step 1 shows that, steps 2–3 show it with the one-file fix (PATCH-006). <span class="k ex">AS BUILT</span></div>
+<div id="flow"></div>
+<div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
+<script src="kit-1222.js?v=202612222330"></script>
+<script>
+const S={theme:'light'};
+const CH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true" data-icon="clock"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/></svg>';
+const CROSS='<svg viewBox="0 0 24 24" aria-hidden="true" data-icon="cross"><circle cx="12" cy="12" r="8.4"/><path d="M9.2 9.2l5.6 5.6M14.8 9.2l-5.6 5.6"/></svg>';
+const RCH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const DEBTS=[['25 000','22 Dec · due in 4 days'],['230 500','21 Dec · due in 14 days'],['10 000','4 Dec · 16 days overdue'],['30 000','30 Nov · 20 days overdue'],['35 400','28 Nov · 25 days overdue']];
+function card(state){
+  if(!state) return '';
+  const declined=state==='declined';
+  return '<button type="button" class="rq-card" data-rq="card"><span class="rq-plate">'+(declined?CROSS:CLOCK)+'</span><span class="rq-lines"><span class="rq-l1">You asked 35 000 UZS</span><span class="rq-l2">'+(declined?'SweetShop declined it':'Waiting for SweetShop to confirm')+'</span></span><span class="rq-go">'+RCH+'</span></button>';
+}
+function page(state){
+  return '<div class="pulo-app"><div class="rv-screen"><div class="rv-scroll">'+
+   '<h1 class="cs-title">SweetShop</h1><section class="rv-hero cs-tot"><p class="rv-k">You owe</p><p class="rv-amt">8 217 000 <span class="rv-cur">UZS</span></p><div class="cs-foot"><span class="cs-due">27 days overdue</span></div></section>'+
+   card(state)+
+   '<div class="cc-seg" role="group"><button type="button" aria-pressed="true">Debts</button><button type="button" aria-pressed="false">Payments</button></div>'+
+   '<section class="cs-tg">'+DEBTS.map(d=>'<button class="cs-card cs-tap" type="button"><span class="cs-card-body"><p class="cs-amt">'+d[0]+'<span class="cur">UZS</span></p><p class="cs-r2">'+d[1]+'</p></span><span class="cs-chev">'+CH+'</span></button>').join('')+'</section>'+
+   '</div><div class="cs-paybar"><button class="cs-pay" type="button">Pay</button></div></div></div>';
+}
+function steps(){return [
+ ['Now','On your phone today','No card: the server your phone talks to is older than this code, so the page draws what it always drew.','bug',page(null),''],
+ ['1','What WRAP-21 would draw: broken','Drawn from the committed code and CSS without changes. The card’s arrow uses a class name the older request page already uses for its black 56px button, so the arrow becomes a black block and the words are squeezed into a column. Found while drawing this page; PATCH-006 fixes it (CSS only).','bug',page('waiting'),''],
+ ['2','With PATCH-006: right after “Send”','The yellow card under “You owe”, which never includes the request: “You asked 35 000 UZS · Waiting for SweetShop to confirm”. Tapping it opens the request’s sheet (You asked · Call them · Got it).','ex',page('waiting'),' p6'],
+ ['3','With PATCH-006: if SweetShop declines it','The same card with a cross: “SweetShop declined it”. Nothing was added to “You owe”. Got it in the sheet removes the card.','ex',page('declined'),' p6']
+];}
+function render(){
+  document.documentElement.dataset.theme=S.theme;
+  const K={ex:'AS BUILT',bug:'TODAY'};
+  document.getElementById('flow').innerHTML=steps().map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k '+s[3]+'">'+K[s[3]]+'</span></h2><p>'+s[2]+'</p></div><div class="stage'+s[5]+'">'+s[4]+'</div>').join('');
+}
+kitBar(S,render); render();
+</script>
+</body>
+</html>

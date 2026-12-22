@@ -23,8 +23,8 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
 .step-h h2 .n{flex:none;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:13px;background:#111;color:#fff;font-size:13px;display:grid;place-items:center}
 :root[data-theme=dark] .step-h h2 .n{background:#fff;color:#111}
 .step-h p{margin:4px 0 0;font-size:13px;line-height:1.45;color:#444}
-.k{display:inline-block;font:700 9.5px -apple-system,system-ui;letter-spacing:.05em;border-radius:5px;padding:2px 6px;margin-left:2px;vertical-align:1px}
-.k.ex{background:#d6d6d6;color:#333}.k.ch{background:#cfe0ff;color:#123d8a}.k.nw{background:#f3df9b;color:#5a4500}.k.bug{background:#f6c7c4;color:#7a1410}
+.step-h .k,.intro .k{display:inline-block;font:700 9.5px -apple-system,system-ui;letter-spacing:.05em;border-radius:5px;padding:2px 6px;margin-left:2px;vertical-align:1px}
+.step-h .k.ex,.intro .k.ex{background:#d6d6d6;color:#333}.step-h .k.ch,.intro .k.ch{background:#cfe0ff;color:#123d8a}.step-h .k.nw,.intro .k.nw{background:#f3df9b;color:#5a4500}.step-h .k.bug,.intro .k.bug{background:#f6c7c4;color:#7a1410}
 .stage{position:relative;width:360px;max-width:calc(100vw - 16px);height:780px;margin:10px auto 0;overflow:hidden;border-radius:18px;box-shadow:0 2px 14px #0003;transform:translateZ(0);background:var(--ground)}
 .stage.s320{width:320px;height:640px}
 .stage .pulo-app{position:absolute;inset:0;height:100%!important;display:flex;flex-direction:column}
@@ -37,6 +37,6 @@ body{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
 .kp span small{display:block;font-size:9px;letter-spacing:.12em;margin-top:-6px;font-weight:600}
 .kp span.x{background:transparent;box-shadow:none}
 .kp .with-kp{}
-.status{display:inline-block;font:700 10px -apple-system,system-ui;letter-spacing:.05em;border-radius:5px;padding:3px 7px;vertical-align:2px}
-.status.lock{background:#111;color:#fff}:root[data-theme=dark] .status.lock{background:#fff;color:#111}
+.intro .status{display:inline-block;font:700 10px -apple-system,system-ui;letter-spacing:.05em;border-radius:5px;padding:3px 7px;vertical-align:2px}
+.intro .status.lock{background:#111;color:#fff}:root[data-theme=dark] .intro .status.lock{background:#fff;color:#111}
 .tryhint{max-width:430px;margin:6px auto 0;padding:0 14px;font:12.5px/1.4 -apple-system,system-ui;color:#666}
