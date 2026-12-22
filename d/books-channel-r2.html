@@ -7,77 +7,8 @@
 <title>Personal page switch, reminder badges, the Pulo channel button, Me rows (r2)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612222100">
-<link rel="stylesheet" href="../appcss/app-1216.css?v=202612222100">
-<style>
-/* ── page chrome (not part of the design) ── */
-html,body{margin:0;background:#d9d9d9}
-:root[data-theme=dark] body{background:#000}
-.strip{position:relative;z-index:100;background:#1d1d1f;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;font-family:-apple-system,system-ui,sans-serif}
-.strip .row{display:flex;gap:5px;margin-top:5px}.strip .row:first-child{margin-top:0}
-.strip .seg{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px;flex:1}
-.strip .seg button{flex:1;border:0;border-radius:8px;padding:7px 2px;background:transparent;color:#fffc;font:600 12px/1.15 -apple-system,system-ui,sans-serif;white-space:nowrap}
-.strip .seg button.on{background:#fff;color:#111}
-.strip .seg[hidden]{display:none}
-.strip .lab{font:600 10.5px -apple-system,system-ui;color:#fff9;align-self:center;min-width:44px}
-.cap{max-width:430px;margin:0 auto;padding:10px 14px 4px;font:13px/1.45 -apple-system,system-ui,sans-serif;color:#333}
-:root[data-theme=dark] .cap{color:#bbb}
-.cap b{color:#000}:root[data-theme=dark] .cap b{color:#fff}
-.stage{position:relative;max-width:430px;height:780px;margin:6px auto 30px;overflow:hidden;border-radius:18px;box-shadow:0 2px 14px #0003;transform:translateZ(0)}
-.stage .pulo-app{position:absolute;inset:0;height:100%!important}
-.stage .hm-dock{position:absolute}
-.stage .feel-scrim,.stage .feel-sheet{position:absolute}
-.tag{display:inline-block;font:700 10px -apple-system,system-ui;letter-spacing:.04em;background:#e8d9a8;color:#5a4500;border-radius:5px;padding:2px 6px;vertical-align:1px}
+<link rel="stylesheet" href="../appcss/app-1222.css?v=202612222100">
 
-/* ═════════ THE DESIGN — OH-45, LOCKED by Anvar 16 Dec 2026 — what changes ═════════ */
-
-/* 1 · Header: the shop name alone. Card sits tight under it. */
-.v-new .hm-appbar{padding-top:var(--s5)}
-.v-new .hm-book{margin-top:10px}
-
-/* 2 · The card: no head line. Its content lines up with the search icon below (12 px in). */
-.v-new .hm-book{padding:16px 12px 14px}
-.v-new .hm-book-cell.tap{padding-left:0}
-/* Both sides get the same treatment: equal columns, amounts directly under the labels, one shared size */
-.v-new .cc-grid{margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-.v-new .hm-book-amts{align-self:start}
-.v-new .hm-book-num{white-space:nowrap;overflow-wrap:normal}
-/* Several currencies on one side: the codes line up in one column where the widest figure ends; shorter figures move right to meet it */
-.v-new .hm-book-amts{display:inline-grid;grid-template-columns:auto auto;column-gap:.28em;align-items:baseline;justify-items:end}
-.v-new .hm-book-amts>.hm-book-num{display:contents}
-.v-new .hm-book-amts .cur{justify-self:start}
-.v-new .cc-grid:not([data-rows])>.hm-book-cell>.hm-book-amts{width:max-content;max-width:100%}
-.v-new .hm-book-cell{display:grid}
-/* "9 overdue" / "1 bill" ends where the currency codes end (its width is set to the figures' width, text to the right) */
-.v-new .hm-book-cell>.hm-book-fact{text-align:right;justify-self:start;white-space:nowrap}
-/* Above 9 999 999 on either side: each side gets its own row. The label sits alone on its line, at the left. */
-.v-new .cc-grid[data-rows]{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
-.v-new .cc-grid[data-rows]>.hm-book-cell{grid-row:auto;display:grid;grid-template-rows:none;margin:0;padding:0}
-.v-new .cc-grid[data-rows]>.hm-book-cell+.hm-book-cell{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--cc-label) 16%,transparent)}
-.v-new .cc-grid[data-rows]>.hm-book-cell>.hm-book-amts{margin-top:2px}
-.v-new .cc-grid[data-rows]>.hm-book-cell>.hm-book-fact{margin-top:2px}
-/* Big amounts (locked style A): the number and its "overdue" / "bill" line on the right */
-.v-new .cc-grid[data-rows=A]>.hm-book-cell>.hm-book-amts{justify-self:end}.v-new .cc-grid[data-rows=A]>.hm-book-cell>.hm-book-fact{justify-self:end}
-
-
-/* 3 · Three round buttons under the card, centred, labelled */
-.hm-circles{display:flex;justify-content:center;gap:clamp(14px,6vw,34px);margin:16px var(--gut) 2px;padding:0}
-.hm-circle{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:64px;border:0;background:none;padding:0;color:var(--text-2);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hm-circle .disc{width:56px;height:56px;border-radius:50%;background:var(--surface);color:var(--text-3);display:grid;place-items:center;transition:transform var(--dur-press) var(--ease-out)}
-.hm-circle:active .disc{transform:scale(.94)}
-.hm-circle .disc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.hm-circle .disc svg.truck{width:24px;height:18.6px;stroke-width:1.2}
-.hm-circle .lb{font-size:var(--t-1);line-height:1.2;text-align:center;color:var(--text-2);white-space:nowrap}
-:root:not([data-theme=light]) .hm-circle .moon{display:none}
-:root[data-theme=light] .hm-circle .sun{display:none}
-.v-new .hm-findrow{margin-top:16px}
-
-/* 4 · Person rows: unchanged (approved earlier; not part of this lock) */
-/* 5 · Debt sheet: the photo tile shows the photo */
-.dpg-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.dpg-ph .more{position:absolute;inset:0;display:grid;place-items:center;background:#0008;color:#fff;font-weight:700;font-size:var(--t-3)}
-.dpg-ph.loading{background:linear-gradient(110deg,var(--track) 30%,var(--surface) 50%,var(--track) 70%);background-size:200% 100%;animation:shim 1.2s linear infinite}
-@keyframes shim{to{background-position:-200% 0}}
-</style>
 <link rel="stylesheet" href="kit-1222.css?v=202612222100">
 <style>
 /* ═════════ THE DESIGN (COMPANION-PROPOSED) ═════════ */
@@ -256,13 +187,26 @@ function fitOne(g){
   const big=nums.some(n=>+n.querySelector('.feel-roll').textContent.replace(/\D/g,'')>SIDE_BY_SIDE_MAX);
   if(!solo&&big) g.setAttribute('data-rows',S.big); else g.removeAttribute('data-rows');
   const groups=[...g.querySelectorAll('.hm-book-amts')];
-  nums.forEach(n=>n.style.fontSize='100px');
+  nums.forEach(n=>{n.style.removeProperty('font-size');n.removeAttribute('data-fit')});g.style.setProperty('--hm-book-size','100px');
   const w100=groups.map(a=>a.scrollWidth);
-  nums.forEach(n=>n.style.fontSize='1px');
+  g.style.setProperty('--hm-book-size','1px');
   const avail=groups.map(a=>a.closest('.hm-book-cell').getBoundingClientRect().width);
   const size=Math.floor(Math.min(MAX,...w100.map((w,i)=>avail[i]/w*100*0.97)));
-  nums.forEach(n=>n.style.fontSize=size+'px');
+  g.style.setProperty('--hm-book-size',size+'px');
   groups.forEach(a=>{const f=a.parentElement.querySelector('.hm-book-fact'); if(f) f.style.minWidth=a.getBoundingClientRect().width+'px';});
+}
+
+/* The app's own BookGrid measure (HomeScreen.tsx, OH-45): one size for the card, the largest that fits every cell. */
+function fitOne(g){
+  g.querySelectorAll('.hm-book-num').forEach(n=>{n.style.removeProperty('font-size');n.removeAttribute('data-fit')});
+  const rows=[...g.querySelectorAll('.feel-roll')].some(r=>+r.textContent.replace(/\D/g,'')>9999999)&&g.children.length>1;
+  if(rows) g.setAttribute('data-rows',''); else g.removeAttribute('data-rows');
+  const blocks=[...g.querySelectorAll('.hm-book-cell')].map(c=>({c,a:c.querySelector('.hm-book-amts'),f:c.querySelector('.hm-book-fact')})).filter(b=>b.a);
+  blocks.forEach(b=>b.f&&b.f.style.removeProperty('min-width'));
+  let size=1.6;
+  for(const b of blocks){let r=1.6;for(;r>0.9;r-=0.02){g.style.setProperty('--hm-book-size',r+'rem');if(b.a.scrollWidth<=b.c.clientWidth*0.97)break;}size=Math.min(size,r);}
+  g.style.setProperty('--hm-book-size',size.toFixed(2)+'rem');
+  blocks.forEach(b=>{if(b.f&&b.a.scrollWidth>0)b.f.style.minWidth=b.a.scrollWidth+'px';});
 }
 S.screen='new'; S.lang='en';
 ROLES.shop.name='Teddys';

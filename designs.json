@@ -2,6 +2,34 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "scan-page-r3.html",
+   "rev": "r3",
+   "stamp": "22 Dec 2026",
+   "title": "Scanning a shop's QR (r3): the onboarding phone page for a first scan; the app's amount size in ink; a quiet grey “After they approve”",
+   "what": "Step 1: the first-scan page laid out as the onboarding phone page (the small grey 96px mark at the top, as on drawing 51; the block centred), UZ/ЎЗ/RU/EN. Steps 2–4: the pill; “After they approve” in the app's grey line with no dot, changing with every key; the typed amount at the app's largest size (--t-7) in ink. 360 and 320."
+  },
+  {
+   "file": "updates-r3.html",
+   "rev": "r3",
+   "stamp": "22 Dec 2026",
+   "title": "Updates (r3): “Mark all as read” is a small round button with a double tick",
+   "what": "The words are gone: a 38px round button (the app's round-button style, as Me's pencil) with a double tick, at the end of the title line. The red dashed marking is gone. The real Confirm/Dispute and empty-state styles. Light/dark."
+  },
+  {
+   "file": "books-channel-r3.html",
+   "rev": "r3",
+   "stamp": "22 Dec 2026",
+   "title": "Books switch, the Pulo channel and Me (r3): drawn from the app's own screens",
+   "what": "The invite is an ordinary Pulo sheet with a small plain logo, the short-sheet title size, Join without an icon, a quiet Later. The books sheet is the stores sheet without letter tiles and without black (light plate and tick on the current row). Me as locked (OH-5): one group of plain rows, no icons, with Pulo channel, Questions and Message the Pulo team."
+  },
+  {
+   "file": "sheets-r2.html",
+   "rev": "r2",
+   "stamp": "22 Dec 2026",
+   "title": "Two sheets (r2): History never shorter than two-thirds of the screen; “+ Payment” raises the keypad with the sheet",
+   "what": "Drawn from the app's own sheet code: the bill sheet and its History (today they share one height, so a short bill gives a short History; new: a two-thirds floor that holds until the sheet closes), and the payment sheet sitting on the number pad after one tap."
+  },
+  {
    "file": "scan-page-r2.html",
    "rev": "r2",
    "stamp": "22 Dec 2026",

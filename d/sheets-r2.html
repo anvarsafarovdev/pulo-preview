@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Two sheets (r2): History never opens short; “+ Payment” raises the keypad with the sheet</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612222300">
+<link rel="stylesheet" href="../appcss/app-1222.css?v=202612222300">
+<link rel="stylesheet" href="kit-1222.css?v=202612222300">
+<style>
+/* The page behind each sheet is the person page as locked (OH-48). */
+/* Drawn with the app's tokens; the person page's own classes are not reused here. */
+.pq{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--ground);color:var(--text-1)}
+.pq-top{flex:none;padding:20px var(--gut) 0;background:var(--ground);position:relative;z-index:2}
+.pq-name{margin:0;font-size:var(--t-5);font-weight:700;letter-spacing:-.015em}
+.pq-ph{margin:4px 0 0;font-size:var(--t-2);color:var(--text-3);font-variant-numeric:tabular-nums}
+.pq-card{margin-top:14px;padding:14px 16px 16px;border-radius:var(--r-1);background:var(--surface)}
+.pq-card .l{margin:0;font-size:var(--t-2);color:var(--text-2)}
+.pq-card .f{margin:4px 0 0;display:flex;align-items:baseline;gap:8px;font-size:var(--t-6);font-weight:700;color:var(--in);font-variant-numeric:tabular-nums}
+.pq-card .f small{font-size:var(--t-1);font-weight:600}
+.ring{width:18px;height:18px;align-self:center}
+.ring .tk{stroke:var(--track)}.ring .fg{stroke:var(--text-3)}
+.pq-lab{margin:18px 0 0;padding-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--text-1) 10%,transparent);font-size:var(--t-3);color:var(--text-2);font-weight:700}
+.pq-list{flex:1;min-height:0;overflow:hidden;padding:0 var(--gut);position:relative}
+.pq-list::before{content:"";position:absolute;left:0;right:0;top:0;height:18px;background:linear-gradient(var(--ground),transparent);z-index:1}
+.pq-row{display:flex;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid color-mix(in srgb,var(--text-1) 6%,transparent)}
+.pq-row .t{flex:1;min-width:0}
+.pq-row .a{margin:0;display:flex;align-items:baseline;gap:6px;font-size:var(--t-4);font-weight:700;color:var(--in);font-variant-numeric:tabular-nums}
+.pq-row .a small{font-size:var(--t-2);font-weight:400;color:var(--text-3)}
+.pq-row .s{margin:3px 0 0;font-size:var(--t-2);color:var(--text-2)}
+.pq-row svg.go,.pq-fold svg{width:15px;height:15px;fill:none;stroke:var(--text-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pq-fold{display:flex;align-items:center;gap:8px;padding:16px 0;font-size:var(--t-3);color:var(--text-2)}
+.pq-bar{flex:none;display:flex;gap:10px;padding:10px var(--gut) 22px;background:var(--ground);position:relative;z-index:2}
+.pq-bar button{flex:1;height:54px;border:0;border-radius:var(--r-1);font:inherit;font-size:var(--t-3);font-weight:700}
+.pq-bar .p{background:var(--text-1);color:var(--ground)}.pq-bar .d{background:var(--surface);color:var(--text-1)}
+/* the folded card, once the list scrolls */
+.pq-mini{margin-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:var(--r-1);background:var(--surface)}
+.pq-mini .l{font-size:var(--t-2);color:var(--text-2)}
+.pq-mini .f{display:flex;align-items:baseline;gap:6px;font-size:var(--t-4);font-weight:700;color:var(--in);font-variant-numeric:tabular-nums}
+.pq-mini .f small{font-size:var(--t-1);font-weight:600}
+.scrolled .pq-top{padding-top:14px}
+.scrolled .pq-name{font-size:var(--t-4)}
+.cut{position:relative}
+.cut::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;border-top:2px solid #d0342c}
+
+/* ═════════ THE SHEETS: the app's own Sheet (feel/Sheet.tsx) and its classes, unchanged ═════════
+   Bill sheet: SupplierShopScreen BillSheet (.ds .dso, .ds-wrap / .ds-body / .ds-b). Payment: PaySheet (.rps-sheet .pay-sheet). */
+.stage .feel-sheet-layer{z-index:20}
+/* The one change (COMPANION-PROPOSED): when History opens, the sheet is never shorter than two-thirds of the screen.
+   It grows to that height with the sheet's own motion and keeps it until it closes, so Back does not jump. */
+.feel-sheet.ds.dso.hist-floor{min-height:66%}
+.feel-sheet.ds.dso.hist-floor .ds-wrap{flex:1 1 auto}
+</style>
+</head>
+<body>
+<div class="intro"><b>Two sheets, round 2.</b> Both are drawn from the app’s own sheet code and sizes. (1) A bill’s History already opens at the height of the bill sheet; with little on the bill that sheet is short, so History looks cut off. New: History is never shorter than two-thirds of the screen. (2) “+ Payment” must bring the number pad up with the sheet; today a second tap on the field is needed. Anvar on round 1: “Ok, make sure to follow the correct sizes and design philosophy.” <span class="k nw">COMPANION-PROPOSED</span></div>
+<div id="flow"></div>
+<div class="strip"><div class="row"><span class="lab">Phone</span><div class="seg" data-k="phone"><button data-v="360">360 × 780</button><button data-v="320">320 × 640</button></div></div><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
+<script src="kit-1222.js?v=202612222300"></script>
+<script>
+const S={phone:'360',theme:'light'};
+const GO='<svg class="go" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const RING=p=>'<svg class="ring" viewBox="0 0 20 20"><circle class="tk" cx="10" cy="10" r="7" fill="none" stroke-width="6"/><circle class="fg" cx="10" cy="10" r="7" fill="none" stroke-width="6" stroke-dasharray="'+(p*43.98/100).toFixed(2)+' 43.98" transform="rotate(-90 10 10)"/></svg>';
+const ROWS=[['55 000','',0,'22 Dec · due in 3 days'],['1 700','',93,'21 Dec · due in 1 day'],['12 000','Phone case',0,'14 Dec · due today'],['8 500','',40,'10 Dec · due in 6 days'],['30 000','Charger and cable',0,'2 Dec · overdue 20 days'],['4 000','',0,'28 Nov · due in 9 days']];
+function rows(skip){return ROWS.slice(skip||0).map(r=>'<div class="pq-row"><div class="t"><p class="a">'+r[0]+'<small>uzs</small>'+(r[2]?RING(r[2]):'')+'</p>'+(r[1]?'<p class="s" style="color:var(--text-1)">'+r[1]+'</p>':'')+'<p class="s">'+r[3]+'</p></div>'+GO+'</div>').join('')+'<div class="pq-fold"><svg viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>Settled debts (37)</div>';}
+function page(o){
+  const card=o.scrolled?'<div class="pq-mini"><span class="l">They owe me</span><span class="f">56 700<small>UZS</small>'+RING(28)+'</span></div>':
+    '<div class="pq-card"><p class="l">They owe me</p><p class="f">56 700<small>UZS</small>'+RING(28)+'</p>'+(o.today?'<p class="l cut" style="margin-top:12px">Total debt</p><p class="cut" style="margin:4px 0 0;font-size:var(--t-4);color:var(--text-3)">78 500 UZS</p>':'')+'</div>';
+  return '<div class="pq'+(o.scrolled?' scrolled':'')+'"><div class="pq-top"><p class="pq-name">Lenovo Phone</p>'+(o.scrolled?'':'<p class="pq-ph">+998 99 000 45 67</p>')+card+'<p class="pq-lab">Debts</p></div><div class="pq-list" style="'+(o.scrolled?'':'')+'"><div style="margin-top:'+(o.scrolled?'-38px':'0')+'">'+rows(o.scrolled?1:0)+'</div></div><div class="pq-bar"><button class="p" type="button">+ Payment</button><button class="d" type="button">+ Debt</button></div></div>';
+}
+
+const CHEV='<svg viewBox="0 0 24 24" class="i xs" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+function lenovo(){return page({});}
+function shop(){
+  return '<div class="pq"><div class="pq-top"><p class="pq-name">SweetShop</p><p class="pq-ph">Off Pulo</p><div class="pq-card"><p class="l">They owe me</p><p class="f">1 550 000<small>UZS</small></p></div><p class="pq-lab">Bills</p></div><div class="pq-list">'+
+  [['1 474 750','16 Dec · due in 1 day'],['75 000','10 Dec · due in 3 days'],['250','15 Dec · due today']].map(r=>'<div class="pq-row"><div class="t"><p class="a">'+r[0]+'<small>uzs</small></p><p class="s">'+r[1]+'</p></div>'+GO+'</div>').join('')+'</div></div>';
+}
+function sheet(cls,inner,style){return '<div class="feel-sheet-layer"><div class="feel-scrim open"></div><div role="dialog" class="feel-sheet open '+cls+'"'+(style?' style="'+style+'"':'')+'><div class="feel-sheet-grab"></div><div class="feel-sheet-body">'+inner+'</div></div></div>';}
+function bill(history){
+  const a='<div class="ds-body" data-ds="debt"'+(history?' inert':'')+'><div class="ds-lead"><div class="dpg-amt dpg-in"><span class="v">1 474 750</span><span class="c">UZS</span></div><p class="ds-date">Bill · 16 Dec 2026</p><p class="ds-date">Lands in their Chilonzor</p></div>'+
+    '<div class="ds-cells ssp-cells"><div class="ds-cell"><span class="ds-cell-l">Due</span><span class="ds-cell-v">23 Dec</span><span class="ds-cell-s">in 1 day</span></div><div class="ds-cell"><span class="ds-cell-l">Collected</span><span class="ds-cell-v">2 553 250</span><span class="ds-cell-s">of 4 028 000</span><span class="ssp-bar"><span class="ssp-bar-c" style="width:63%"></span></span></div></div>'+
+    '<button type="button" class="ds-hist"><span>History</span>'+CHEV+'</button></div>';
+  const ev=(t,s,a,d,tone)=>'<li class="ds-ev" data-tone="'+tone+'"><span class="ds-dot"></span><span class="ds-ev-main"><span class="ds-ev-t">'+t+'</span><span class="ds-ev-s">'+s+'</span></span><span class="ds-ev-end"><span class="ds-ev-a">'+a+'</span><span class="ds-ev-s">'+d+'</span></span></li>';
+  const b=history?'<div class="ds-b" data-ds="history"><div class="ds-b-head"><div class="ds-head"><button type="button" class="ds-back" aria-label="Back to the debt">'+CHEV+'</button><h3 class="ds-title">History</h3></div><div class="dpg-amt dpg-in"><span class="v" data-fit="t-6">1 474 750</span><span class="c">UZS</span></div><p class="ds-date">Bill · 16 Dec 2026 · due 23 Dec</p><p class="ds-date">Lands in their Chilonzor</p></div>'+
+    '<ul class="ds-list">'+ev('SweetShop paid','Confirmed','2 500 000','21 Dec','in')+ev('SweetShop paid','Confirmed','53 250','20 Dec','in')+ev('SweetShop accepted the bill','','4 028 000','16 Dec','other')+'</ul></div>':'';
+  return '<div class="ds-wrap" data-history="'+(history?'true':'false')+'">'+a+b+'</div>';
+}
+function pay(kb){
+  const kbh=S.phone==='320'?250:290;
+  const inner='<div class="rps" data-rp="sheet"><div class="rps-scroll"><h2 class="rps-title">Payment from Lenovo Phone</h2><div class="rps-bal"><span>Debt: 22 Dec 2026 · UZS</span><b class="rps-in">55 000</b></div>'+
+    '<div class="rps-field rps-in"><span class="feel-rise'+(kb?' feel-rise-blink':'')+'"><input class="feel-rise-input" type="text" inputmode="numeric" placeholder="0" value="" aria-label="Payment from Lenovo Phone" readonly><span class="feel-rise-ov"></span></span><p class="cur">UZS</p></div></div>'+
+    '<div class="rps-foot"><div class="rps-after" data-tone="idle"><span><b>Enter the amount received.</b>It goes to this debt only.</span></div><button type="button" class="rps-confirm" disabled>Confirm payment</button></div></div>';
+  return lenovo()+sheet('tall rise-kb rps-sheet pay-sheet',inner,kb?'--sheet-kb:'+kbh+'px':'')+(kb?'<div class="kp">'+[1,2,3,4,5,6,7,8,9].map((n,i)=>'<span>'+n+(i?'<small>'+['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'][i]+'</small>':'')+'</span>').join('')+'<span class="x"></span><span>0</span><span class="x">⌫</span></div>':'');
+}
+function steps(){return [
+ ['1a','The bill sheet, as built','A bill with little on it: the figure, two lines, the two cells, “History ›”. The sheet is only as tall as this.','ex',shop()+sheet('tall ds dso',bill(false))],
+ ['1b','Today: History at that same height','History replaces the bill inside the same sheet and keeps its height (built that way on purpose, so nothing jumps). With a short bill, History is short too and the list looks cut off.','bug',shop()+sheet('tall ds dso',bill(true))],
+ ['1c','New: History never shorter than two-thirds of the screen','The sheet grows to two-thirds of the screen as History opens (with the sheet’s own motion) and keeps that height until it closes, so Back to the bill does not jump. A taller bill or a long history keeps its own height; only the list scrolls, as today.','nw',shop()+sheet('tall ds dso hist-floor',bill(true))],
+ ['2a','Today: “+ Payment”','The sheet rises with the field empty and no number pad; he has to tap the field again.','bug',pay(false)],
+ ['2b','New: one tap, the pad comes up with the sheet','The sheet sits on the number pad, the empty field blinks its 0, and “Confirm payment” stays just above the keys. The app already tries to do this (it primes the keyboard inside the tap); on iPhone the focus is lost on the way. A fix in code, not a new design.','nw',pay(true)]
+];}
+function render(){
+  document.documentElement.dataset.theme=S.theme;
+  const K={nw:'NEW',bug:'TODAY',ex:'AS BUILT'};
+  document.getElementById('flow').innerHTML=steps().map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k '+s[3]+'">'+K[s[3]]+'</span></h2><p>'+s[2]+'</p></div><div class="stage'+(S.phone==='320'?' s320':'')+'">'+s[4]+'</div>').join('');
+}
+kitBar(S,render); render();
+</script>
+</body>
+</html>
