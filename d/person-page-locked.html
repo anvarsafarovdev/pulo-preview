@@ -47,7 +47,7 @@
 </head>
 <body>
 
-<div class="intro"><span class="status lock">LOCKED · OH-48 · 22 Dec</span> <b>The person page.</b> The card loses the original-total line and gets smaller. The name, the card and the “Debts” line stay put; only the list moves, sliding under the “Debts” line. As soon as the list scrolls, the card folds into one line, so a small phone keeps room for the list. Anvar: “This one is good, approved.”</div>
+<div class="intro"><span class="status lock">LOCKED · OH-48 · 22 Dec</span> <b>The person page.</b> The card loses the original-total line and gets smaller. The name, the card and the “Debts” line stay put; only the list moves, sliding under the “Debts” line. As soon as the list scrolls, the card folds into one line, so a small phone keeps room for the list. Anvar: “This one is good, approved.” Only the approved version is shown.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Phone</span><div class="seg" data-k="phone"><button data-v="360">360 × 780</button><button data-v="320">320 × 640</button></div></div><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612222330"></script>
@@ -71,7 +71,7 @@ function steps(){return [
 function render(){
   document.documentElement.dataset.theme=S.theme;
   const K={nw:'NEW',bug:'TODAY'};
-  document.getElementById('flow').innerHTML=steps().map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k '+(s[3]==='bug'?'ex':'nw')+'">'+K[s[3]]+'</span></h2><p>'+s[2]+'</p></div><div class="stage'+(S.phone==='320'?' s320':'')+'">'+s[4]+'</div>').join('');
+  document.getElementById('flow').innerHTML=steps().filter(s=>s[3]!=='bug').map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k '+(s[3]==='bug'?'ex':'nw')+'">'+K[s[3]]+'</span></h2><p>'+s[2]+'</p></div><div class="stage'+(S.phone==='320'?' s320':'')+'">'+s[4]+'</div>').join('');
 }
 kitBar(S,render); render();
 </script>

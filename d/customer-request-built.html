@@ -18,7 +18,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><span class="status lock">CONFIRMED · OH-47b · 22 Dec</span> <b>The waiting request on the shop page, as the code now draws it.</b> This is not a new design: it is OH-47 (locked 16 Dec) as built in MICRO-FAM-1 and committed in WRAP-21 today, drawn from that code’s own markup and CSS, with the shop and amounts from your screenshot. Your phone does not show it yet because the server it talks to does not have this code. Drawing it also showed that the committed card is broken by a clash of class names; step 1 shows that, steps 2–3 show it with the one-file fix (PATCH-006). <span class="k ex">AS BUILT</span></div>
+<div class="intro"><span class="status lock">CONFIRMED · OH-47b · 22 Dec</span> <b>The waiting request on the shop page.</b> OH-47 (locked 16 Dec) as built in MICRO-FAM-1 and committed in WRAP-21, with PATCH-006 applied. Only the approved version is shown. Anvar, 22 Dec: “Ok, approved”.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612222330"></script>
@@ -51,7 +51,7 @@ function steps(){return [
 function render(){
   document.documentElement.dataset.theme=S.theme;
   const K={ex:'AS BUILT',bug:'TODAY'};
-  document.getElementById('flow').innerHTML=steps().map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k '+s[3]+'">'+K[s[3]]+'</span></h2><p>'+s[2]+'</p></div><div class="stage'+s[5]+'">'+s[4]+'</div>').join('');
+  document.getElementById('flow').innerHTML=steps().filter(s=>s[3]!=='bug').map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k '+s[3]+'">'+K[s[3]]+'</span></h2><p>'+s[2]+'</p></div><div class="stage'+s[5]+'">'+s[4]+'</div>').join('');
 }
 kitBar(S,render); render();
 </script>
