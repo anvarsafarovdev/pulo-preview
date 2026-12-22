@@ -1,6 +1,34 @@
 {
- "updated": "16 Dec 2026",
+ "updated": "22 Dec 2026",
  "designs": [
+  {
+   "file": "scan-page-r1.html",
+   "rev": "r1",
+   "stamp": "22 Dec 2026",
+   "title": "Scanning a shop's QR: first-scan language, bright, “You owe” A/B/C, “After they approve”, bigger amount, keypad layout",
+   "what": "Step 1: a first-ever scan in the phone's Telegram language (UZ/ЎЗ/RU/EN), bright. Steps 2–4: the scan page with “You owe” as an outlined pill (A), outlined card (B) or centred text (C); the amber “After they approve” line while typing; a larger amount; the keypad-up layout with nothing scrolling (360 and 320)."
+  },
+  {
+   "file": "updates-r1.html",
+   "rev": "r1",
+   "stamp": "22 Dec 2026",
+   "title": "Updates: “Mark all as read”, and “All caught up” only when empty",
+   "what": "Today's bug, then: notices piling up with the button; after tapping it; a decision plus notices (the decision is never marked read); truly empty."
+  },
+  {
+   "file": "books-channel-r1.html",
+   "rev": "r1",
+   "stamp": "22 Dec 2026",
+   "title": "Personal page switch, red reminder dots, the Pulo channel invite, Me rows",
+   "what": "Home with a red dot and the breathing Pulo button; the invite (Join / Later); “Teddys ▾” opens your books (Personal first) and the stores; your personal page; Me with Personal always listed, Pulo channel, Questions and Message the Pulo team."
+  },
+  {
+   "file": "person-page-r1.html",
+   "rev": "r1",
+   "stamp": "22 Dec 2026",
+   "title": "The person page: smaller card that stays put, folding as the list scrolls",
+   "what": "Today with the original total; the new top state; the folded card after scrolling. 360 / 320, light / dark."
+  },
   {
    "file": "customer-request-new-r3.html",
    "rev": "locked",

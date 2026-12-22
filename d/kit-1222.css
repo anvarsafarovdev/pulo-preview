@@ -1,0 +1,32 @@
+/* Page chrome shared by the 22 Dec drawings (not part of any design). */
+html,body{margin:0;background:#d9d9d9}
+:root[data-theme=dark] body{background:#000}
+.strip{position:sticky;top:0;z-index:100;background:#1d1d1f;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;font-family:-apple-system,system-ui,sans-serif}
+.strip .row{display:flex;gap:5px;margin-top:5px}.strip .row:first-child{margin-top:0}
+.strip .seg{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px;flex:1}
+.strip .seg button{flex:1;border:0;border-radius:8px;padding:7px 2px;background:transparent;color:#fffc;font:600 12px/1.15 -apple-system,system-ui,sans-serif;white-space:nowrap}
+.strip .seg button.on{background:#fff;color:#111}
+.strip .lab{font:600 10.5px -apple-system,system-ui;color:#fff9;align-self:center;min-width:46px}
+.intro{max-width:430px;margin:0 auto;padding:12px 14px 0;font:13.5px/1.45 -apple-system,system-ui,sans-serif;color:#333}
+:root[data-theme=dark] .intro,:root[data-theme=dark] .step-h p{color:#bbb}
+.intro b,.step-h p b{color:#000}:root[data-theme=dark] .intro b,:root[data-theme=dark] .step-h p b{color:#fff}
+.step-h{max-width:430px;margin:26px auto 0;padding:0 14px;font-family:-apple-system,system-ui,sans-serif}
+.step-h h2{margin:0;font-size:16px;color:#111;display:flex;gap:8px;align-items:center}
+:root[data-theme=dark] .step-h h2{color:#fff}
+.step-h h2 .n{flex:none;min-width:26px;height:26px;padding:0 6px;box-sizing:border-box;border-radius:13px;background:#111;color:#fff;font-size:13px;display:grid;place-items:center}
+:root[data-theme=dark] .step-h h2 .n{background:#fff;color:#111}
+.step-h p{margin:4px 0 0;font-size:13px;line-height:1.45;color:#444}
+.k{display:inline-block;font:700 9.5px -apple-system,system-ui;letter-spacing:.05em;border-radius:5px;padding:2px 6px;margin-left:2px;vertical-align:1px}
+.k.ex{background:#d6d6d6;color:#333}.k.ch{background:#cfe0ff;color:#123d8a}.k.nw{background:#f3df9b;color:#5a4500}.k.bug{background:#f6c7c4;color:#7a1410}
+.stage{position:relative;width:360px;max-width:calc(100vw - 16px);height:780px;margin:10px auto 0;overflow:hidden;border-radius:18px;box-shadow:0 2px 14px #0003;transform:translateZ(0);background:var(--ground)}
+.stage.s320{width:320px;height:640px}
+.stage .pulo-app{position:absolute;inset:0;height:100%!important;display:flex;flex-direction:column}
+.stage .hm-dock,.stage .feel-scrim,.stage .feel-sheet{position:absolute}
+.end{height:60px}
+/* a drawn keypad (stands for the phone's own; 290px on a 780 phone, 250px on a 640 phone) */
+.kp{position:absolute;left:0;right:0;bottom:0;height:290px;background:#d1d4db;display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:7px;padding:8px 6px 34px;box-sizing:border-box;font-family:-apple-system,system-ui,sans-serif;z-index:50}
+.s320 .kp{height:250px;padding-bottom:22px}
+.kp span{background:#fff;border-radius:6px;display:grid;place-items:center;font-size:24px;color:#000;box-shadow:0 1px 0 #898a8d}
+.kp span small{display:block;font-size:9px;letter-spacing:.12em;margin-top:-6px;font-weight:600}
+.kp span.x{background:transparent;box-shadow:none}
+.kp .with-kp{}

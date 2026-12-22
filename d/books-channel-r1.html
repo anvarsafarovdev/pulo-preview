@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Personal page switch, red reminder dots, the Pulo channel invite, Me rows (r1)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612221900">
+<link rel="stylesheet" href="../appcss/app-1216.css?v=202612221900">
+<style>
+/* ── page chrome (not part of the design) ── */
+html,body{margin:0;background:#d9d9d9}
+:root[data-theme=dark] body{background:#000}
+.strip{position:relative;z-index:100;background:#1d1d1f;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;font-family:-apple-system,system-ui,sans-serif}
+.strip .row{display:flex;gap:5px;margin-top:5px}.strip .row:first-child{margin-top:0}
+.strip .seg{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px;flex:1}
+.strip .seg button{flex:1;border:0;border-radius:8px;padding:7px 2px;background:transparent;color:#fffc;font:600 12px/1.15 -apple-system,system-ui,sans-serif;white-space:nowrap}
+.strip .seg button.on{background:#fff;color:#111}
+.strip .seg[hidden]{display:none}
+.strip .lab{font:600 10.5px -apple-system,system-ui;color:#fff9;align-self:center;min-width:44px}
+.cap{max-width:430px;margin:0 auto;padding:10px 14px 4px;font:13px/1.45 -apple-system,system-ui,sans-serif;color:#333}
+:root[data-theme=dark] .cap{color:#bbb}
+.cap b{color:#000}:root[data-theme=dark] .cap b{color:#fff}
+.stage{position:relative;max-width:430px;height:780px;margin:6px auto 30px;overflow:hidden;border-radius:18px;box-shadow:0 2px 14px #0003;transform:translateZ(0)}
+.stage .pulo-app{position:absolute;inset:0;height:100%!important}
+.stage .hm-dock{position:absolute}
+.stage .feel-scrim,.stage .feel-sheet{position:absolute}
+.tag{display:inline-block;font:700 10px -apple-system,system-ui;letter-spacing:.04em;background:#e8d9a8;color:#5a4500;border-radius:5px;padding:2px 6px;vertical-align:1px}
+
+/* ═════════ THE DESIGN — OH-45, LOCKED by Anvar 16 Dec 2026 — what changes ═════════ */
+
+/* 1 · Header: the shop name alone. Card sits tight under it. */
+.v-new .hm-appbar{padding-top:var(--s5)}
+.v-new .hm-book{margin-top:10px}
+
+/* 2 · The card: no head line. Its content lines up with the search icon below (12 px in). */
+.v-new .hm-book{padding:16px 12px 14px}
+.v-new .hm-book-cell.tap{padding-left:0}
+/* Both sides get the same treatment: equal columns, amounts directly under the labels, one shared size */
+.v-new .cc-grid{margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.v-new .hm-book-amts{align-self:start}
+.v-new .hm-book-num{white-space:nowrap;overflow-wrap:normal}
+/* Several currencies on one side: the codes line up in one column where the widest figure ends; shorter figures move right to meet it */
+.v-new .hm-book-amts{display:inline-grid;grid-template-columns:auto auto;column-gap:.28em;align-items:baseline;justify-items:end}
+.v-new .hm-book-amts>.hm-book-num{display:contents}
+.v-new .hm-book-amts .cur{justify-self:start}
+.v-new .cc-grid:not([data-rows])>.hm-book-cell>.hm-book-amts{width:max-content;max-width:100%}
+.v-new .hm-book-cell{display:grid}
+/* "9 overdue" / "1 bill" ends where the currency codes end (its width is set to the figures' width, text to the right) */
+.v-new .hm-book-cell>.hm-book-fact{text-align:right;justify-self:start;white-space:nowrap}
+/* Above 9 999 999 on either side: each side gets its own row. The label sits alone on its line, at the left. */
+.v-new .cc-grid[data-rows]{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+.v-new .cc-grid[data-rows]>.hm-book-cell{grid-row:auto;display:grid;grid-template-rows:none;margin:0;padding:0}
+.v-new .cc-grid[data-rows]>.hm-book-cell+.hm-book-cell{margin-top:10px;padding-top:10px;border-top:1px solid color-mix(in srgb,var(--cc-label) 16%,transparent)}
+.v-new .cc-grid[data-rows]>.hm-book-cell>.hm-book-amts{margin-top:2px}
+.v-new .cc-grid[data-rows]>.hm-book-cell>.hm-book-fact{margin-top:2px}
+/* Big amounts (locked style A): the number and its "overdue" / "bill" line on the right */
+.v-new .cc-grid[data-rows=A]>.hm-book-cell>.hm-book-amts{justify-self:end}.v-new .cc-grid[data-rows=A]>.hm-book-cell>.hm-book-fact{justify-self:end}
+
+
+/* 3 · Three round buttons under the card, centred, labelled */
+.hm-circles{display:flex;justify-content:center;gap:clamp(14px,6vw,34px);margin:16px var(--gut) 2px;padding:0}
+.hm-circle{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:64px;border:0;background:none;padding:0;color:var(--text-2);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.hm-circle .disc{width:56px;height:56px;border-radius:50%;background:var(--surface);color:var(--text-3);display:grid;place-items:center;transition:transform var(--dur-press) var(--ease-out)}
+.hm-circle:active .disc{transform:scale(.94)}
+.hm-circle .disc svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.hm-circle .disc svg.truck{width:24px;height:18.6px;stroke-width:1.2}
+.hm-circle .lb{font-size:var(--t-1);line-height:1.2;text-align:center;color:var(--text-2);white-space:nowrap}
+:root:not([data-theme=light]) .hm-circle .moon{display:none}
+:root[data-theme=light] .hm-circle .sun{display:none}
+.v-new .hm-findrow{margin-top:16px}
+
+/* 4 · Person rows: unchanged (approved earlier; not part of this lock) */
+/* 5 · Debt sheet: the photo tile shows the photo */
+.dpg-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dpg-ph .more{position:absolute;inset:0;display:grid;place-items:center;background:#0008;color:#fff;font-weight:700;font-size:var(--t-3)}
+.dpg-ph.loading{background:linear-gradient(110deg,var(--track) 30%,var(--surface) 50%,var(--track) 70%);background-size:200% 100%;animation:shim 1.2s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+</style>
+<link rel="stylesheet" href="kit-1222.css?v=202612221900">
+<style>
+/* ═════════ THE DESIGN (COMPANION-PROPOSED) ═════════ */
+/* The red reminder dot: 8px, a slow soft pulse (2.4s); still when the phone asks for less motion */
+.rdot{position:relative;display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--out);margin-left:6px;vertical-align:middle;flex:none}
+.rdot::after{content:"";position:absolute;inset:-4px;border-radius:50%;background:var(--out);opacity:.35;animation:rpulse 2.4s ease-out infinite}
+@keyframes rpulse{0%{transform:scale(.5);opacity:.45}100%{transform:scale(1.6);opacity:0}}
+/* The Pulo button: floating above the dock, bottom right; breathes once every 5s */
+.pblob{position:absolute;right:18px;bottom:104px;z-index:30;width:58px;height:58px;border-radius:50%;border:0;background:var(--text-1);color:var(--ground);display:grid;place-items:center;cursor:pointer;animation:breathe 5s ease-in-out infinite;box-shadow:0 6px 18px -6px #0006}
+.pblob svg{width:38px;height:18px}
+.pblob::before{content:"";position:absolute;inset:-10px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--text-1) 28%,transparent) 0%,transparent 70%);animation:glow 5s ease-in-out infinite;z-index:-1}
+@keyframes breathe{0%,100%{transform:scale(.94)}50%{transform:scale(1.04)}}
+@keyframes glow{0%,100%{opacity:.25;transform:scale(.9)}50%{opacity:.8;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.pblob,.pblob::before,.rdot::after{animation:none}}
+/* The invite: a centred card over a scrim */
+.inv-scrim{position:absolute;inset:0;z-index:60;background:#0007;display:grid;place-items:center;padding:24px}
+.inv{width:100%;max-width:320px;border-radius:24px;background:var(--ground);padding:26px 20px 14px;text-align:center;box-shadow:0 20px 40px -12px #0008}
+.inv .badge{width:72px;height:72px;margin:0 auto;border-radius:50%;background:var(--text-1);color:var(--ground);display:grid;place-items:center}
+.inv .badge svg{width:46px;height:22px}
+.inv h3{margin:16px 0 0;font-size:var(--t-5);font-weight:700;color:var(--text-1)}
+.inv p{margin:8px 0 0;font-size:var(--t-3);line-height:1.45;color:var(--text-2)}
+.inv .join{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;margin-top:20px;border:0;border-radius:var(--r-1);background:var(--text-1);color:var(--ground);font:inherit;font-size:var(--t-3);font-weight:700}
+.inv .join svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.inv .later{width:100%;height:46px;margin-top:4px;border:0;background:none;color:var(--text-2);font:inherit;font-size:var(--t-3);font-weight:600}
+/* Rows (Me, the switcher sheet) */
+.ac-row .rdot{margin:0 4px 0 0}
+.sw2 h3{margin:0 0 10px;font-size:var(--t-3);color:var(--text-2);font-weight:700}
+.sw2 h3+.ac-rows{margin-bottom:18px}
+.ac-glyph svg{width:20px;height:20px;fill:currentColor}
+.ac-mark.tg{background:color-mix(in srgb,#2AABEE 18%,var(--raised));color:#1b8fd0}
+.ac-mark.tg svg,.ac-mark.q svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ac-book-on{box-shadow:inset 0 0 0 1.5px var(--text-1)}
+.ac-switch{width:46px;height:28px;border-radius:14px;background:var(--track);position:relative;flex:none}
+.ac-switch::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003}
+.ac-switch.on{background:var(--text-1)}.ac-switch.on::after{left:21px}
+.ac-val{font-size:var(--t-2);color:var(--text-3);flex:none}
+.stage .ac-screen{position:absolute;inset:0}
+</style>
+</head>
+<body>
+<div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light" class="on">Light</button><button data-v="dark">Dark</button></div></div></div>
+<div class="intro"><b>Your personal page, the red reminder dots, the Pulo channel invite, and Me.</b> Every person is also a customer, so a business owner can always reach their personal page: from the name at the top of Home, and from Me. A small red dot, pulsing slowly, says the other page has something new. The channel invite is a slowly breathing Pulo button above the dock. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div id="flow"></div>
+<div class="end"></div>
+<script>
+const MARK='M58.0674 246.667C49.7558 263.967 45.5996 283.344 45.5996 304.8C45.5996 328.4 50.8002 349.8 61.2002 369C71.6002 387.8 86.0005 402.599 104.4 413.399C122.8 424.199 143.4 429.6 166.2 429.6C188.389 429.6 208.382 424.66 226.181 414.78L258.701 447.301C257.286 448.219 255.853 449.119 254.4 450C230 464.4 202.4 471.6 171.6 471.6C144.8 471.6 120.4 466 98.4004 454.8C76.8004 443.2 59.4002 427.999 46.2002 409.199V585.6C46.2002 592.8 43.9996 598.399 39.5996 602.399C35.5997 606.799 30.2002 609 23.4004 609C16.2004 609 10.4 606.799 6 602.399C2.00007 598.399 0 592.8 0 585.6V302.399C0.400028 271.199 7.80023 243.199 22.2002 218.399C23.1381 216.802 24.0952 215.226 25.0732 213.673L58.0674 246.667ZM699.019 140.399C705.819 140.399 711.418 142.6 715.818 147C720.218 151 722.419 156.399 722.419 163.199V445.199C722.419 452.399 720.218 458.2 715.818 462.6C711.418 466.599 705.818 468.6 699.019 468.6C692.219 468.6 686.619 466.6 682.219 462.6C678.219 458.2 676.219 452.399 676.219 445.199V424.758C665.622 436.975 652.823 447.189 637.818 455.399C616.618 466.599 593.018 472.199 567.019 472.199C538.619 472.199 513.218 466.4 490.818 454.8C468.418 442.8 450.619 425.399 437.419 402.6C424.619 379.8 418.219 351.999 418.219 319.199V163.199C418.219 156.8 420.419 151.4 424.818 147C429.218 142.6 434.619 140.399 441.019 140.399C447.819 140.399 453.418 142.6 457.818 147C462.218 151.4 464.419 156.799 464.419 163.199V319.199C464.419 343.999 469.019 364.399 478.219 380.399C487.819 396.399 500.619 408.399 516.619 416.399C533.019 424.399 551.419 428.399 571.818 428.399C591.418 428.399 609.019 424.6 624.619 417C640.619 409.4 653.219 399 662.419 385.8C671.331 373.012 675.927 358.535 676.205 342.369L676.219 340.8V163.199C676.219 156.4 678.219 151 682.219 147C686.619 142.6 692.219 140.399 699.019 140.399ZM1016.41 259.01C1011.5 273.045 1009.04 288.309 1009.04 304.8C1009.04 328.8 1014.25 350.2 1024.65 369C1035.45 387.8 1050.05 402.599 1068.45 413.399C1086.85 424.199 1107.65 429.6 1130.85 429.6C1147.94 429.6 1163.72 426.669 1178.21 420.809L1210.48 453.078C1187.02 465.425 1160.48 471.6 1130.85 471.6C1098.85 471.6 1070.24 464.4 1045.04 450C1019.85 435.6 1000.05 415.8 985.646 390.6C971.246 365.4 964.045 336.8 964.045 304.8C964.045 275.106 970.094 248.436 982.189 224.789L1016.41 259.01ZM841.073 0C847.873 0 853.273 2.19962 857.273 6.59961C861.673 10.5996 863.873 15.9998 863.873 22.7998V364.8C863.873 382 867.273 396 874.073 406.8C881.273 417.6 890.273 423 901.073 423H916.073C922.073 423 926.874 425.2 930.474 429.6C934.074 433.6 935.873 439 935.873 445.8C935.873 452.6 933.273 458.2 928.073 462.6C923.273 466.6 916.873 468.6 908.873 468.6H901.073C885.073 468.6 870.673 464.199 857.873 455.399C845.473 446.599 835.674 434.4 828.474 418.8C821.674 403.2 818.273 385.2 818.273 364.8V22.7998C818.273 15.9998 820.273 10.5996 824.273 6.59961C828.673 2.19966 834.273 4.249e-05 841.073 0ZM1130.85 137.399C1162.85 137.399 1191.25 144.6 1216.04 159C1241.24 173.4 1261.05 193.199 1275.45 218.399C1289.85 243.599 1297.25 272.4 1297.65 304.8C1297.65 336.8 1290.25 365.4 1275.45 390.6C1273.71 393.635 1271.9 396.59 1270.01 399.469L1237.53 366.992C1247.21 348.68 1252.04 327.95 1252.04 304.8C1252.04 280.8 1246.85 259.4 1236.45 240.6C1226.05 221.4 1211.65 206.4 1193.25 195.6C1174.85 184.8 1154.05 179.399 1130.85 179.399C1107.65 179.399 1086.85 184.8 1068.45 195.6C1067.96 195.884 1067.48 196.172 1067 196.462L1035.45 164.915C1038.56 162.851 1041.76 160.88 1045.04 159C1070.24 144.6 1098.85 137.399 1130.85 137.399ZM166.2 137.399C198.2 137.399 226.8 144.8 252 159.6C277.2 174 297 193.8 311.4 219C326.2 244.2 333.6 272.8 333.6 304.8C333.6 335.723 326.703 363.581 312.913 388.376L278.84 354.303C284.946 339.045 288 322.545 288 304.8C288 280.8 282.6 259.4 271.8 240.6C261.4 221.8 247 206.999 228.6 196.199C210.2 184.999 189.4 179.399 166.2 179.399C147.687 179.399 130.625 183.092 115.013 190.476L82.8369 158.3C107.722 144.366 135.51 137.399 166.2 137.399Z';
+const BLOB='<button class="pblob" type="button" aria-label="Pulo on Telegram"><svg viewBox="0 0 1298 609"><path fill="currentColor" d="'+MARK+'"/></svg></button>';
+const PLANE='<svg viewBox="0 0 24 24"><path d="M20.2 4.2L3.8 10.6l6.1 2.6 2.6 6.4zM9.9 13.2l10.3-9"/></svg>';
+const PERSON='<svg viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.2"/><path d="M4.2 19.4c0-3.9 3.5-6.6 7.8-6.6s7.8 2.7 7.8 6.6c0 .77-.63 1.4-1.4 1.4H5.6c-.77 0-1.4-.63-1.4-1.4z"/></svg>';
+const QMARK='<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M9.6 9.4a2.5 2.5 0 014.8.9c0 1.7-2.4 2-2.4 3.6M12 17v.1"/></svg>';
+const GOC='<svg class="ac-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const I={
+ moon:'<svg class="i sm moon" viewBox="0 0 24 24"><path d="M20.3 14.3A8.6 8.6 0 019.7 3.7a8.6 8.6 0 1010.6 10.6z"/></svg>',
+ sun:'<svg class="i sm sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6L17 17M7 7L5.4 5.4"/></svg>',
+ qr:'<svg class="i sm" viewBox="0 0 24 24"><rect x="4" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.4"/><path d="M13.6 13.6h2.6v2.6h-2.6zM18 18h2v2h-2zM13.6 18.4v1.6M18.4 13.6H20"/></svg>',
+ truckPath:'<rect x="2.6" y="7" width="11" height="9.4" rx="1.4"/><path d="M13.6 10.4h3.6l2.8 3v3h-6.4z"/><circle cx="7" cy="18.4" r="1.8"/><circle cx="17" cy="18.4" r="1.8"/>',
+ go:'<svg class="i sm" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>',
+ dd:'<svg class="dd" viewBox="0 0 24 24"><path d="M5.6 9.2L10.5 14.1Q12 15.6 13.5 14.1L18.4 9.2"/></svg>',
+ inA:'<svg class="i xs" viewBox="0 0 24 24"><path d="M17 7L7 17M16.4 17H7V7.6"/></svg>',
+ outA:'<svg class="i xs" viewBox="0 0 24 24"><path d="M7 17L17 7M7.6 7H17v9.4"/></svg>',
+ mg:'<svg class="i sm mg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M19.6 19.6l-3.9-3.9"/></svg>',
+ scan:'<svg class="i sm" viewBox="0 0 24 24"><path d="M4.4 8.6V6.2a1.8 1.8 0 011.8-1.8h2.4"/><path d="M15.4 4.4h2.4a1.8 1.8 0 011.8 1.8v2.4"/><path d="M19.6 15.4v2.4a1.8 1.8 0 01-1.8 1.8h-2.4"/><path d="M8.6 19.6H6.2a1.8 1.8 0 01-1.8-1.8v-2.4"/><path d="M4.4 12h15.2"/></svg>',
+ warn:'<svg class="i xs" viewBox="0 0 24 24"><path d="M10.3 4.9L3.3 17.2a2 2 0 001.7 3h14a2 2 0 001.7-3L13.7 4.9a2 2 0 00-3.4 0z"/><path d="M12 9.6v4M12 16.7v.15"/></svg>',
+ invite:'<svg class="i xs" viewBox="0 0 24 24"><circle cx="10" cy="8.2" r="3.4"/><path d="M3.8 19.4a6.2 6.2 0 0112.4 0"/><path d="M18.4 6.4v5.2M15.8 9h5.2"/></svg>',
+ cam:'<svg class="i xs" viewBox="0 0 24 24"><path d="M3.4 8.6a2 2 0 012-2h1.9l1.3-2h6.8l1.3 2h1.9a2 2 0 012 2v8.8a2 2 0 01-2 2H5.4a2 2 0 01-2-2z"/><circle cx="12" cy="12.8" r="3.4"/></svg>',
+ home:'<svg class="f" viewBox="0 0 24 24"><path d="M11.02 2.79a1.6 1.6 0 011.96 0l7.4 5.75c.39.3.62.77.62 1.26v9.3c0 .99-.8 1.8-1.8 1.8h-3.8a1 1 0 01-1-1v-4.6a2.4 2.4 0 00-4.8 0v4.6a1 1 0 01-1 1H4.8c-1 0-1.8-.81-1.8-1.8V9.8c0-.5.23-.96.62-1.26z"/></svg>',
+ plus:'<svg class="f" viewBox="0 0 24 24"><path d="M12 3.2c.83 0 1.5.67 1.5 1.5v5.8h5.8a1.5 1.5 0 010 3h-5.8v5.8a1.5 1.5 0 01-3 0v-5.8H4.7a1.5 1.5 0 010-3h5.8V4.7c0-.83.67-1.5 1.5-1.5z"/></svg>',
+ bell:'<svg class="f" viewBox="0 0 24 24"><path d="M12 2.6a6.1 6.1 0 00-6.1 6.1v3.7l-1.7 2.9a1.3 1.3 0 001.1 2h13.4a1.3 1.3 0 001.1-2l-1.7-2.9V8.7A6.1 6.1 0 0012 2.6z"/><path d="M9.3 18.9h5.4a2.7 2.7 0 01-5.4 0z"/></svg>',
+ me:'<svg class="f" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.2"/><path d="M4.2 19.4c0-3.9 3.5-6.6 7.8-6.6s7.8 2.7 7.8 6.6c0 .77-.63 1.4-1.4 1.4H5.6c-.77 0-1.4-.63-1.4-1.4z"/></svg>',
+};
+
+/* ── words: the app's own, from copy-uz.ts / copy-uz-cyrl.ts / copy-ru.ts (still-English rows stay English, as in the app) ── */
+const W={
+ en:{book:'Your book today',owe:'They owe me',iowe:'I owe',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'All',owesMe:'Owes me',iOweF:'I owe',overdue:'Overdue',disputed:'Disputed',settled:'Settled',od:d=>'Overdue · '+d+' days',out:'Outstanding',invite:'Invite',home:'Home',record:'Record',updates:'Updates',me:'Me',addSup:'Add a supplier',
+     c:{qr:'Shop QR',sup:'Supplier',mode:'Mode'},
+     d:{A:'Wed, 16 Dec 2026',B:'Wednesday, 16 December',C:'16 Dec · Wednesday'}},
+ uz:{book:'Bugungi daftaringiz',owe:'Menga qarzdor',iowe:'Qarzlarim',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'Hammasi',owesMe:'Menga qarzdor',iOweF:'Suppliers',overdue:'Muddati ötgan',disputed:'Eʼtirozli',settled:'Uzilgan',od:d=>'Muddati ötgan · '+d+' kun',out:'Uzilmagan',invite:'Taklif qiliş',home:'Asosiy',record:'Yoziş',updates:'Updates',me:'Men',addSup:'Add a supplier',
+     c:{qr:'Dökon QR',sup:'Taʼminotçi',mode:'Rejim'},
+     d:{A:'Çor, 16 dek 2026',B:'Çorşanba, 16 dekabr',C:'16 dek · çorşanba'}},
+ cy:{book:'Бугунги дафтарингиз',owe:'Менга қарздор',iowe:'Қарзларим',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'Ҳаммаси',owesMe:'Менга қарздор',iOweF:'Suppliers',overdue:'Муддати ўтган',disputed:'Эътирозли',settled:'Узилган',od:d=>'Муддати ўтган · '+d+' кун',out:'Узилмаган',invite:'Таклиф қилиш',home:'Асосий',record:'Ёзиш',updates:'Updates',me:'Мен',addSup:'Add a supplier',
+     c:{qr:'Дўкон QR',sup:'Таъминотчи',mode:'Режим'},
+     d:{A:'Чор, 16 дек 2026',B:'Чоршанба, 16 декабр',C:'16 дек · чоршанба'}},
+ ru:{book:'Ваш журнал сегодня',owe:'Мне должны',iowe:'Мои долги',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'Все',owesMe:'Мне должны',iOweF:'Suppliers',overdue:'Просрочено',disputed:'Оспорено',settled:'Погашено',od:d=>'Просрочено · '+d+' дней',out:'Не погашено',invite:'Пригласить',home:'Главная',record:'Записать',updates:'Updates',me:'Профиль',addSup:'Add a supplier',
+     c:{qr:'QR магазина',sup:'Поставщик',mode:'Тема'},
+     d:{A:'Ср, 16 дек 2026',B:'Среда, 16 декабря',C:'16 дек · среда'}},
+};
+
+/* ── who ── */
+const ROLES={
+ shop:{name:'Teddys',switcher:true,qr:true,sup:true,scan:true,chips:['all','owesMe','iOweF','overdue','disputed','settled'],
+   cells:[{side:'in',amts:[['6 757 700','UZS','t-5','1.55rem'],['200','USD','t-7','2.05rem']],fact:'od9'},{side:'out',amts:[['249 000','UZS','t-3','1.2rem']],fact:'bill'}],
+   rows:[['Test Supplier','out','249 000',9,0,false],['Walk Assist','in','1 200',3,26.39,true],['Gulnora','in','415 000',9,0,false],['Madina','in','180 000',9,.44,false],['Anvar','in','6 500',17,8.36,false],['Test Plan Customer','in','2 500 000',0,0,true]]},
+ supplier:{name:'Test Supplier',switcher:false,qr:true,sup:true,scan:true,chips:['all','owesMe','iOweF','overdue','settled'],
+   cells:[{side:'in',amts:[['249 000','UZS','t-5','1.6rem']],fact:'od1'},{side:'out',amts:[['0','UZS','t-3','1.2rem']],fact:null}],
+   rows:[['Test Shop Pro','in','249 000',9,0,false]]},
+ customer:{name:'Gulnora',switcher:false,qr:false,sup:false,scan:false,chips:null,solo:true,
+   cells:[{side:'in',amts:[['15 000','UZS','t-5','1.9rem']],fact:'od1'}],
+   rows:[['Laylo Friend','in','15 000',17,0,false],['Kamola','in','8 000',0,0,true],['Bekzod','in','2 000',0,0,true]]},
+ personal:{name:'Laylo',switcher:false,qr:false,sup:false,scan:false,chips:null,solo:true,
+   cells:[{side:'in',amts:[['120 000','UZS','t-5','1.9rem']],fact:null}],
+   rows:[['Sardor','in','100 000',0,0,true],['Dilnoza','in','20 000',4,0,true]]},
+};
+const NUMS={
+ shop:{short:[{side:'in',amts:[['850 000','UZS','t-7','1rem']],fact:'od9'},{side:'out',amts:[['249 000','UZS','t-5','1rem']],fact:'bill'}],
+       long:[{side:'in',amts:[['125 400 000','UZS','t-7','1rem'],['3 200','USD','t-7','1rem']],fact:'od9'},{side:'out',amts:[['249 000','UZS','t-5','1rem']],fact:'bill'}],
+       huge:[{side:'in',amts:[['999 999 999 999','UZS','t-7','1rem'],['999 999','USD','t-7','1rem']],fact:'od9'},{side:'out',amts:[['48 600 000 000','UZS','t-5','1rem']],fact:'bill'}]},
+ shop_huge:null,
+ supplier:{short:[{side:'in',amts:[['249 000','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['0','UZS','t-5','1rem']],fact:null}],
+       long:[{side:'in',amts:[['48 249 000','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['1 500 000','UZS','t-5','1rem']],fact:null}],
+       huge:[{side:'in',amts:[['999 999 999 999','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['2 400 000 000','UZS','t-5','1rem']],fact:null}]},
+};
+const S={screen:'new',role:'shop',nums:'real',big:'A',lang:'en',rows:'now',photo:'new',count:'1',theme:'light'};
+
+function cell(c,w){
+  const lab=c.side==='in'?I.inA+'<span class="hm-book-words">'+w.owe+'</span>':I.outA+'<span class="hm-book-words">'+w.iowe+'</span>';
+  const fact=c.fact==='od9'?'<p class="hm-book-fact late">'+w.overdueN(9)+'</p>':c.fact==='od1'?'<p class="hm-book-fact late">'+w.overdueN(1)+'</p>':c.fact==='bill'?'<p class="hm-book-fact">'+w.bills+'</p>':'<p class="hm-book-fact">&nbsp;</p>';
+  return '<button type="button" class="hm-book-cell tap"><p class="hm-book-lab hm-'+c.side+'">'+lab+'</p><div class="hm-book-amts">'+
+   c.amts.map(a=>'<p class="hm-book-num hm-'+c.side+' cf" data-fit="'+a[2]+'" data-side="'+c.side+'" style="font-size:'+a[3]+'"><span class="fig"><span class="feel-roll">'+a[0]+'</span></span> <span class="cur">'+a[1]+'</span></p>').join('')+'</div>'+fact+'</button>';
+}
+function row(r,w){
+  const [n,side,v,od,pie,inv]=r;
+  const when=od?'<p class="hm-when hot" data-tone="late">'+I.warn+w.od(od)+'</p>':'<p class="hm-when" data-tone="calm">'+w.out+'</p>';
+  return '<div role="button" tabindex="0" class="feel-press hm-person"><div class="hm-top"><p class="hm-name cf">'+n+'</p>'+(S.rows==='right'?'':'<div class="hm-slot">'+(inv?'<button type="button" class="hm-act">'+I.invite+w.invite+'</button>':'')+'</div>')+'</div>'+when+(S.rows==='right'&&inv?'<button type="button" class="hm-act hm-inv">'+I.invite+w.invite+'</button>':'')+
+   '<div class="hm-amts"><div class="hm-amt hm-'+side+'"><span class="v cf">'+v+'</span><span class="c">UZS</span><svg class="hm-pie" viewBox="0 0 20 20"><circle class="tk" cx="10" cy="10" r="7" fill="none" stroke-width="6"/><circle class="fg" cx="10" cy="10" r="7" fill="none" stroke-width="6" stroke-dasharray="'+pie+' 43.98"/></svg><span class="go">'+I.go+'</span></div></div></div>';
+}
+function home(isNew){
+  const R=ROLES[S.role], w=W[isNew?S.lang:'en'];
+  const acts=isNew?'':'<div class="hm-appbar-acts"><button type="button" class="hm-iconbtn" data-act="mode">'+I.moon+I.sun+'</button>'+(R.qr?'<button type="button" class="hm-iconbtn hm-qrbtn">'+I.qr+'</button>':'')+'</div>';
+  const nm=R.switcher?'<button type="button" class="hm-store cf"><span class="nm">'+R.name+I.dd+(R.dot?'<i class="rdot"></i>':'')+'</span></button>':'<p class="hm-store cf"><span class="nm">'+R.name+'</span></p>';
+  const top=isNew?'':'<div class="cc-top"><span class="cc-top-l">'+w.book+'</span>'+(R.solo?'':'<span class="cc-top-r">'+R.name+'</span>')+'</div>';
+  const cells=(isNew&&S.nums!=='real'&&NUMS[S.role]&&NUMS[S.role][S.nums])||R.cells;
+  const book='<section class="hm-book'+(R.solo?' solo':'')+'"><span class="cc-ring"></span>'+top+'<div class="cc-grid">'+cells.map(c=>cell(c,w)).join('')+'</div></section>';
+  let circles='';
+  if(isNew){
+    const cs=[];
+    if(R.qr) cs.push('<button type="button" class="hm-circle"><span class="disc">'+I.qr.replace('class="i sm"','')+'</span><span class="lb">'+w.c.qr+'</span></button>');
+    if(R.sup) cs.push('<button type="button" class="hm-circle"><span class="disc"><svg class="truck" viewBox="1.9 6.3 18.8 14.6">'+I.truckPath+'</svg></span><span class="lb">'+w.c.sup+'</span></button>');
+    cs.push('<button type="button" class="hm-circle" data-act="mode"><span class="disc">'+I.moon.replace('class="i sm moon"','class="moon"')+I.sun.replace('class="i sm sun"','class="sun"')+'</span><span class="lb">'+w.c.mode+'</span></button>');
+    circles='<div class="hm-circles">'+cs.join('')+'</div>';
+  }
+  const door=(!isNew&&R.sup)?'<button class="hm-door" type="button"><span class="ic"><svg viewBox="1.9 6.3 18.8 14.6">'+I.truckPath+'</svg></span><span class="t"><span class="k">'+w.addSup+'</span></span><span class="go">'+I.go+'</span></button>':'';
+  const find='<div class="hm-findrow"><div class="hm-find">'+I.mg+'<span class="pfx">+998</span><span class="feel-rise"><input inputmode="numeric" placeholder="90 123 45 67" class="feel-rise-input" type="text"></span></div>'+(R.scan?'<button type="button" class="hm-scan">'+I.scan+'</button>':'')+'</div>';
+  const chips=R.chips?'<div class="feel-pill hm-chiprow hm-chiprow-rest"><span class="feel-pill-plate" style="left:23px;top:12px;width:'+(w.all.length*8+34)+'px;height:38px;border-radius:10px"></span>'+R.chips.map((k,i)=>'<button type="button" aria-pressed="'+(i===0)+'" class="hm-chip">'+w[k]+'</button>').join('')+'</div>':'';
+  const people='<div class="hm-seclab"><span>'+w.people+'</span><span class="n">'+R.rows.length+'</span></div><div class="hm-people r-'+S.rows+'">'+R.rows.map(r=>row(r,w)).join('')+'</div>';
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:6px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span><button type="button" class="hm-tab" aria-current="page"><span class="puck">'+I.home+'</span><span class="lb">'+w.home+'</span></button><button type="button" class="hm-tab" data-seat="create"><span class="puck">'+I.plus+'</span><span class="lb">'+w.record+'</span></button><button type="button" class="hm-tab"><span class="puck">'+I.bell+'</span><span class="cnt">3</span><span class="lb">'+w.updates+'</span></button><button type="button" class="hm-tab"><span class="puck">'+I.me+'</span><span class="lb">'+w.me+'</span></button></nav>';
+  return '<div class="pulo-app"><div class="hm-screen redrawn '+(isNew?'v-new':'v-now')+'"><header class="hm-appbar"><div class="hm-who">'+nm+'</div>'+acts+'</header><div class="hm-body">'+book+circles+door+find+chips+people+'</div><div class="hm-fade"></div>'+dock+(R.blob?BLOB:'')+'</div></div>';
+}
+function sheet(){
+  const n=+S.count, imgs=['img/standin-photo-1.jpg','img/standin-photo-2.jpg'];
+  let tiles='';
+  const shown=Math.min(n,3);
+  for(let i=0;i<shown;i++){
+    let inner;
+    if(S.photo==='now') inner=I.cam;
+    else if(S.photo==='loading') inner=I.cam;
+    else inner='<img alt="" src="'+imgs[i%2]+'">'+(i===2&&n>3?'<span class="more">+'+(n-3)+'</span>':'');
+    tiles+='<button type="button" class="dpg-ph'+(S.photo==='loading'?' loading':'')+'">'+inner+'</button>';
+  }
+  if(S.photo==='now'){ tiles=''; for(let i=0;i<n;i++) tiles+='<button type="button" class="dpg-ph">'+I.cam+'</button>'; }
+  const ds='<div class="feel-scrim open"></div><div role="dialog" class="feel-sheet open tall ds dso" data-tall="true" style="--feel-sheet-kb:0px"><div class="feel-sheet-grab"></div><div class="feel-sheet-body"><div class="ds-wrap"><div class="ds-body"><div class="ds-lead"><div class="dpg-amt dpg-in"><span class="v" data-fit="t-7">2 700</span><span class="c">UZS</span></div><p class="ds-date">Lenovo Phone · 14 Dec 2026</p><p class="ds-date">Teddys</p></div><div class="ds-cells"><div class="ds-cell"><span class="ds-cell-l">Due</span><span class="ds-cell-v">28 Dec</span><span class="ds-cell-s">in 12 days</span></div><div class="ds-cell"><span class="ds-cell-l">Collected</span><span class="ds-cell-v">0</span><span class="ds-cell-s">of 2 700</span></div></div>'+
+   '<div class="ds-evidence"><div class="dpg-photos ds-photos">'+tiles+'</div></div>'+
+   '<button type="button" class="feel-press ds-hist"><span>History</span>'+I.go+'</button><button type="button" class="dd-pay ds-pay">Record payment</button><div class="ds-close"><div class="ds-quiet"><button type="button" class="ds-q">Write it off</button><button type="button" class="ds-q">Correct amount</button></div></div></div></div></div></div>';
+  const h=home(false);
+  return h.replace(/<\/div><\/div>$/,ds+'</div></div>');
+}
+const SIDE_BY_SIDE_MAX=9999999;
+function fitCard(){ document.querySelectorAll('.v-new .cc-grid').forEach(fitOne); }
+function fitOne(g){
+  const nums=[...g.querySelectorAll('.hm-book-num')]; if(!nums.length) return;
+  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize), MAX=1.6*rem;
+  const solo=g.children.length<2;
+  const big=nums.some(n=>+n.querySelector('.feel-roll').textContent.replace(/\D/g,'')>SIDE_BY_SIDE_MAX);
+  if(!solo&&big) g.setAttribute('data-rows',S.big); else g.removeAttribute('data-rows');
+  const groups=[...g.querySelectorAll('.hm-book-amts')];
+  nums.forEach(n=>n.style.fontSize='100px');
+  const w100=groups.map(a=>a.scrollWidth);
+  nums.forEach(n=>n.style.fontSize='1px');
+  const avail=groups.map(a=>a.closest('.hm-book-cell').getBoundingClientRect().width);
+  const size=Math.floor(Math.min(MAX,...w100.map((w,i)=>avail[i]/w*100*0.97)));
+  nums.forEach(n=>n.style.fontSize=size+'px');
+  groups.forEach(a=>{const f=a.parentElement.querySelector('.hm-book-fact'); if(f) f.style.minWidth=a.getBoundingClientRect().width+'px';});
+}
+S.screen='new'; S.lang='en';
+ROLES.shop.name='Teddys';
+function withRole(patch,f){const keep=Object.assign({},ROLES.shop);Object.assign(ROLES.shop,patch);const h=f();Object.keys(ROLES.shop).forEach(k=>delete ROLES.shop[k]);Object.assign(ROLES.shop,keep);return h;}
+function homeBiz(o){S.role='shop';return withRole(Object.assign({dot:true,blob:true},o||{}),()=>home(true));}
+function over(h,extra){return h.replace(/<\/div><\/div>$/,extra+'</div></div>');}
+function invite(){return over(homeBiz(),'<div class="inv-scrim"><div class="inv" role="dialog"><span class="badge"><svg viewBox="0 0 1298 609"><path fill="currentColor" d="'+MARK+'"/></svg></span><h3>Pulo on Telegram</h3><p>Join our channel to stay informed about everything new in Pulo.</p><button class="join" type="button">'+PLANE+'Join</button><button class="later" type="button">Later</button></div></div>');}
+function bookRow(kind,name,sub,o){o=o||{};const mark=kind==='personal'?'<span class="ac-mark ac-glyph">'+PERSON+'</span>':'<span class="ac-mark">'+name[0]+'</span>';return '<button type="button" class="ac-row'+(o.on?' ac-book-on':'')+'">'+mark+'<span class="txt"><span class="k">'+name+'</span><span class="d">'+sub+'</span></span>'+(o.dot?'<i class="rdot"></i>':'')+(o.on?'':GOC)+'</button>';}
+function switchSheet(){
+  const body='<div class="sw2"><h3>Your books</h3><div class="ac-rows">'+bookRow('personal','Personal','Your own debts as a customer',{dot:true})+bookRow('biz','Teddys','Business · open',{on:true})+'</div><h3>Stores in Teddys</h3><div class="ac-rows"><button type="button" class="ac-row ac-book-on"><span class="txt"><span class="k">All stores</span></span></button><button type="button" class="ac-row"><span class="txt"><span class="k">Chilonzor</span><span class="d">Chilonzor 9, 14</span></span>'+GOC+'</button></div></div>';
+  return over(homeBiz({blob:false}),'<div class="feel-scrim open"></div><div role="dialog" class="feel-sheet open"><div class="feel-sheet-grab"></div><div class="feel-sheet-body">'+body+'</div></div>');
+}
+function homePersonal(){
+  S.role='shop';
+  return withRole({name:'Personal',dot:true,blob:false,qr:false,sup:false,scan:false,chips:null,solo:true,
+    cells:[{side:'out',amts:[['8 217 000','UZS','t-5','1.6rem']],fact:null}],
+    rows:[['SweetShop','out','8 217 000',27,0,false],['Lenovo Phone','in','56 700',0,0,false]]},()=>home(true));
+}
+function me(){
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:226px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span><button type="button" class="hm-tab"><span class="puck">'+I.home+'</span><span class="lb">Home</span></button><button type="button" class="hm-tab" data-seat="create"><span class="puck">'+I.plus+'</span><span class="lb">Record</span></button><button type="button" class="hm-tab"><span class="puck">'+I.bell+'</span><span class="cnt">3</span><span class="lb">Updates</span></button><button type="button" class="hm-tab" aria-current="page"><span class="puck">'+I.me+'</span><span class="lb">Me</span></button></nav>';
+  return '<div class="pulo-app"><div class="ac-screen ac-docked"><header class="ac-appbar"><h1 class="ac-title">Me</h1></header><div class="ac-body" style="padding-bottom:120px"><div class="ac-me ac-me-p"><span class="txt"><span class="nm">Dilshod</span><span class="ph">+998 99 000 12 34</span></span></div>'+
+   '<p class="ac-lab">Your books</p><div class="ac-rows">'+bookRow('personal','Personal','Your own debts as a customer',{dot:true})+bookRow('biz','Teddys','Business · open',{on:true})+'<button type="button" class="ac-row"><span class="ac-plus" style="width:38px;display:grid;place-items:center;font-size:20px">+</span><span class="txt"><span class="k">Add a business book</span></span>'+GOC+'</button></div>'+
+   '<div class="ac-rows ac-group" style="margin-top:22px"><button type="button" class="ac-row"><span class="txt"><span class="k">Language</span></span><span class="ac-val">Uzbek</span>'+GOC+'</button><div class="ac-row"><span class="txt"><span class="k">Dark mode</span></span><span class="ac-switch"></span></div><div class="ac-row"><span class="txt"><span class="k">Vibration</span></span><span class="ac-switch on"></span></div></div>'+
+   '<p class="ac-lab">Pulo</p><div class="ac-rows"><button type="button" class="ac-row"><span class="ac-mark tg">'+PLANE+'</span><span class="txt"><span class="k">Pulo channel</span><span class="d">News and tips on Telegram</span></span>'+GOC+'</button><button type="button" class="ac-row"><span class="ac-mark q">'+QMARK+'</span><span class="txt"><span class="k">Questions</span><span class="d">Quick answers about Pulo</span></span>'+GOC+'</button><button type="button" class="ac-row"><span class="ac-mark tg">'+PLANE+'</span><span class="txt"><span class="k">Message the Pulo team</span><span class="d">Our chat on Telegram</span></span>'+GOC+'</button><button type="button" class="ac-row"><span class="txt"><span class="k">Terms of use</span></span>'+GOC+'</button></div></div>'+dock+'</div></div>';
+}
+function steps(){return [
+ ['1','Home: the red dot and the Pulo button','<b>Red dot</b> after “Teddys ▾”: your personal page has something new. <b>The Pulo button</b> floats above the dock, bottom right, and breathes once every 5 seconds. It appears only after the first debt is recorded or received, never on a first open or a shop scan.',homeBiz()],
+ ['2','Tap the Pulo button: the invite','One short line, <b>Join</b> and <b>Later</b>. Join opens the channel in Telegram, and the button never shows again. Later removes the button and keeps “Pulo channel” on Me (5).',invite()],
+ ['3','Tap “Teddys ▾”: your books, then the stores','<b>Personal</b> is always first, with its red dot when something is new. Under it the business you are in (outlined) and its stores, as today.',switchSheet()],
+ ['4','Your personal page','The same Home, for your own debts as a customer. The red dot after “Personal ▾” now means Teddys has something waiting.',homePersonal()],
+ ['5','Me: your books and the new rows','<b>Personal</b> always listed first, even before you have used it. New group “Pulo”: <b>Pulo channel</b> (after Later), <b>Questions</b> (your FAQ answers, when you give them) and <b>Message the Pulo team</b> (built already; it shows as soon as the support username is set). This picture is taller than a phone so the whole page shows.',me()]
+];}
+function render(){
+  document.documentElement.dataset.theme=S.theme;
+  document.getElementById('flow').innerHTML=steps().map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k nw">NEW</span></h2><p>'+s[2]+'</p></div><div class="stage">'+s[3]+'</div>').join('');
+  fitCard(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(fitCard);
+}
+function sync(){document.querySelectorAll('.seg').forEach(s=>s.querySelectorAll('button').forEach(b=>b.classList.toggle('on',S[s.dataset.k]===b.dataset.v)));}
+document.querySelectorAll('.seg').forEach(s=>s.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S[s.dataset.k]=b.dataset.v;sync();render();}));
+try{window.Telegram&&Telegram.WebApp&&Telegram.WebApp.expand()}catch(e){}
+const q=new URLSearchParams(location.search);if(q.get('theme'))S.theme=q.get('theme');
+sync();render();
+</script>
+</body>
+</html>
