@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Scanning a shop's QR, round 2: the pill, a live "After they approve", bright, the first-scan page (r2)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612222100">
+<link rel="stylesheet" href="../appcss/app-1222.css?v=202612222100">
+<link rel="stylesheet" href="kit-1222.css?v=202612222100">
+<style>
+/* ═════════ THE DESIGN (COMPANION-PROPOSED) ═════════ */
+.rd-body{padding-top:18px}                                  /* the summary sits lower, away from the title */
+.sq-pill{display:flex;justify-content:center}
+.sq-pill button{display:inline-flex;align-items:center;gap:9px;min-height:48px;padding:0 14px 0 18px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--text-1) 16%,transparent);background:none;font:inherit;color:var(--text-2);cursor:pointer}
+.sq-pill .l{font-size:var(--t-2)}
+.sq-pill .f{font-size:var(--t-5);font-weight:700;color:var(--out);font-variant-numeric:tabular-nums;letter-spacing:-.01em}   /* 1.3rem: larger than before, far smaller than the 2.8rem amount */
+.sq-pill .f small{font-size:var(--t-1);font-weight:600;margin-left:3px}
+.chev{width:14px;height:14px;fill:none;stroke:var(--text-3);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sq-after{margin:10px 0 0;text-align:center;font-size:var(--t-2);line-height:1.4;color:var(--wait-ink);font-variant-numeric:tabular-nums;min-height:1.4em}
+.sq-after i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--wait-ink);margin-right:7px;vertical-align:1px}
+.sq-after b{white-space:nowrap;font-weight:700}
+.sq-after .tick{display:inline-block;animation:tick .28s ease-out}
+@keyframes tick{0%{transform:translateY(3px);opacity:.3}100%{transform:none;opacity:1}}
+.rd-amt{margin-top:16px}
+.sq-amt{display:block;text-align:center;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.1;color:var(--out);white-space:nowrap}
+.sq-amt.empty{color:var(--text-3)}
+.sq-amt .caret{display:inline-block;width:2px;height:.88em;background:var(--text-1);vertical-align:-.06em;margin-left:3px;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sr-as{margin:10px 0 0;text-align:center}
+.kp-on .rd-body{overflow:hidden;padding-bottom:0}
+.s320.kp-on .sr-hint{display:none}
+.s320.kp-on .rd-body{padding-top:10px}
+.s320.kp-on .rd-amt{padding-top:10px;padding-bottom:10px}
+.kp-on .rd-foot{padding-bottom:10px}
+.kp span{cursor:pointer;user-select:none;-webkit-user-select:none}
+.kp span:active{background:#b9bcc4}
+</style>
+</head>
+<body>
+<div class="intro"><b>Scanning a shop’s QR, round 2.</b> “You owe” is the pill (A), a little larger and lower. <b>Type on the keypad in step 2</b>: the amber line changes with every key. The waiting line is gone from this page (the request shows inside the app instead), and the first-scan page loses its middle sentence. Bright on every scan. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div id="flow"></div>
+<div class="strip">
+  <div class="row"><span class="lab">Phone</span><div class="seg" data-k="phone"><button data-v="360">360 × 780</button><button data-v="320">320 × 640</button></div></div>
+  <div class="row"><span class="lab">Step 1</span><div class="seg" data-k="lang"><button data-v="uz">UZ</button><button data-v="cy">ЎЗ</button><button data-v="ru">RU</button><button data-v="en">EN</button></div></div>
+</div>
+<script src="kit-1222.js?v=202612222100"></script>
+<script>
+const MARK='M58.0674 246.667C49.7558 263.967 45.5996 283.344 45.5996 304.8C45.5996 328.4 50.8002 349.8 61.2002 369C71.6002 387.8 86.0005 402.599 104.4 413.399C122.8 424.199 143.4 429.6 166.2 429.6C188.389 429.6 208.382 424.66 226.181 414.78L258.701 447.301C257.286 448.219 255.853 449.119 254.4 450C230 464.4 202.4 471.6 171.6 471.6C144.8 471.6 120.4 466 98.4004 454.8C76.8004 443.2 59.4002 427.999 46.2002 409.199V585.6C46.2002 592.8 43.9996 598.399 39.5996 602.399C35.5997 606.799 30.2002 609 23.4004 609C16.2004 609 10.4 606.799 6 602.399C2.00007 598.399 0 592.8 0 585.6V302.399C0.400028 271.199 7.80023 243.199 22.2002 218.399C23.1381 216.802 24.0952 215.226 25.0732 213.673L58.0674 246.667ZM699.019 140.399C705.819 140.399 711.418 142.6 715.818 147C720.218 151 722.419 156.399 722.419 163.199V445.199C722.419 452.399 720.218 458.2 715.818 462.6C711.418 466.599 705.818 468.6 699.019 468.6C692.219 468.6 686.619 466.6 682.219 462.6C678.219 458.2 676.219 452.399 676.219 445.199V424.758C665.622 436.975 652.823 447.189 637.818 455.399C616.618 466.599 593.018 472.199 567.019 472.199C538.619 472.199 513.218 466.4 490.818 454.8C468.418 442.8 450.619 425.399 437.419 402.6C424.619 379.8 418.219 351.999 418.219 319.199V163.199C418.219 156.8 420.419 151.4 424.818 147C429.218 142.6 434.619 140.399 441.019 140.399C447.819 140.399 453.418 142.6 457.818 147C462.218 151.4 464.419 156.799 464.419 163.199V319.199C464.419 343.999 469.019 364.399 478.219 380.399C487.819 396.399 500.619 408.399 516.619 416.399C533.019 424.399 551.419 428.399 571.818 428.399C591.418 428.399 609.019 424.6 624.619 417C640.619 409.4 653.219 399 662.419 385.8C671.331 373.012 675.927 358.535 676.205 342.369L676.219 340.8V163.199C676.219 156.4 678.219 151 682.219 147C686.619 142.6 692.219 140.399 699.019 140.399ZM1016.41 259.01C1011.5 273.045 1009.04 288.309 1009.04 304.8C1009.04 328.8 1014.25 350.2 1024.65 369C1035.45 387.8 1050.05 402.599 1068.45 413.399C1086.85 424.199 1107.65 429.6 1130.85 429.6C1147.94 429.6 1163.72 426.669 1178.21 420.809L1210.48 453.078C1187.02 465.425 1160.48 471.6 1130.85 471.6C1098.85 471.6 1070.24 464.4 1045.04 450C1019.85 435.6 1000.05 415.8 985.646 390.6C971.246 365.4 964.045 336.8 964.045 304.8C964.045 275.106 970.094 248.436 982.189 224.789L1016.41 259.01ZM841.073 0C847.873 0 853.273 2.19962 857.273 6.59961C861.673 10.5996 863.873 15.9998 863.873 22.7998V364.8C863.873 382 867.273 396 874.073 406.8C881.273 417.6 890.273 423 901.073 423H916.073C922.073 423 926.874 425.2 930.474 429.6C934.074 433.6 935.873 439 935.873 445.8C935.873 452.6 933.273 458.2 928.073 462.6C923.273 466.6 916.873 468.6 908.873 468.6H901.073C885.073 468.6 870.673 464.199 857.873 455.399C845.473 446.599 835.674 434.4 828.474 418.8C821.674 403.2 818.273 385.2 818.273 364.8V22.7998C818.273 15.9998 820.273 10.5996 824.273 6.59961C828.673 2.19966 834.273 4.249e-05 841.073 0ZM1130.85 137.399C1162.85 137.399 1191.25 144.6 1216.04 159C1241.24 173.4 1261.05 193.199 1275.45 218.399C1289.85 243.599 1297.25 272.4 1297.65 304.8C1297.65 336.8 1290.25 365.4 1275.45 390.6C1273.71 393.635 1271.9 396.59 1270.01 399.469L1237.53 366.992C1247.21 348.68 1252.04 327.95 1252.04 304.8C1252.04 280.8 1246.85 259.4 1236.45 240.6C1226.05 221.4 1211.65 206.4 1193.25 195.6C1174.85 184.8 1154.05 179.399 1130.85 179.399C1107.65 179.399 1086.85 184.8 1068.45 195.6C1067.96 195.884 1067.48 196.172 1067 196.462L1035.45 164.915C1038.56 162.851 1041.76 160.88 1045.04 159C1070.24 144.6 1098.85 137.399 1130.85 137.399ZM166.2 137.399C198.2 137.399 226.8 144.8 252 159.6C277.2 174 297 193.8 311.4 219C326.2 244.2 333.6 272.8 333.6 304.8C333.6 335.723 326.703 363.581 312.913 388.376L278.84 354.303C284.946 339.045 288 322.545 288 304.8C288 280.8 282.6 259.4 271.8 240.6C261.4 221.8 247 206.999 228.6 196.199C210.2 184.999 189.4 179.399 166.2 179.399C147.687 179.399 130.625 183.092 115.013 190.476L82.8369 158.3C107.722 144.366 135.51 137.399 166.2 137.399Z';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const S={phone:'360',lang:'uz',digits:'35000'};
+const OWES=8217000, SHOP='SweetShop';
+const fmt=n=>(+n).toLocaleString('en-US').replace(/,/g,' ');
+const FRONT={
+ en:{t:'Confirm your number',n:'The shop will see your number with your request.',b:'Share my number'},
+ uz:{t:'Raqamingizni tasdiqlang',n:'Dökon sörovingiz bilan raqamingizni köradi.',b:'Raqamimni ulaşiş'},
+ cy:{t:'Рақамингизни тасдиқланг',n:'Дўкон сўровингиз билан рақамингизни кўради.',b:'Рақамимни улашиш'},
+ ru:{t:'Подтвердите номер',n:'Магазин увидит ваш номер вместе с запросом.',b:'Поделиться номером'}
+};
+const LNAME={uz:'Uzbek (Latin)',cy:'Uzbek (Cyrillic)',ru:'Russian',en:'English'};
+function front(){const f=FRONT[S.lang];return '<div class="pulo-app"><div class="wl-screen"><div class="wl-body"><span class="wl-mark"><svg viewBox="0 0 1298 609"><path fill="currentColor" d="'+MARK+'"/></svg></span><h1 class="wl-tag"><b>'+f.t+'</b></h1></div><div class="wl-foot"><p class="sr-terms" style="margin:0 0 12px">'+f.n+'</p><button class="wl-go" type="button">'+f.b+'</button></div></div></div>';}
+function amtSize(txt,w){const rem=w>=360?16.56:16, base=2.8*rem, need=Math.max(txt.length,1)*0.58*base+30, box=w-46-32-60;return Math.max(1.3*rem,Math.min(base,base*box/need));}
+function scan(kp,digits){
+  const w=+S.phone, t=digits?fmt(digits):'';
+  const after=digits?'<i></i>After they approve: <b class="tick">'+fmt(OWES+(+digits))+' UZS</b>':'';
+  const size=amtSize(t||'0',w);
+  const amt='<span class="sq-amt'+(t?'':' empty')+'" style="font-size:'+size+'px">'+(t||'0')+'<span class="caret"></span></span>';
+  return '<div class="pulo-app" style="'+(kp?'bottom:'+(w===320?250:290)+'px;height:auto!important':'')+'"><div class="rd-screen" data-dir="out"><header class="rd-appbar"><div class="rd-head"><h1 class="rd-title">'+SHOP+'</h1></div></header><div class="rd-body">'+
+   '<div class="sq-pill"><button type="button"><span class="l">You owe</span><span class="f">'+fmt(OWES)+'<small>UZS</small></span>'+CHEV+'</button></div><p class="sq-after">'+after+'</p>'+
+   '<div class="rd-amt sr-amt">'+amt+'<span class="rd-cur"><span>UZS</span></span></div><p class="sr-lead sr-as">As <span style="color:var(--text-1)">Gulnora</span></p></div>'+
+   '<div class="rd-foot"><p class="rd-why sr-hint">'+(t?'':'Enter the amount and wait for approval.')+'</p><button class="rd-save" type="button"'+(t?'':' disabled')+'>Send</button></div></div></div>'+
+   (kp?'<div class="kp" data-kp>'+[1,2,3,4,5,6,7,8,9].map((n,i)=>'<span data-key="'+n+'">'+n+(i?'<small>'+['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'][i]+'</small>':'')+'</span>').join('')+'<span class="x"></span><span data-key="0">0</span><span class="x" data-key="del">⌫</span></div>':'');
+}
+function steps(){return [
+ ['1','A first scan on a new phone','The page speaks the phone’s Telegram language ('+LNAME[S.lang]+'; switch “Step 1” below), then the phone’s own, then Uzbek. Bright. The sentence “Telegram will ask you to share it…” is gone: the title, one line and the button are enough. These words are drafts for the language pass.','nw',front(),false],
+ ['2','The scan page opens with the keypad up','<b>Type on the keypad.</b> The amber line shows what he will owe once the shop approves, recalculated with every key; “You owe” itself never moves. Nothing scrolls under the title. The waiting line is gone from this page.','nw',scan(true,S.digits),true],
+ ['3','The same page, keypad down','The whole page: the pill, the amber line, the amount, “As Gulnora”, Send.','nw',scan(false,S.digits),false],
+ ['4','Before he types anything','No amber line (there is nothing to add yet), the grey 0, the hint, Send disabled.','nw',scan(false,''),false]
+];}
+function render(){
+  document.documentElement.dataset.theme='light';
+  document.getElementById('flow').innerHTML=steps().map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k nw">NEW</span></h2><p>'+s[2]+'</p></div><div class="stage'+(S.phone==='320'?' s320':'')+(s[5]?' kp-on':'')+'">'+s[4]+'</div>').join('');
+  document.querySelectorAll('[data-key]').forEach(k=>k.onclick=()=>{const v=k.dataset.key; if(v==='del') S.digits=S.digits.slice(0,-1); else if(S.digits.length<11 && !(S.digits===''&&v==='0')) S.digits+=v; render();});
+}
+kitBar(S,render); render();
+</script>
+</body>
+</html>

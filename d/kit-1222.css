@@ -1,12 +1,19 @@
 /* Page chrome shared by the 22 Dec drawings (not part of any design). */
 html,body{margin:0;background:#d9d9d9}
 :root[data-theme=dark] body{background:#000}
-.strip{position:sticky;top:0;z-index:100;background:#1d1d1f;color:#fff;padding:calc(env(safe-area-inset-top) + 8px) 8px 8px;font-family:-apple-system,system-ui,sans-serif}
-.strip .row{display:flex;gap:5px;margin-top:5px}.strip .row:first-child{margin-top:0}
-.strip .seg{display:flex;gap:3px;background:#ffffff1f;border-radius:10px;padding:3px;flex:1}
-.strip .seg button{flex:1;border:0;border-radius:8px;padding:7px 2px;background:transparent;color:#fffc;font:600 12px/1.15 -apple-system,system-ui,sans-serif;white-space:nowrap}
+/* The view switches: a floating bar at the BOTTOM (Telegram's own buttons cover the top in full screen). It wraps, never runs off the screen, and folds away. */
+body{padding-bottom:calc(env(safe-area-inset-bottom) + 190px)}
+.strip{position:fixed;left:8px;right:8px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:1000;max-width:520px;margin:0 auto;box-sizing:border-box;background:#1d1d1fee;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#fff;border-radius:18px;padding:8px;font-family:-apple-system,system-ui,sans-serif;box-shadow:0 10px 30px -10px #000a;max-height:46vh;overflow-y:auto}
+.strip .row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-top:6px}.strip .row:first-child{margin-top:0}
+.strip .seg{display:flex;flex-wrap:wrap;gap:3px;background:#ffffff1f;border-radius:11px;padding:3px;flex:1 1 200px;min-width:0}
+.strip .seg button{flex:1 1 auto;min-width:52px;min-height:34px;border:0;border-radius:8px;padding:6px 8px;background:transparent;color:#fffd;font:600 12.5px/1.2 -apple-system,system-ui,sans-serif;white-space:normal;cursor:pointer}
 .strip .seg button.on{background:#fff;color:#111}
-.strip .lab{font:600 10.5px -apple-system,system-ui;color:#fff9;align-self:center;min-width:46px}
+.strip .lab{font:600 11px -apple-system,system-ui;color:#fffa;flex:0 0 52px}
+.strip .fold{position:absolute;top:4px;right:6px;border:0;background:#ffffff26;color:#fff;border-radius:8px;font:600 11px -apple-system,system-ui;padding:4px 8px;cursor:pointer}
+.strip.min{padding:6px;left:auto;right:8px;width:auto}
+.strip.min .row{display:none}
+.strip.min .fold{position:static}
+.strip:not(.min){padding-right:52px}
 .intro{max-width:430px;margin:0 auto;padding:12px 14px 0;font:13.5px/1.45 -apple-system,system-ui,sans-serif;color:#333}
 :root[data-theme=dark] .intro,:root[data-theme=dark] .step-h p{color:#bbb}
 .intro b,.step-h p b{color:#000}:root[data-theme=dark] .intro b,:root[data-theme=dark] .step-h p b{color:#fff}
@@ -30,3 +37,6 @@ html,body{margin:0;background:#d9d9d9}
 .kp span small{display:block;font-size:9px;letter-spacing:.12em;margin-top:-6px;font-weight:600}
 .kp span.x{background:transparent;box-shadow:none}
 .kp .with-kp{}
+.status{display:inline-block;font:700 10px -apple-system,system-ui;letter-spacing:.05em;border-radius:5px;padding:3px 7px;vertical-align:2px}
+.status.lock{background:#111;color:#fff}:root[data-theme=dark] .status.lock{background:#fff;color:#111}
+.tryhint{max-width:430px;margin:6px auto 0;padding:0 14px;font:12.5px/1.4 -apple-system,system-ui;color:#666}

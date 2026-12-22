@@ -2,6 +2,41 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "scan-page-r2.html",
+   "rev": "r2",
+   "stamp": "22 Dec 2026",
+   "title": "Scanning a shop's QR (r2): the pill, larger and lower; the After line moves as you type; no waiting line; a shorter first-scan page",
+   "what": "Step 1: the first-scan page with only the title, one line and the button, in UZ/ЎЗ/RU/EN, always bright. Step 2: the keypad works — type and the amber “After they approve” figure changes with every key. Steps 3–4: keypad down, nothing typed. 360 and 320."
+  },
+  {
+   "file": "sheets-r1.html",
+   "rev": "r1",
+   "stamp": "22 Dec 2026",
+   "title": "Two sheets: History keeps the sheet's height; “+ Payment” raises the keypad at once",
+   "what": "1a–1c: a bill's History opens at the same height as the bill sheet, even with two entries. 2a–2b: the payment sheet rises with the number pad already up and the field active (a bug fix, not a new design)."
+  },
+  {
+   "file": "books-channel-r2.html",
+   "rev": "r2",
+   "stamp": "22 Dec 2026",
+   "title": "Books switch and the Pulo channel (r2): count badges, a small blue lightning button, a plain logo",
+   "what": "The personal-book reminder uses the dock's count badge (no red dot). The channel button is a small flat Telegram-blue circle with a lightning bolt that breathes and glints now and then. The invite shows the plain Pulo wordmark. Me lists the personal book with its badge."
+  },
+  {
+   "file": "updates-r2.html",
+   "rev": "r2",
+   "stamp": "22 Dec 2026",
+   "title": "OH-49 LOCKED · Updates: “Mark all as read”, and “All caught up” only when empty, centred",
+   "what": "Locked 22 Dec: “The rest is ok.” The caught-up block appears only on an empty page and sits in the middle of the screen."
+  },
+  {
+   "file": "person-page-locked.html",
+   "rev": "locked",
+   "stamp": "22 Dec 2026",
+   "title": "OH-48 LOCKED · The person page: a smaller card that stays put and folds as the list scrolls",
+   "what": "Locked 22 Dec: “This one is good, approved.” No original-total line; the card stays at the top; after scrolling it folds to one line (“They owe me 56 700”). 360/320, light/dark."
+  },
+  {
    "file": "scan-page-r1.html",
    "rev": "r1",
    "stamp": "22 Dec 2026",

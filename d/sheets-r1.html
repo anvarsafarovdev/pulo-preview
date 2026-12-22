@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Two sheets: History keeps its height; the payment sheet opens with the keypad (r1)</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612222100">
+<link rel="stylesheet" href="../appcss/app-1222.css?v=202612222100">
+<link rel="stylesheet" href="kit-1222.css?v=202612222100">
+<style>
+/* Drawn with the app's tokens. */
+.bg{position:absolute;inset:0;padding:20px var(--gut);background:var(--ground);color:var(--text-1)}
+.bg h1{margin:0;font-size:var(--t-5);font-weight:700}
+.bg .sub{margin:4px 0 0;font-size:var(--t-2);color:var(--text-3)}
+.bg .card{margin-top:14px;padding:14px 16px;border-radius:var(--r-1);background:var(--surface)}
+.bg .card .l{margin:0;font-size:var(--t-2);color:var(--text-2)}
+.bg .card .f{margin:4px 0 0;font-size:var(--t-6);font-weight:700;color:var(--in);font-variant-numeric:tabular-nums}
+.bg .card .f small{font-size:var(--t-1);font-weight:600;margin-left:6px}
+.bg .lab{margin:18px 0 6px;font-size:var(--t-3);color:var(--text-2);font-weight:700}
+.bg .row{padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--text-1) 6%,transparent)}
+.bg .row .a{margin:0;font-size:var(--t-4);font-weight:700;color:var(--in);font-variant-numeric:tabular-nums}
+.bg .row .a small{font-size:var(--t-2);font-weight:400;color:var(--text-3);margin-left:6px}
+.bg .row .s{margin:3px 0 0;font-size:var(--t-2);color:var(--text-2)}
+.bg .bar{position:absolute;left:var(--gut);right:var(--gut);bottom:22px;display:flex;gap:10px}
+.bg .bar button{flex:1;height:54px;border:0;border-radius:var(--r-1);font:inherit;font-size:var(--t-3);font-weight:700}
+.bg .bar .p{background:var(--text-1);color:var(--ground)}.bg .bar .d{background:var(--surface);color:var(--text-1)}
+.scrim{position:absolute;inset:0;background:#0006;z-index:20}
+.sh{position:absolute;left:0;right:0;bottom:0;z-index:30;background:var(--surface);border-radius:24px 24px 0 0;padding:10px var(--gut) 24px;box-sizing:border-box;display:flex;flex-direction:column}
+.sh .grab{width:36px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--text-1) 18%,transparent);margin:0 auto 14px}
+.sh .hd{display:flex;align-items:center;gap:12px}
+.sh .hd svg{width:18px;height:18px;fill:none;stroke:var(--text-2);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sh .hd h3{margin:0;font-size:var(--t-4);font-weight:700}
+.sh .big{margin:16px 0 0;font-size:var(--t-7);font-weight:700;color:var(--in);font-variant-numeric:tabular-nums;line-height:1.1}
+.sh .big small{font-size:var(--t-2);font-weight:600;margin-left:6px}
+.sh .meta{margin:6px 0 0;font-size:var(--t-2);color:var(--text-2);line-height:1.5}
+.sh .ev{display:flex;align-items:flex-start;gap:10px;padding:12px 0}
+.sh .ev i{width:8px;height:8px;border-radius:50%;background:var(--in);margin-top:7px;flex:none}
+.sh .ev .t{flex:1}.sh .ev .t b{display:block;font-size:var(--t-3)}.sh .ev .t span{font-size:var(--t-2);color:var(--text-2)}
+.sh .ev .r{text-align:right}.sh .ev .r b{display:block;font-size:var(--t-3);color:var(--in);font-variant-numeric:tabular-nums}.sh .ev .r span{font-size:var(--t-2);color:var(--text-2)}
+.sh .rest{flex:1}
+.hgt{position:absolute;right:8px;z-index:40;font:700 10px -apple-system,system-ui;background:#111;color:#fff;border-radius:5px;padding:2px 6px}
+/* payment sheet */
+.pf{margin-top:14px;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:var(--r-1);background:var(--ground);font-size:var(--t-2);color:var(--text-2)}
+.pf b{font-size:var(--t-5);color:var(--in);font-variant-numeric:tabular-nums}
+.pa{margin-top:10px;display:flex;justify-content:flex-end;align-items:baseline;gap:8px;padding:16px;border-radius:var(--r-1);background:var(--ground);box-shadow:inset 0 0 0 1.5px transparent}
+.pa.focus{box-shadow:inset 0 0 0 1.5px var(--text-1)}
+.pa .v{font-size:var(--t-7);font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums;line-height:1}
+.pa .c{font-size:var(--t-3);color:var(--text-3)}
+.pa .caret{display:inline-block;width:2px;height:30px;background:var(--text-1);align-self:center;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.ph{margin:12px 0 0;font-size:var(--t-3);color:var(--text-1)}
+.ph2{margin:2px 0 0;font-size:var(--t-2);color:var(--text-3)}
+.pgo{margin-top:14px;height:54px;border:0;border-radius:var(--r-1);background:var(--ground);color:var(--text-3);font:inherit;font-size:var(--t-3);font-weight:700;width:100%}
+.flag{position:absolute;left:50%;transform:translateX(-50%);z-index:45;background:#d0342c;color:#fff;font:700 11px -apple-system,system-ui;border-radius:6px;padding:4px 8px;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="intro"><b>Two sheets.</b> (1) The History sheet of a bill or debt opens at the same height as the sheet it came from, even with one or two entries, so the sheet never jumps or looks cut short. (2) “+ Payment” raises the number pad together with the sheet; you never tap the field a second time. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div id="flow"></div>
+<div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
+<script src="kit-1222.js?v=202612222100"></script>
+<script>
+const S={theme:'light'};
+const BACK='<svg viewBox="0 0 24 24"><path d="M14.6 5.4L9.1 10.5Q7.6 12 9.1 13.5L14.6 18.6"/></svg>';
+function bgShop(){return '<div class="bg"><h1>SweetShop</h1><p class="sub">Off Pulo</p><div class="card"><p class="l">They owe me</p><p class="f">1 475 000<small>UZS</small></p></div><p class="lab">Bills</p><div class="row"><p class="a">1 474 750<small>uzs</small></p><p class="s">16 Dec · due in 1 day</p></div><div class="row"><p class="a">250<small>uzs</small></p><p class="s">15 Dec · due today</p></div><div class="row"><p class="a">75 000<small>uzs</small></p><p class="s">10 Dec · due in 3 days</p></div></div>';}
+function billSheet(){return bgShop()+'<div class="scrim"></div><div class="sh" style="height:520px"><div class="grab"></div><p class="big" style="margin-top:0">1 474 750<small>UZS</small></p><p class="meta">Bill · 16 Dec 2026 · due 23 Dec<br>Lands in their SweetShop</p><div style="display:flex;gap:10px;margin-top:14px"><div style="flex:1;padding:12px;border-radius:var(--r-1);background:var(--ground)"><p class="meta" style="margin:0">Due</p><b style="font-size:var(--t-4)">23 Dec</b></div><div style="flex:1;padding:12px;border-radius:var(--r-1);background:var(--ground)"><p class="meta" style="margin:0">Status</p><b style="font-size:var(--t-4)">Open</b></div></div><div class="ev" style="margin-top:8px;border-top:1px solid color-mix(in srgb,var(--text-1) 8%,transparent);padding-top:14px"><span class="t"><b>History</b></span><svg style="width:15px;height:15px;fill:none;stroke:var(--text-3);stroke-width:2.2" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></div><div class="rest"></div><button class="pgo" style="background:var(--text-1);color:var(--ground)">Record payment</button></div><span class="hgt" style="bottom:524px">the bill sheet</span>';}
+function hist(tall){return bgShop()+'<div class="scrim"></div><div class="sh" style="height:'+(tall?520:340)+'px"><div class="grab"></div><div class="hd">'+BACK+'<h3>History</h3></div><p class="big">1 474 750<small>UZS</small></p><p class="meta">Bill · 16 Dec 2026 · due 23 Dec<br>Lands in their SweetShop</p><div class="ev"><i></i><span class="t"><b>SweetShop paid</b><span>Confirmed</span></span><span class="r"><b>2 500 000</b><span>21 Dec</span></span></div><div class="ev"><i></i><span class="t"><b>SweetShop paid</b><span>Confirmed</span></span><span class="r"><b>53 250</b><span>20 Dec</span></span></div><div class="rest"></div></div>'+(tall?'<span class="hgt" style="bottom:524px">same height as the bill sheet</span>':'<span class="flag" style="bottom:350px">today: the sheet shrinks to two rows</span>');}
+function bgPerson(){return '<div class="bg"><h1>Lenovo Phone</h1><p class="sub">+998 99 000 45 67</p><div class="card"><p class="l">They owe me</p><p class="f">56 700<small>UZS</small></p></div><p class="lab">Debts</p><div class="row"><p class="a">55 000<small>uzs</small></p><p class="s">22 Dec · due in 3 days</p></div><div class="row"><p class="a">1 700<small>uzs</small></p><p class="s">21 Dec · due in 1 day</p></div><div class="bar"><button class="p">+ Payment</button><button class="d">+ Debt</button></div></div>';}
+function pay(kp){
+  const sheet='<div class="sh" style="'+(kp?'bottom:290px;border-radius:24px 24px 0 0;padding-bottom:14px':'')+'"><div class="grab"></div><h3 style="margin:0;font-size:var(--t-4);font-weight:700">Payment from Lenovo Phone</h3><div class="pf"><span>Debt: 22 Dec 2026 · UZS</span><b>55 000</b></div><div class="pa'+(kp?' focus':'')+'">'+(kp?'<span class="caret"></span>':'')+'<span class="v">0</span><span class="c">UZS</span></div><p class="ph">Enter the amount received.</p><p class="ph2">It goes to this debt only.</p><button class="pgo" type="button">Confirm payment</button></div>';
+  const keys=kp?'<div class="kp">'+[1,2,3,4,5,6,7,8,9].map((n,i)=>'<span>'+n+(i?'<small>'+['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'][i]+'</small>':'')+'</span>').join('')+'<span class="x"></span><span>0</span><span class="x">⌫</span></div>':'';
+  return bgPerson()+'<div class="scrim"></div>'+sheet+keys+(kp?'':'<span class="flag" style="bottom:404px">today: no keypad until you tap the field again</span>');
+}
+function steps(){return [
+ ['1a','Today: the bill sheet, then History','The bill sheet opens tall; “History” swaps in its place, but the sheet shrinks to fit two rows.','ex',billSheet()],
+ ['1b','Today: History, short','With little history the sheet looks cut off and jumps down.','bug',hist(false)],
+ ['1c','New: History keeps the height','History opens at the height the sheet already had (never below about two-thirds of the screen). The rows sit at the top; the space under them stays quiet. Back returns to the bill at the same height.','nw',hist(true)],
+ ['2a','Today: “+ Payment”','The sheet rises with the field empty and no keypad; a second tap on the field brings it up.','bug',pay(false)],
+ ['2b','New: the keypad comes up with the sheet','One tap on “+ Payment”: the sheet and the number pad rise together, the field is already active (caret, outlined), and “Confirm payment” sits just above the keys. The app already tries this (the pad is primed inside the tap); on your phone it is lost on the way, so this is a bug to fix, not a new design.','nw',pay(true)]
+];}
+function render(){
+  document.documentElement.dataset.theme=S.theme;
+  const K={nw:'NEW',bug:'FIX',ex:'TODAY'};
+  document.getElementById('flow').innerHTML=steps().map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k '+s[3]+'">'+K[s[3]]+'</span></h2><p>'+s[2]+'</p></div><div class="stage">'+s[4]+'</div>').join('');
+}
+kitBar(S,render); render();
+</script>
+</body>
+</html>
