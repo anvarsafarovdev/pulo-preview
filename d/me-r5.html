@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Personal page switch, reminder badges, the Pulo channel button, Me rows (r5): Me only</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612222100">
+<link rel="stylesheet" href="../appcss/app-1222.css?v=202612222100">
+
+<link rel="stylesheet" href="kit-1222.css?v=202612222100">
+<style>
+/* ═════════ THE DESIGN (COMPANION-PROPOSED) — only what is new; everything else is the built app's own CSS ═════════ */
+/* The reminder badge: the dock's count badge (.hm-tab .cnt: --out, 18px, radius 9, --t-1 700), beside the other book's name. */
+.bdg{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;box-sizing:border-box;border-radius:9px;background:var(--out);color:var(--ground);font-size:var(--t-1);font-weight:700;font-variant-numeric:tabular-nums;line-height:1;vertical-align:middle;margin-left:6px;flex:none}
+.ac-row .bdg,.sw-row .bdg{margin:0}
+/* The channel button (Anvar: "Ok"): 42px flat Telegram blue, a white bolt; breathes, glints every 8s; still with reduced motion. */
+.pblob{position:absolute;right:20px;bottom:100px;z-index:30;width:42px;height:42px;border-radius:50%;border:0;padding:0;background:#2AABEE;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 12px -4px #1a7fb8aa;animation:breathe 3.6s ease-in-out infinite}
+.pblob svg.bolt{width:20px;height:20px;fill:#fff;animation:glint 8s ease-in-out infinite}
+.pblob .spark{position:absolute;top:7px;right:8px;width:7px;height:7px;opacity:0;animation:spark 8s ease-in-out infinite}
+.pblob .spark svg{width:7px;height:7px;fill:#fff;display:block}
+@keyframes breathe{0%,100%{transform:scale(.97)}50%{transform:scale(1.03)}}
+@keyframes glint{0%,86%,100%{filter:none}90%{filter:drop-shadow(0 0 3px #fff) brightness(1.15)}}
+@keyframes spark{0%,86%,96%,100%{opacity:0;transform:scale(.3) rotate(0)}90%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.pblob,.pblob svg.bolt,.pblob .spark{animation:none}}
+/* The invite is an ordinary sheet (.feel-sheet .wl-sheet): a small plain wordmark where the info sheets put their tile,
+   the sheet title at --t-4 (as Language and the stores sheet), one line of --t-3, the black .dd-pay, the quiet .ds-q. */
+.inv-mark{display:block;width:64px;height:30px;margin:var(--s2) 0 var(--s4);color:var(--text-1)}
+.inv-mark svg{width:100%;height:100%;display:block}
+.inv-line{margin:var(--s2) 0 0;font-size:var(--t-3);line-height:1.4;color:var(--text-2)}
+.inv-go{margin-top:var(--s5)}
+/* The books sheet: the stores sheet's own rows (.sw-sheet .sw-row) with no monogram tiles; the current row is the
+   surface plate with the tick. The second group's label is the app's section label (.ac-lab). */
+.sw-sheet .ac-lab{margin:var(--s5) 0 var(--s2)}
+.sw-sheet h3+.sw-stores{margin-top:var(--s3)}
+.sw-row .sw-tail{display:flex;align-items:center;gap:var(--s2);margin-left:auto;flex:none}
+.stage .ac-screen{position:absolute;inset:0}
+/* Me (r4), back to the locked picture of OH-5 (26 Nov): row titles in the body weight (400), not the 700 the build gives
+   them today; the personal book's line on one line, so both book rows are the same height. */
+.ac-screen .ac-row .k{font-weight:var(--type-body-weight,400)}
+/* The book rows as in the locked picture (measured on OH-5-me-LOCKED.jpg, 360 wide): 64px tall, a 34px tile, the name
+   at --t-4 with its line right under it. */
+.ac-screen .ac-row:has(.ac-mark){min-height:64px;padding:13px var(--s4)}
+.ac-screen .ac-row .ac-mark{width:34px;height:34px}
+.ac-screen .ac-row:has(.ac-mark) .k{font-size:var(--t-4);line-height:1.2}
+.ac-screen .ac-row:has(.ac-mark) .d{margin:0;line-height:1.15}
+</style>
+</head>
+<body>
+
+<div class="intro"><b>Me, round 5.</b> Only the page you commented on. Measured against the locked picture of Me (OH-5, 26 Nov) at a 360 phone: the rows, the book rows, the tiles and the type now match it. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div id="flow"></div>
+<div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
+<script src="kit-1222.js?v=202612222100"></script>
+<div class="end"></div>
+<script>
+const ONLY=['5'];
+const MARK='M58.0674 246.667C49.7558 263.967 45.5996 283.344 45.5996 304.8C45.5996 328.4 50.8002 349.8 61.2002 369C71.6002 387.8 86.0005 402.599 104.4 413.399C122.8 424.199 143.4 429.6 166.2 429.6C188.389 429.6 208.382 424.66 226.181 414.78L258.701 447.301C257.286 448.219 255.853 449.119 254.4 450C230 464.4 202.4 471.6 171.6 471.6C144.8 471.6 120.4 466 98.4004 454.8C76.8004 443.2 59.4002 427.999 46.2002 409.199V585.6C46.2002 592.8 43.9996 598.399 39.5996 602.399C35.5997 606.799 30.2002 609 23.4004 609C16.2004 609 10.4 606.799 6 602.399C2.00007 598.399 0 592.8 0 585.6V302.399C0.400028 271.199 7.80023 243.199 22.2002 218.399C23.1381 216.802 24.0952 215.226 25.0732 213.673L58.0674 246.667ZM699.019 140.399C705.819 140.399 711.418 142.6 715.818 147C720.218 151 722.419 156.399 722.419 163.199V445.199C722.419 452.399 720.218 458.2 715.818 462.6C711.418 466.599 705.818 468.6 699.019 468.6C692.219 468.6 686.619 466.6 682.219 462.6C678.219 458.2 676.219 452.399 676.219 445.199V424.758C665.622 436.975 652.823 447.189 637.818 455.399C616.618 466.599 593.018 472.199 567.019 472.199C538.619 472.199 513.218 466.4 490.818 454.8C468.418 442.8 450.619 425.399 437.419 402.6C424.619 379.8 418.219 351.999 418.219 319.199V163.199C418.219 156.8 420.419 151.4 424.818 147C429.218 142.6 434.619 140.399 441.019 140.399C447.819 140.399 453.418 142.6 457.818 147C462.218 151.4 464.419 156.799 464.419 163.199V319.199C464.419 343.999 469.019 364.399 478.219 380.399C487.819 396.399 500.619 408.399 516.619 416.399C533.019 424.399 551.419 428.399 571.818 428.399C591.418 428.399 609.019 424.6 624.619 417C640.619 409.4 653.219 399 662.419 385.8C671.331 373.012 675.927 358.535 676.205 342.369L676.219 340.8V163.199C676.219 156.4 678.219 151 682.219 147C686.619 142.6 692.219 140.399 699.019 140.399ZM1016.41 259.01C1011.5 273.045 1009.04 288.309 1009.04 304.8C1009.04 328.8 1014.25 350.2 1024.65 369C1035.45 387.8 1050.05 402.599 1068.45 413.399C1086.85 424.199 1107.65 429.6 1130.85 429.6C1147.94 429.6 1163.72 426.669 1178.21 420.809L1210.48 453.078C1187.02 465.425 1160.48 471.6 1130.85 471.6C1098.85 471.6 1070.24 464.4 1045.04 450C1019.85 435.6 1000.05 415.8 985.646 390.6C971.246 365.4 964.045 336.8 964.045 304.8C964.045 275.106 970.094 248.436 982.189 224.789L1016.41 259.01ZM841.073 0C847.873 0 853.273 2.19962 857.273 6.59961C861.673 10.5996 863.873 15.9998 863.873 22.7998V364.8C863.873 382 867.273 396 874.073 406.8C881.273 417.6 890.273 423 901.073 423H916.073C922.073 423 926.874 425.2 930.474 429.6C934.074 433.6 935.873 439 935.873 445.8C935.873 452.6 933.273 458.2 928.073 462.6C923.273 466.6 916.873 468.6 908.873 468.6H901.073C885.073 468.6 870.673 464.199 857.873 455.399C845.473 446.599 835.674 434.4 828.474 418.8C821.674 403.2 818.273 385.2 818.273 364.8V22.7998C818.273 15.9998 820.273 10.5996 824.273 6.59961C828.673 2.19966 834.273 4.249e-05 841.073 0ZM1130.85 137.399C1162.85 137.399 1191.25 144.6 1216.04 159C1241.24 173.4 1261.05 193.199 1275.45 218.399C1289.85 243.599 1297.25 272.4 1297.65 304.8C1297.65 336.8 1290.25 365.4 1275.45 390.6C1273.71 393.635 1271.9 396.59 1270.01 399.469L1237.53 366.992C1247.21 348.68 1252.04 327.95 1252.04 304.8C1252.04 280.8 1246.85 259.4 1236.45 240.6C1226.05 221.4 1211.65 206.4 1193.25 195.6C1174.85 184.8 1154.05 179.399 1130.85 179.399C1107.65 179.399 1086.85 184.8 1068.45 195.6C1067.96 195.884 1067.48 196.172 1067 196.462L1035.45 164.915C1038.56 162.851 1041.76 160.88 1045.04 159C1070.24 144.6 1098.85 137.399 1130.85 137.399ZM166.2 137.399C198.2 137.399 226.8 144.8 252 159.6C277.2 174 297 193.8 311.4 219C326.2 244.2 333.6 272.8 333.6 304.8C333.6 335.723 326.703 363.581 312.913 388.376L278.84 354.303C284.946 339.045 288 322.545 288 304.8C288 280.8 282.6 259.4 271.8 240.6C261.4 221.8 247 206.999 228.6 196.199C210.2 184.999 189.4 179.399 166.2 179.399C147.687 179.399 130.625 183.092 115.013 190.476L82.8369 158.3C107.722 144.366 135.51 137.399 166.2 137.399Z';
+const BLOB='<button class="pblob" type="button" aria-label="Pulo on Telegram"><svg class="bolt" viewBox="0 0 24 24"><path d="M13.4 2.6L5.2 13.4h5.6l-1.4 8 8.2-10.9h-5.6z"/></svg><span class="spark"><svg viewBox="0 0 10 10"><path d="M5 0l1.2 3.8L10 5 6.2 6.2 5 10 3.8 6.2 0 5l3.8-1.2z"/></svg></span></button>';
+const PERSONF='<svg class="f" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.2"/><path d="M4.2 19.4c0-3.9 3.5-6.6 7.8-6.6s7.8 2.7 7.8 6.6c0 .77-.63 1.4-1.4 1.4H5.6c-.77 0-1.4-.63-1.4-1.4z"/></svg>';
+const PLUS='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+const PENCIL='<svg viewBox="0 0 24 24"><path d="M14.6 5.6l3.8 3.8M4.6 19.4l1-4.6L15.9 4.5a1.9 1.9 0 012.7 0l.9.9a1.9 1.9 0 010 2.7L9.2 18.4z"/></svg>';
+const GOC='<svg class="ac-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const TICK='<svg class="i" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const I={
+ moon:'<svg class="i sm moon" viewBox="0 0 24 24"><path d="M20.3 14.3A8.6 8.6 0 019.7 3.7a8.6 8.6 0 1010.6 10.6z"/></svg>',
+ sun:'<svg class="i sm sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6L17 17M7 7L5.4 5.4"/></svg>',
+ qr:'<svg class="i sm" viewBox="0 0 24 24"><rect x="4" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.4"/><path d="M13.6 13.6h2.6v2.6h-2.6zM18 18h2v2h-2zM13.6 18.4v1.6M18.4 13.6H20"/></svg>',
+ truckPath:'<rect x="2.6" y="7" width="11" height="9.4" rx="1.4"/><path d="M13.6 10.4h3.6l2.8 3v3h-6.4z"/><circle cx="7" cy="18.4" r="1.8"/><circle cx="17" cy="18.4" r="1.8"/>',
+ go:'<svg class="i sm" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>',
+ dd:'<svg class="dd" viewBox="0 0 24 24"><path d="M5.6 9.2L10.5 14.1Q12 15.6 13.5 14.1L18.4 9.2"/></svg>',
+ inA:'<svg class="i xs" viewBox="0 0 24 24"><path d="M17 7L7 17M16.4 17H7V7.6"/></svg>',
+ outA:'<svg class="i xs" viewBox="0 0 24 24"><path d="M7 17L17 7M7.6 7H17v9.4"/></svg>',
+ mg:'<svg class="i sm mg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M19.6 19.6l-3.9-3.9"/></svg>',
+ scan:'<svg class="i sm" viewBox="0 0 24 24"><path d="M4.4 8.6V6.2a1.8 1.8 0 011.8-1.8h2.4"/><path d="M15.4 4.4h2.4a1.8 1.8 0 011.8 1.8v2.4"/><path d="M19.6 15.4v2.4a1.8 1.8 0 01-1.8 1.8h-2.4"/><path d="M8.6 19.6H6.2a1.8 1.8 0 01-1.8-1.8v-2.4"/><path d="M4.4 12h15.2"/></svg>',
+ warn:'<svg class="i xs" viewBox="0 0 24 24"><path d="M10.3 4.9L3.3 17.2a2 2 0 001.7 3h14a2 2 0 001.7-3L13.7 4.9a2 2 0 00-3.4 0z"/><path d="M12 9.6v4M12 16.7v.15"/></svg>',
+ invite:'<svg class="i xs" viewBox="0 0 24 24"><circle cx="10" cy="8.2" r="3.4"/><path d="M3.8 19.4a6.2 6.2 0 0112.4 0"/><path d="M18.4 6.4v5.2M15.8 9h5.2"/></svg>',
+ cam:'<svg class="i xs" viewBox="0 0 24 24"><path d="M3.4 8.6a2 2 0 012-2h1.9l1.3-2h6.8l1.3 2h1.9a2 2 0 012 2v8.8a2 2 0 01-2 2H5.4a2 2 0 01-2-2z"/><circle cx="12" cy="12.8" r="3.4"/></svg>',
+ home:'<svg class="f" viewBox="0 0 24 24"><path d="M11.02 2.79a1.6 1.6 0 011.96 0l7.4 5.75c.39.3.62.77.62 1.26v9.3c0 .99-.8 1.8-1.8 1.8h-3.8a1 1 0 01-1-1v-4.6a2.4 2.4 0 00-4.8 0v4.6a1 1 0 01-1 1H4.8c-1 0-1.8-.81-1.8-1.8V9.8c0-.5.23-.96.62-1.26z"/></svg>',
+ plus:'<svg class="f" viewBox="0 0 24 24"><path d="M12 3.2c.83 0 1.5.67 1.5 1.5v5.8h5.8a1.5 1.5 0 010 3h-5.8v5.8a1.5 1.5 0 01-3 0v-5.8H4.7a1.5 1.5 0 010-3h5.8V4.7c0-.83.67-1.5 1.5-1.5z"/></svg>',
+ bell:'<svg class="f" viewBox="0 0 24 24"><path d="M12 2.6a6.1 6.1 0 00-6.1 6.1v3.7l-1.7 2.9a1.3 1.3 0 001.1 2h13.4a1.3 1.3 0 001.1-2l-1.7-2.9V8.7A6.1 6.1 0 0012 2.6z"/><path d="M9.3 18.9h5.4a2.7 2.7 0 01-5.4 0z"/></svg>',
+ me:'<svg class="f" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.2"/><path d="M4.2 19.4c0-3.9 3.5-6.6 7.8-6.6s7.8 2.7 7.8 6.6c0 .77-.63 1.4-1.4 1.4H5.6c-.77 0-1.4-.63-1.4-1.4z"/></svg>',
+};
+
+/* ── words: the app's own, from copy-uz.ts / copy-uz-cyrl.ts / copy-ru.ts (still-English rows stay English, as in the app) ── */
+const W={
+ en:{book:'Your book today',owe:'They owe me',iowe:'I owe',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'All',owesMe:'Owes me',iOweF:'I owe',overdue:'Overdue',disputed:'Disputed',settled:'Settled',od:d=>'Overdue · '+d+' days',out:'Outstanding',invite:'Invite',home:'Home',record:'Record',updates:'Updates',me:'Me',addSup:'Add a supplier',
+     c:{qr:'Shop QR',sup:'Supplier',mode:'Mode'},
+     d:{A:'Wed, 16 Dec 2026',B:'Wednesday, 16 December',C:'16 Dec · Wednesday'}},
+ uz:{book:'Bugungi daftaringiz',owe:'Menga qarzdor',iowe:'Qarzlarim',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'Hammasi',owesMe:'Menga qarzdor',iOweF:'Suppliers',overdue:'Muddati ötgan',disputed:'Eʼtirozli',settled:'Uzilgan',od:d=>'Muddati ötgan · '+d+' kun',out:'Uzilmagan',invite:'Taklif qiliş',home:'Asosiy',record:'Yoziş',updates:'Updates',me:'Men',addSup:'Add a supplier',
+     c:{qr:'Dökon QR',sup:'Taʼminotçi',mode:'Rejim'},
+     d:{A:'Çor, 16 dek 2026',B:'Çorşanba, 16 dekabr',C:'16 dek · çorşanba'}},
+ cy:{book:'Бугунги дафтарингиз',owe:'Менга қарздор',iowe:'Қарзларим',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'Ҳаммаси',owesMe:'Менга қарздор',iOweF:'Suppliers',overdue:'Муддати ўтган',disputed:'Эътирозли',settled:'Узилган',od:d=>'Муддати ўтган · '+d+' кун',out:'Узилмаган',invite:'Таклиф қилиш',home:'Асосий',record:'Ёзиш',updates:'Updates',me:'Мен',addSup:'Add a supplier',
+     c:{qr:'Дўкон QR',sup:'Таъминотчи',mode:'Режим'},
+     d:{A:'Чор, 16 дек 2026',B:'Чоршанба, 16 декабр',C:'16 дек · чоршанба'}},
+ ru:{book:'Ваш журнал сегодня',owe:'Мне должны',iowe:'Мои долги',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'Все',owesMe:'Мне должны',iOweF:'Suppliers',overdue:'Просрочено',disputed:'Оспорено',settled:'Погашено',od:d=>'Просрочено · '+d+' дней',out:'Не погашено',invite:'Пригласить',home:'Главная',record:'Записать',updates:'Updates',me:'Профиль',addSup:'Add a supplier',
+     c:{qr:'QR магазина',sup:'Поставщик',mode:'Тема'},
+     d:{A:'Ср, 16 дек 2026',B:'Среда, 16 декабря',C:'16 дек · среда'}},
+};
+
+/* ── who ── */
+const ROLES={
+ shop:{name:'Teddys',switcher:true,qr:true,sup:true,scan:true,chips:['all','owesMe','iOweF','overdue','disputed','settled'],
+   cells:[{side:'in',amts:[['6 757 700','UZS','t-5','1.55rem'],['200','USD','t-7','2.05rem']],fact:'od9'},{side:'out',amts:[['249 000','UZS','t-3','1.2rem']],fact:'bill'}],
+   rows:[['Test Supplier','out','249 000',9,0,false],['Walk Assist','in','1 200',3,26.39,true],['Gulnora','in','415 000',9,0,false],['Madina','in','180 000',9,.44,false],['Anvar','in','6 500',17,8.36,false],['Test Plan Customer','in','2 500 000',0,0,true]]},
+ supplier:{name:'Test Supplier',switcher:false,qr:true,sup:true,scan:true,chips:['all','owesMe','iOweF','overdue','settled'],
+   cells:[{side:'in',amts:[['249 000','UZS','t-5','1.6rem']],fact:'od1'},{side:'out',amts:[['0','UZS','t-3','1.2rem']],fact:null}],
+   rows:[['Test Shop Pro','in','249 000',9,0,false]]},
+ customer:{name:'Gulnora',switcher:false,qr:false,sup:false,scan:false,chips:null,solo:true,
+   cells:[{side:'in',amts:[['15 000','UZS','t-5','1.9rem']],fact:'od1'}],
+   rows:[['Laylo Friend','in','15 000',17,0,false],['Kamola','in','8 000',0,0,true],['Bekzod','in','2 000',0,0,true]]},
+ personal:{name:'Laylo',switcher:false,qr:false,sup:false,scan:false,chips:null,solo:true,
+   cells:[{side:'in',amts:[['120 000','UZS','t-5','1.9rem']],fact:null}],
+   rows:[['Sardor','in','100 000',0,0,true],['Dilnoza','in','20 000',4,0,true]]},
+};
+const NUMS={
+ shop:{short:[{side:'in',amts:[['850 000','UZS','t-7','1rem']],fact:'od9'},{side:'out',amts:[['249 000','UZS','t-5','1rem']],fact:'bill'}],
+       long:[{side:'in',amts:[['125 400 000','UZS','t-7','1rem'],['3 200','USD','t-7','1rem']],fact:'od9'},{side:'out',amts:[['249 000','UZS','t-5','1rem']],fact:'bill'}],
+       huge:[{side:'in',amts:[['999 999 999 999','UZS','t-7','1rem'],['999 999','USD','t-7','1rem']],fact:'od9'},{side:'out',amts:[['48 600 000 000','UZS','t-5','1rem']],fact:'bill'}]},
+ shop_huge:null,
+ supplier:{short:[{side:'in',amts:[['249 000','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['0','UZS','t-5','1rem']],fact:null}],
+       long:[{side:'in',amts:[['48 249 000','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['1 500 000','UZS','t-5','1rem']],fact:null}],
+       huge:[{side:'in',amts:[['999 999 999 999','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['2 400 000 000','UZS','t-5','1rem']],fact:null}]},
+};
+const S={screen:'new',role:'shop',nums:'real',big:'A',lang:'en',rows:'now',photo:'new',count:'1',theme:'light'};
+
+function cell(c,w){
+  const lab=c.side==='in'?I.inA+'<span class="hm-book-words">'+w.owe+'</span>':I.outA+'<span class="hm-book-words">'+w.iowe+'</span>';
+  const fact=c.fact==='od9'?'<p class="hm-book-fact late">'+w.overdueN(9)+'</p>':c.fact==='od1'?'<p class="hm-book-fact late">'+w.overdueN(1)+'</p>':c.fact==='bill'?'<p class="hm-book-fact">'+w.bills+'</p>':'<p class="hm-book-fact">&nbsp;</p>';
+  return '<button type="button" class="hm-book-cell tap"><p class="hm-book-lab hm-'+c.side+'">'+lab+'</p><div class="hm-book-amts">'+
+   c.amts.map(a=>'<p class="hm-book-num hm-'+c.side+' cf" data-fit="'+a[2]+'" data-side="'+c.side+'" style="font-size:'+a[3]+'"><span class="fig"><span class="feel-roll">'+a[0]+'</span></span> <span class="cur">'+a[1]+'</span></p>').join('')+'</div>'+fact+'</button>';
+}
+function row(r,w){
+  const [n,side,v,od,pie,inv]=r;
+  const when=od?'<p class="hm-when hot" data-tone="late">'+I.warn+w.od(od)+'</p>':'<p class="hm-when" data-tone="calm">'+w.out+'</p>';
+  return '<div role="button" tabindex="0" class="feel-press hm-person"><div class="hm-top"><p class="hm-name cf">'+n+'</p>'+(S.rows==='right'?'':'<div class="hm-slot">'+(inv?'<button type="button" class="hm-act">'+I.invite+w.invite+'</button>':'')+'</div>')+'</div>'+when+(S.rows==='right'&&inv?'<button type="button" class="hm-act hm-inv">'+I.invite+w.invite+'</button>':'')+
+   '<div class="hm-amts"><div class="hm-amt hm-'+side+'"><span class="v cf">'+v+'</span><span class="c">UZS</span><svg class="hm-pie" viewBox="0 0 20 20"><circle class="tk" cx="10" cy="10" r="7" fill="none" stroke-width="6"/><circle class="fg" cx="10" cy="10" r="7" fill="none" stroke-width="6" stroke-dasharray="'+pie+' 43.98"/></svg><span class="go">'+I.go+'</span></div></div></div>';
+}
+function home(isNew){
+  const R=ROLES[S.role], w=W[isNew?S.lang:'en'];
+  const acts=isNew?'':'<div class="hm-appbar-acts"><button type="button" class="hm-iconbtn" data-act="mode">'+I.moon+I.sun+'</button>'+(R.qr?'<button type="button" class="hm-iconbtn hm-qrbtn">'+I.qr+'</button>':'')+'</div>';
+  const nm=R.switcher?'<button type="button" class="hm-store cf"><span class="nm">'+R.name+I.dd+(R.dot?'<span class="bdg">'+R.dot+'</span>':'')+'</span></button>':'<p class="hm-store cf"><span class="nm">'+R.name+'</span></p>';
+  const top=isNew?'':'<div class="cc-top"><span class="cc-top-l">'+w.book+'</span>'+(R.solo?'':'<span class="cc-top-r">'+R.name+'</span>')+'</div>';
+  const cells=(isNew&&S.nums!=='real'&&NUMS[S.role]&&NUMS[S.role][S.nums])||R.cells;
+  const book='<section class="hm-book'+(R.solo?' solo':'')+'"><span class="cc-ring"></span>'+top+'<div class="cc-grid">'+cells.map(c=>cell(c,w)).join('')+'</div></section>';
+  let circles='';
+  if(isNew){
+    const cs=[];
+    if(R.qr) cs.push('<button type="button" class="hm-circle"><span class="disc">'+I.qr.replace('class="i sm"','')+'</span><span class="lb">'+w.c.qr+'</span></button>');
+    if(R.sup) cs.push('<button type="button" class="hm-circle"><span class="disc"><svg class="truck" viewBox="1.9 6.3 18.8 14.6">'+I.truckPath+'</svg></span><span class="lb">'+w.c.sup+'</span></button>');
+    cs.push('<button type="button" class="hm-circle" data-act="mode"><span class="disc">'+I.moon.replace('class="i sm moon"','class="moon"')+I.sun.replace('class="i sm sun"','class="sun"')+'</span><span class="lb">'+w.c.mode+'</span></button>');
+    circles='<div class="hm-circles">'+cs.join('')+'</div>';
+  }
+  const door=(!isNew&&R.sup)?'<button class="hm-door" type="button"><span class="ic"><svg viewBox="1.9 6.3 18.8 14.6">'+I.truckPath+'</svg></span><span class="t"><span class="k">'+w.addSup+'</span></span><span class="go">'+I.go+'</span></button>':'';
+  const find='<div class="hm-findrow"><div class="hm-find">'+I.mg+'<span class="pfx">+998</span><span class="feel-rise"><input inputmode="numeric" placeholder="90 123 45 67" class="feel-rise-input" type="text"></span></div>'+(R.scan?'<button type="button" class="hm-scan">'+I.scan+'</button>':'')+'</div>';
+  const chips=R.chips?'<div class="feel-pill hm-chiprow hm-chiprow-rest"><span class="feel-pill-plate" style="left:23px;top:12px;width:'+(w.all.length*8+34)+'px;height:38px;border-radius:10px"></span>'+R.chips.map((k,i)=>'<button type="button" aria-pressed="'+(i===0)+'" class="hm-chip">'+w[k]+'</button>').join('')+'</div>':'';
+  const people='<div class="hm-seclab"><span>'+w.people+'</span><span class="n">'+R.rows.length+'</span></div><div class="hm-people r-'+S.rows+'">'+R.rows.map(r=>row(r,w)).join('')+'</div>';
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:6px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span><button type="button" class="hm-tab" aria-current="page"><span class="puck">'+I.home+'</span><span class="lb">'+w.home+'</span></button><button type="button" class="hm-tab" data-seat="create"><span class="puck">'+I.plus+'</span><span class="lb">'+w.record+'</span></button><button type="button" class="hm-tab"><span class="puck">'+I.bell+'</span><span class="cnt">3</span><span class="lb">'+w.updates+'</span></button><button type="button" class="hm-tab"><span class="puck">'+I.me+'</span><span class="lb">'+w.me+'</span></button></nav>';
+  return '<div class="pulo-app"><div class="hm-screen redrawn '+(isNew?'v-new':'v-now')+'"><header class="hm-appbar"><div class="hm-who">'+nm+'</div>'+acts+'</header><div class="hm-body">'+book+circles+door+find+chips+people+'</div><div class="hm-fade"></div>'+dock+(R.blob?BLOB:'')+'</div></div>';
+}
+function sheet(){
+  const n=+S.count, imgs=['img/standin-photo-1.jpg','img/standin-photo-2.jpg'];
+  let tiles='';
+  const shown=Math.min(n,3);
+  for(let i=0;i<shown;i++){
+    let inner;
+    if(S.photo==='now') inner=I.cam;
+    else if(S.photo==='loading') inner=I.cam;
+    else inner='<img alt="" src="'+imgs[i%2]+'">'+(i===2&&n>3?'<span class="more">+'+(n-3)+'</span>':'');
+    tiles+='<button type="button" class="dpg-ph'+(S.photo==='loading'?' loading':'')+'">'+inner+'</button>';
+  }
+  if(S.photo==='now'){ tiles=''; for(let i=0;i<n;i++) tiles+='<button type="button" class="dpg-ph">'+I.cam+'</button>'; }
+  const ds='<div class="feel-scrim open"></div><div role="dialog" class="feel-sheet open tall ds dso" data-tall="true" style="--feel-sheet-kb:0px"><div class="feel-sheet-grab"></div><div class="feel-sheet-body"><div class="ds-wrap"><div class="ds-body"><div class="ds-lead"><div class="dpg-amt dpg-in"><span class="v" data-fit="t-7">2 700</span><span class="c">UZS</span></div><p class="ds-date">Lenovo Phone · 14 Dec 2026</p><p class="ds-date">Teddys</p></div><div class="ds-cells"><div class="ds-cell"><span class="ds-cell-l">Due</span><span class="ds-cell-v">28 Dec</span><span class="ds-cell-s">in 12 days</span></div><div class="ds-cell"><span class="ds-cell-l">Collected</span><span class="ds-cell-v">0</span><span class="ds-cell-s">of 2 700</span></div></div>'+
+   '<div class="ds-evidence"><div class="dpg-photos ds-photos">'+tiles+'</div></div>'+
+   '<button type="button" class="feel-press ds-hist"><span>History</span>'+I.go+'</button><button type="button" class="dd-pay ds-pay">Record payment</button><div class="ds-close"><div class="ds-quiet"><button type="button" class="ds-q">Write it off</button><button type="button" class="ds-q">Correct amount</button></div></div></div></div></div></div>';
+  const h=home(false);
+  return h.replace(/<\/div><\/div>$/,ds+'</div></div>');
+}
+const SIDE_BY_SIDE_MAX=9999999;
+function fitCard(){ document.querySelectorAll('.v-new .cc-grid').forEach(fitOne); }
+function fitOne(g){
+  const nums=[...g.querySelectorAll('.hm-book-num')]; if(!nums.length) return;
+  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize), MAX=1.6*rem;
+  const solo=g.children.length<2;
+  const big=nums.some(n=>+n.querySelector('.feel-roll').textContent.replace(/\D/g,'')>SIDE_BY_SIDE_MAX);
+  if(!solo&&big) g.setAttribute('data-rows',S.big); else g.removeAttribute('data-rows');
+  const groups=[...g.querySelectorAll('.hm-book-amts')];
+  nums.forEach(n=>{n.style.removeProperty('font-size');n.removeAttribute('data-fit')});g.style.setProperty('--hm-book-size','100px');
+  const w100=groups.map(a=>a.scrollWidth);
+  g.style.setProperty('--hm-book-size','1px');
+  const avail=groups.map(a=>a.closest('.hm-book-cell').getBoundingClientRect().width);
+  const size=Math.floor(Math.min(MAX,...w100.map((w,i)=>avail[i]/w*100*0.97)));
+  g.style.setProperty('--hm-book-size',size+'px');
+  groups.forEach(a=>{const f=a.parentElement.querySelector('.hm-book-fact'); if(f) f.style.minWidth=a.getBoundingClientRect().width+'px';});
+}
+
+/* The app's own BookGrid measure (HomeScreen.tsx, OH-45): one size for the card, the largest that fits every cell. */
+function fitOne(g){
+  g.querySelectorAll('.hm-book-num').forEach(n=>{n.style.removeProperty('font-size');n.removeAttribute('data-fit')});
+  const rows=[...g.querySelectorAll('.feel-roll')].some(r=>+r.textContent.replace(/\D/g,'')>9999999)&&g.children.length>1;
+  if(rows) g.setAttribute('data-rows',''); else g.removeAttribute('data-rows');
+  const blocks=[...g.querySelectorAll('.hm-book-cell')].map(c=>({c,a:c.querySelector('.hm-book-amts'),f:c.querySelector('.hm-book-fact')})).filter(b=>b.a);
+  blocks.forEach(b=>b.f&&b.f.style.removeProperty('min-width'));
+  let size=1.6;
+  for(const b of blocks){let r=1.6;for(;r>0.9;r-=0.02){g.style.setProperty('--hm-book-size',r+'rem');if(b.a.scrollWidth<=b.c.clientWidth*0.97)break;}size=Math.min(size,r);}
+  g.style.setProperty('--hm-book-size',size.toFixed(2)+'rem');
+  blocks.forEach(b=>{if(b.f&&b.a.scrollWidth>0)b.f.style.minWidth=b.a.scrollWidth+'px';});
+}
+S.screen='new'; S.lang='en';
+ROLES.shop.name='Teddys';
+function withRole(patch,f){const keep=Object.assign({},ROLES.shop);Object.assign(ROLES.shop,patch);const h=f();Object.keys(ROLES.shop).forEach(k=>delete ROLES.shop[k]);Object.assign(ROLES.shop,keep);return h;}
+function homeBiz(o){S.role='shop';return withRole(Object.assign({dot:2,blob:true},o||{}),()=>home(true));}
+function over(h,extra){return h.replace(/<\/div><\/div>$/,extra+'</div></div>');}
+/* The app's Sheet DOM (feel/Sheet.tsx): the scrim, the sheet, the grab, then the content. */
+function sheet(cls,inner){return '<div class="feel-sheet-layer" style="pointer-events:auto"><div class="feel-scrim open"></div><div role="dialog" class="feel-sheet open '+cls+'"><div class="feel-sheet-grab"></div>'+inner+'</div></div>';}
+function invite(){
+  return over(homeBiz(),sheet('wl-sheet','<span class="inv-mark" role="img" aria-label="Pulo"><svg viewBox="0 0 1298 609"><path fill="currentColor" d="'+MARK+'"/></svg></span><h3>Pulo on Telegram</h3><p class="inv-line">Join our channel to stay informed about everything new in Pulo.</p><button class="dd-pay inv-go" type="button">Join</button><div class="ssp-quiet"><button class="ds-q" type="button">Later</button></div>'));
+}
+function swRow(name,o){o=o||{};return '<button type="button" class="sw-row'+(o.on?' ac-book-on':'')+'"'+(o.on?' aria-current="true"':'')+'><span class="txt"><span class="nm">'+name+'</span></span><span class="sw-tail">'+(o.dot?'<span class="bdg">'+o.dot+'</span>':'')+(o.on?TICK:'')+'</span></button>';}
+function switchSheet(){
+  return over(homeBiz({blob:false}),sheet('sw-sheet','<h3>Your books</h3><div class="sw-stores">'+swRow('Personal',{dot:2})+swRow('Teddys',{on:true})+'</div><p class="ac-lab">Stores in Teddys</p><div class="sw-stores">'+swRow('All stores',{on:true})+swRow('Chilonzor')+'</div>'));
+}
+function homePersonal(){
+  S.role='shop';
+  return withRole({name:'Personal',dot:3,blob:false,qr:false,sup:false,scan:false,chips:null,solo:true,
+    cells:[{side:'out',amts:[['8 217 000','UZS','t-5','1.6rem']],fact:null}],
+    rows:[['SweetShop','out','8 217 000',27,0,false],['Lenovo Phone','in','56 700',0,0,false]]},()=>home(true));
+}
+/* Me, from MyAccountScreen.tsx (OH-5 LOCKED): the name with the round pencil, Your books, then ONE group of rows with no
+   section labels. New rows are plain press rows like Language: a title and the chevron, no icon, no sub-line. */
+function meRow(k,tail){return '<button type="button" class="ac-row"><span class="txt"><span class="k">'+k+'</span></span>'+(tail||'')+GOC+'</button>';}
+function meSw(k,on){return '<button type="button" class="ac-row ac-switch-row" role="switch" aria-checked="'+on+'"><span class="txt"><span class="k">'+k+'</span></span><span class="ac-switch"></span></button>';}
+function me(){
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:226px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span><button type="button" class="hm-tab"><span class="puck">'+I.home+'</span><span class="lb">Home</span></button><button type="button" class="hm-tab" data-seat="create"><span class="puck">'+I.plus+'</span><span class="lb">Record</span></button><button type="button" class="hm-tab"><span class="puck">'+I.bell+'</span><span class="cnt">3</span><span class="lb">Updates</span></button><button type="button" class="hm-tab" aria-current="page"><span class="puck">'+I.me+'</span><span class="lb">Me</span></button></nav>';
+  return '<div class="pulo-app"><div class="ac-screen ac-docked"><header class="ac-appbar"><h1 class="ac-title">Me</h1></header><div class="ac-body">'+
+   '<div class="ac-me ac-me-p"><span class="txt"><span class="nm">Dilshod</span><span class="ph">+998 99 000 12 34</span></span><button class="ac-pen" type="button" aria-label="Rename">'+PENCIL+'</button></div>'+
+   '<p class="ac-lab">Your books</p><div class="ac-rows" role="list">'+
+     '<button type="button" class="ac-row"><span class="ac-mark ac-glyph">'+PERSONF+'</span><span class="txt"><span class="k">Personal</span><span class="d">Your own debts</span></span><span class="bdg">2</span>'+GOC+'</button>'+
+     '<button type="button" class="ac-row ac-book-on" aria-current="true"><span class="ac-mark">T</span><span class="txt"><span class="k">Teddys</span><span class="d">Business · open</span></span>'+GOC+'</button>'+
+     '<button type="button" class="ac-row"><span class="ac-plus">'+PLUS+'</span><span class="txt"><span class="k">Add a business book</span></span>'+GOC+'</button></div>'+
+   '<div class="ac-rows ac-group">'+meRow('Language','<span class="ac-val">English</span>')+meSw('Dark mode',false)+meSw('Vibration',true)+meRow('Pulo channel')+meRow('Questions')+meRow('Message the Pulo team')+meRow('Terms of use')+'</div>'+
+   '</div>'+dock+'</div></div>';
+}
+function steps(){return [
+ ['1','Home: the badge and the channel button','<b>The badge “2”</b> after “Teddys ▾”: two things in your personal page need you or are unread. It is the dock’s own badge. <b>The channel button</b>: 42px, Telegram blue, a white bolt that glints now and then. It appears only after the first debt is recorded or received, never on a first open or a shop scan.',homeBiz()],
+ ['2','Tap it: the invite','An ordinary Pulo sheet: a small plain logo, the title at the size of every short sheet (Language, the stores sheet), one line, <b>Join</b> (no icon) and a quiet <b>Later</b>. Join opens the channel in Telegram and the button never shows again. Later removes the button; “Pulo channel” stays on Me (5).',invite()],
+ ['3','Tap “Teddys ▾”: your books, then the stores','The stores sheet you already have, used only as a selector: plain names, no letter tiles, no black. The one you are in has the light plate and the tick. <b>Personal</b> is always first, with its badge when something waits there.',switchSheet()],
+ ['4','Your personal page','The same Home, for your own debts as a customer. The badge after “Personal ▾” counts what waits in Teddys (3).',homePersonal()],
+ ['5','Me: as locked (OH-5), with three plain rows','<b>Round 5:</b> measured against the locked picture of Me (26 Nov): every row 56px, the book rows 64px with a 34px tile and the name at the larger size, titles in the normal weight. Personal’s line is “Your own debts”, so both book rows are the same height. Your books as today, with the badge on Personal. Then the one group of rows, no section labels, no icons: Language, Dark mode, Vibration, then <b>Pulo channel</b>, <b>Questions</b> (your FAQ answers, when you give them) and <b>Message the Pulo team</b> (built; shows once the support username is set), then Terms of use. The picture is taller than a phone so the whole page shows.',me()]
+];}
+function render(){
+  document.documentElement.dataset.theme=S.theme;
+  document.getElementById('flow').innerHTML=steps().filter(s=>typeof ONLY==='undefined'||ONLY.includes(s[0])).map(s=>'<div class="step-h"><h2><span class="n">'+s[0]+'</span>'+s[1]+' <span class="k nw">NEW</span></h2><p>'+s[2]+'</p></div><div class="stage"'+(s[0]==='5'?' style="height:900px"':'')+'>'+s[3]+'</div>').join('');
+  fitCard(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(fitCard);
+}
+kitBar(S,render); render();
+</script>
+</body>
+</html>

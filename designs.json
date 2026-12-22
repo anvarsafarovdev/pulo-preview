@@ -2,10 +2,17 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "me-r5.html",
+   "rev": "r5",
+   "stamp": "22 Dec 2026",
+   "title": "Me (r5): measured against the locked Me (OH-5)",
+   "what": "Rows 56px, book rows 64px with a 34px tile and the name at the larger size, titles in the normal weight; Personal and Teddys the same height. Every Preview page now draws at a 360 phone's root size (16.56px), so sizes match the phone."
+  },
+  {
    "file": "customer-request-built.html",
    "rev": "as built",
    "stamp": "22 Dec 2026",
-   "title": "OH-47 as built (WRAP-21): the waiting request on the shop page, and the one-file fix it needs",
+   "title": "OH-47b CONFIRMED · OH-47 as built (WRAP-21): the waiting request on the shop page, and the one-file fix it needs",
    "what": "Your phone today (no card: its server is older than the code); what the committed code draws (broken by a class-name clash); with PATCH-006: the yellow card while waiting and after a decline."
   },
   {
