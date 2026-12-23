@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "one-shop-customer-r1.html",
+   "rev": "r1",
+   "stamp": "23 Dec 2026",
+   "title": "One shop, one book: the customer's screens, TODAY next to NEW",
+   "what": "Six pairs: Home (one row per shop, by its own name), the shop page, Pay (never more than is owed at this shop), the debt sheet (the shop line goes), the QR scan, Updates. Each shop's name is its owner's; a one-shop business is unchanged."
+  },
+  {
    "file": "one-shop-choices-r1.html",
    "rev": "r1",
    "stamp": "23 Dec 2026",

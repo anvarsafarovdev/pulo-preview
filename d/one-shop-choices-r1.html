@@ -81,13 +81,13 @@ function sheet(cls,inner){return '<div class="feel-sheet-layer"><div class="feel
 
 /* ── the customer's shop page, Payments side ── */
 function shopPay(shop,owe,due,rows){
-  return '<div class="pulo-app"><div class="rv-screen"><div class="rv-scroll"><h1 class="cs-title">Bakery ('+shop+')</h1>'+
+  return '<div class="pulo-app"><div class="rv-screen"><div class="rv-scroll"><h1 class="cs-title">'+(shop==='Chilonzor'?'Bakery':'Bakery '+shop)+'</h1>'+
    '<section class="rv-hero cs-tot"><p class="rv-k">You owe</p><p class="rv-amt">'+owe+' <span class="rv-cur">UZS</span></p><div class="cs-foot"><span class="cs-due">'+due+'</span></div></section>'+
    '<div class="cc-seg" role="group"><button type="button" aria-pressed="false">Debts</button><button type="button" aria-pressed="true">Payments</button></div>'+
    '<div class="cs-list">'+rows.map(r=>'<button class="cs-card cs-tap" type="button"><span class="cs-card-body"><p class="cs-amt g">'+r[0]+'<span class="cur">UZS</span></p><p class="cs-r2">'+r[1]+'</p></span><span class="cs-chev">'+CH+'</span></button>').join('')+'</div></div></div></div>';
 }
 function partSheet(){
-  return sheet('cps-sheet','<div class="cps" data-state="CONFIRMED"><p class="cps-title">You paid</p><p class="cps-amt">800 000<span class="cur">UZS</span></p><p class="cps-when">12 Dec 2026</p><p class="cps-part">Part of a <b>1 200 000 UZS</b> payment. The other <b>400 000 UZS</b> went to Bakery (Yunusobod).</p><p class="cps-state cps-ok">'+TICK+'<span>Confirmed · 12 Dec</span></p></div>');
+  return sheet('cps-sheet','<div class="cps" data-state="CONFIRMED"><p class="cps-title">You paid</p><p class="cps-amt">800 000<span class="cur">UZS</span></p><p class="cps-when">12 Dec 2026</p><p class="cps-part">Part of a <b>1 200 000 UZS</b> payment. The other <b>400 000 UZS</b> went to Bakery Yunusobod.</p><p class="cps-state cps-ok">'+TICK+'<span>Confirmed · 12 Dec</span></p></div>');
 }
 const PART='12 Dec · part of a 1 200 000 payment';
 
@@ -123,7 +123,7 @@ function steps(){return [
  ['1c','(a) Tap it: the payment, honestly','The sheet says the part paid here, and where the rest went. Nothing is hidden and nothing is counted twice.','nw',shopPay('Chilonzor','800 000','22 days overdue',[['800 000',PART],['150 000','2 Dec'],['60 000','18 Nov']])+partSheet()],
  ['1d','(b) The whole payment on both lists','“1 200 000” appears on Chilonzor’s list <i>and</i> on Yunusobod’s. Read together, the two shops show 2 400 000 paid for a 1 200 000 payment: the books are mixed, which is what your rule forbids.','bug',shopPay('Chilonzor','800 000','22 days overdue',[['1 200 000','12 Dec'],['150 000','2 Dec'],['60 000','18 Nov']])],
  ['2','“Shop” or “store”: one word for every screen','Your ruling says <b>shop</b> (one place) and <b>business</b> (all of them). The app’s English says “store” (“Stores in Bakery”, “All stores”). In Uzbek and Russian the app <b>already</b> says shop: “Barça dökonlar”, “Барча дўконлар”, “Все магазины” (dökon / магазин = shop). Only the English word changes. <b>Recommended: “shop”.</b>','h'],
- ['2a','“Shop”','Matches your ruling, the Uzbek and Russian screens, the “Shop QR” button and “Bakery (Chilonzor)” in messages.','nw',books('shop')],
+ ['2a','“Shop”','Matches your ruling, the Uzbek and Russian screens and the “Shop QR” button.','nw',books('shop')],
  ['2b','“Store”','As the English app says today.','ex',books('store')],
  ['3','The owner’s “+ Payment” when a person owes at several shops','Madina owes at three shops. The person page groups her debts by shop (this is the first sketch of A1; the full page comes in Part A). Where does the owner start a payment?','h'],
  ['3a','(a) A “+ Payment” in each shop’s group, none at the bottom','Every group carries its own button; the bottom bar keeps only “+ Debt”. Three groups means three extra buttons on the page, and the locked page’s bottom bar changes.','ex',person({groupPay:true})],
