@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "plan-ended-shops-r1.html",
+   "rev": "r1",
+   "stamp": "23 Dec 2026",
+   "title": "When a paid plan ends: which shops take new debts, (OLD) and (NEW)",
+   "what": "The choice after the plan ends (Free: 1 shop, Starter: up to 3), Record in a shop that takes no new debts, a customer's request there, where to change it later, and the Plan page's line."
+  },
+  {
    "file": "one-shop-owner-locked-r2.html",
    "rev": "locked",
    "stamp": "23 Dec 2026",
