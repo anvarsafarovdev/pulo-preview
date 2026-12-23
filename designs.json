@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "one-shop-owner-r2.html",
+   "rev": "r2",
+   "stamp": "23 Dec 2026",
+   "title": "The owner always works inside one shop: the screens that change, (OLD) and (NEW)",
+   "what": "A person's page inside one shop and in All shops, + Payment from All shops, Record from All shops, and an old payment that covered two shops. Replaces points 3 and 4 of OH-55."
+  },
+  {
    "file": "one-shop-owner-locked.html",
    "rev": "locked",
    "stamp": "23 Dec 2026",
