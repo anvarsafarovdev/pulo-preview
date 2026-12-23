@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>One shop, one book: the owner's screens (OH-55 LOCKED)</title>
+<title>One shop, one book: the owner's screens (OH-56 LOCKED)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -22,6 +22,7 @@
 .pair .lbl{position:absolute;left:0;right:0;top:0;height:40px;display:grid;place-items:center;font:800 17px -apple-system,system-ui,sans-serif;letter-spacing:.04em;z-index:60}
 .lbl.old{background:#8a8a8a;color:#fff}.lbl.new{background:#1f7a3f;color:#fff}
 .pair .scr{position:absolute;left:0;right:0;top:40px;bottom:0;overflow:hidden;transform:translateZ(0);background:var(--ground)}
+.lbl small{font-size:12px;font-weight:600;letter-spacing:0}
 .step-h{max-width:740px!important}
 .intro{max-width:740px!important}
 /* PATCH-006, as confirmed in OH-47b: the request card's chevron does not take the request page's black button rule. */
@@ -30,7 +31,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><span class="status lock">LOCKED · OH-55 · 23 Dec</span> <b>One shop, one book: the owner’s six screens.</b> Only the approved version is shown. Anvar, 23 Dec: “ok, approved and locked to all your screens here.” For owners with two or more shops. Madina owes 800 000 at Bakery and 400 000 at Non Uyi.</div>
+<div class="intro"><span class="status lock">LOCKED · OH-56 · 23 Dec</span> <b>The owner always works inside one shop.</b> Only the approved version is shown; it replaces OH-55. Anvar, 23 Dec: “ok, approved and lock all the attached”. For owners with two or more shops. Madina owes 800 000 at Bakery and 400 000 at Non Uyi.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -227,28 +228,65 @@ function upd(o){
   return page+sheet('ap-sheet','<div class="feel-sheet-body"><div class="ap-pay-head"><p class="ap-pay-who">Madina paid</p><p class="ap-pay-amt"><span class="v">300 000</span><span class="c">UZS</span></p><p class="ap-pay-date">23 Dec</p>'+(o.shop?'<p class="ap-pay-date">'+o.shop+'</p>':'')+'</div><div class="ds-cells ap-pay-cells" data-count="2">'+cell('They owe now',o.now)+cell('After you confirm',o.after,' ap-pay-after')+'</div><div class="ap-go"><button type="button" class="ap-commit">Confirm</button><button type="button" class="ap-cancel">Not now</button></div></div>');
 }
 const RALL=[['Madina','in','1 200 000',22,0,false],['Bekzod','in','250 000',0,0,false],['Gulnora','in','150 000',0,0,false]], RNON=[['Madina','in','400 000',0,0,false],['Gulnora','in','150 000',0,0,false]];
+
+/* ── the person page inside one shop, and in All shops ── */
+const page2=(lab,fig,of,label,list)=>'<div class="pulo-app"><div class="pp-screen redrawn"><header class="pp-head" data-folded="false"><div class="pp-namerow" data-invite="no"><p class="pp-name cf">Madina</p></div><p class="pp-sub"><span class="pp-num" data-edit="no">+998 99 000 31 20</span></p></header><div class="pp-pane"><section class="pp-card" data-folded="false"><div class="pp-c-top"><p class="pp-c-lab">They owe me'+(lab?' · '+lab:'')+'</p></div><div class="pp-amt in"><span class="v cf">'+fig+'</span><span class="c">UZS</span></div>'+(of?'<p class="pp-of">'+of+'</p>':'')+'</section><div class="pp-lab"><span>'+label+'</span></div><div class="pp-list" data-folded="false">'+list+'</div></div><div class="pp-acts"><button type="button" class="pp-pay">+ Payment</button><button type="button" class="pp-new">+ Debt</button></div></div></div>';
+const inBakery=()=>page2('Bakery','800 000','Also owes at Non Uyi','Debts',B.map(debt).join(''));
+const PCH='<svg class="pp-d-go" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const shopRow=(n,a,l,late)=>'<button type="button" class="pp-debt"><span class="pp-d-title" style="margin:0 0 2px">'+n+'</span><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">'+a+'</span> <span class="c">UZS</span></span></span>'+(late?'<span class="pp-d-meta"><span class="pp-state hot">'+WARN+l+'</span></span>':'<span class="pp-d-date">'+l+'</span>')+PCH+'</button>';
+const inAll=()=>page2('All shops','1 200 000','','Shops',shopRow('Bakery','800 000','Overdue · 22 days',1)+shopRow('Non Uyi','400 000','Due 1 Jan'));
+function pickPay(){
+  const r=(n,a)=>'<button type="button" class="wp-row"><span class="wp-label">'+n+'</span><span class="wp-amt in"><span class="v">'+a+'</span> <span class="c">UZS</span></span><svg class="wp-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button>';
+  return inAll()+sheet('dd-sheet dsm','<div class="feel-sheet-body"><h3 class="rps-title wp-title">Which shop is this payment for?</h3><div class="wp-menu">'+r('Bakery','800 000')+r('Non Uyi','400 000')+'</div></div>');
+}
+function payOn(base,ref,owe,head,body){
+  const inner='<div class="rps"><div class="rps-scroll"><h2 class="rps-title">Payment from Madina</h2><div class="rps-bal"><span>'+ref+' · UZS</span><b class="rps-in">'+owe+'</b></div><div class="rps-field rps-in"><span class="feel-rise"><input class="feel-rise-input" type="text" inputmode="numeric" value="" readonly placeholder="0"><span class="feel-rise-ov"></span></span><p class="cur">UZS</p></div></div><div class="rps-foot"><div class="rps-after" data-tone="idle"><span><b>'+head+'</b>'+body+'</span></div><button type="button" class="rps-confirm" aria-disabled="true">Confirm payment</button></div></div>';
+  return base+sheet('tall rise-kb rps-sheet pay-sheet',inner,'--sheet-kb:290px')+kp();
+}
+/* ── Record from the bottom bar, in All shops ── */
+const DDN='<svg class="i" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg>';
+function recordOld(){
+  return '<div class="pulo-app" style="bottom:290px;height:auto!important"><div class="rd-screen rd-own-foot"><div class="rd-body" style="overflow:hidden"><div class="rd-top"><h1 class="rd-title">Record a debt</h1><button type="button" class="rd-plan press">PRO</button></div>'+
+  '<div class="rd-amt rd-sec"><span class="feel-rise"><input class="feel-rise-input cf" type="text" placeholder="0" readonly><span class="feel-rise-ov"></span></span><button type="button" class="rd-cur press"><span>UZS</span>'+DDN+'</button></div>'+
+  '<div class="rd-who rd-sec dim"><span class="pfx">+998</span><input type="text" placeholder="90 123 45 67" readonly></div><div class="rd-store"><span style="flex:1">Choose a store</span>'+DDN+'</div><div class="rd-card rd-sec dim"><div class="rd-due"><b>When is it due?</b></div><div class="rd-wheel" data-unset=""><div class="rd-track" style="overflow:hidden"><div style="flex:0 0 calc(50% - 26px)"></div>'+[0,1,2,3,4,5].map(n=>'<div class="rd-item">'+n+'</div>').join('')+'</div></div></div></div>'+
+  '<div class="rd-foot"><p class="rd-why"></p><button type="button" class="rd-save" aria-disabled="true">Next</button></div></div></div>'+kp();
+}
+function recordNew(){
+  const r=n=>'<button type="button" class="sw-row"><span class="txt"><span class="nm">'+n+'</span></span></button>';
+  return ownHome({name:'All shops',qr:false,total:'1 600 000',fact:'od1',rows:RALL})+sheet('sw-sheet sw-books','<div class="feel-sheet-body"><h3>Which shop is this debt for?</h3><div class="sw-stores">'+r('Bakery')+r('Non Uyi')+'</div></div>');
+}
+/* ── the customer's Payments list ── */
+function pays(shop,owe,rows){
+  return '<div class="pulo-app"><div class="rv-screen"><div class="rv-scroll"><h1 class="cs-title">'+shop+'</h1><section class="rv-hero cs-tot"><p class="rv-k">You owe</p><p class="rv-amt">'+owe+' <span class="rv-cur">UZS</span></p></section><div class="cc-seg" role="group"><button type="button" aria-pressed="false">Debts</button><button type="button" aria-pressed="true">Payments</button></div><div class="cs-list">'+rows.map(r=>'<button class="cs-card cs-tap" type="button"><span class="cs-card-body"><p class="cs-amt g">'+r[0]+'<span class="cur">UZS</span></p><p class="cs-r2">'+r[1]+'</p></span><span class="cs-chev">'+CH+'</span></button>').join('')+'</div></div></div></div>';
+}
+const PART='2 Dec · part of a 500 000 payment';
+function overPay(){
+  const v='900 000';
+  const inner='<div class="rps"><div class="rps-scroll"><h2 class="rps-title">Payment from Madina</h2><div class="rps-bal"><span>Bakery · UZS</span><b class="rps-in">800 000</b></div><div class="rps-field rps-in"><span class="feel-rise"><input class="feel-rise-input" type="text" inputmode="numeric" value="'+v+'" readonly><span class="feel-rise-ov">'+[...v].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')+'</span></span><p class="cur">UZS</p></div></div><div class="rps-foot"><div class="rps-after" data-tone="err"><span><b>That’s more than they owe at Bakery.</b></span></div><button type="button" class="rps-confirm" aria-disabled="true">Confirm payment</button></div></div>';
+  return inBakery()+sheet('tall rise-kb rps-sheet pay-sheet',inner,'--sheet-kb:290px')+kp();
+}
 function pairs(){return [
- ['1','Home, when he has picked one shop','He picked Non Uyi. The title, the total and the people are Non Uyi’s only.',
-  ownHome({name:'Non Uyi',qr:true,total:'1 600 000',fact:'od1',rows:RALL}),ownHome({name:'Non Uyi',qr:true,total:'550 000',fact:null,rows:RNON}),780],
- ['2','Home, all shops together','His combined view. The title says “All shops”, never the business’s name.',
-  ownHome({name:'Bakery',qr:false,total:'1 600 000',fact:'od1',rows:RALL}),ownHome({name:'All shops',qr:false,total:'1 600 000',fact:'od1',rows:RALL}),780],
- ['3','A person’s page: debts under each shop','Madina is still one person with one total. Her debts sit under the shop they belong to, with that shop’s sum. If he has picked one shop, he sees only that shop’s debts.',
-  person(false),person(true),780],
- ['4','He taps “+ Payment”: which shop?','It asks for the shop first, and only when she owes at two or more of his shops and he is looking at all of them.',
-  ownPay({grouped:false,ref:'They owe me',owe:'1 200 000',head:'Enter the amount you received.',body:'Oldest debts are paid first.',off:true}),whichShop(),780],
- ['5','The payment: never more than she owes at that shop','He picked Bakery and types 900 000. It is refused, because she owes Bakery 800 000.',
-  ownPay({grouped:false,ref:'They owe me',owe:'1 200 000',typed:'900 000',head:'Then they owe 300 000 UZS.',body:'Oldest debts are paid first.'}),ownPay({grouped:true,ref:'Bakery',owe:'800 000',typed:'900 000',head:'That’s more than they owe at Bakery.',err:true,off:true}),780],
- ['6','He confirms a payment she sent: it says which shop','She paid 300 000 to Bakery. The card and the sheet say Bakery, and the sums are Bakery’s only. He never has to choose.',
-  upd({now:'1 200 000',after:'900 000',leaves:LEAVES('900 000')}),upd({shop:'Bakery',now:'800 000',after:'500 000',leaves:LEAVES('500 000')}),780]
+ ['1','Home, one shop picked','The title, the total and the people are Non Uyi’s only.',ownHome({name:'Non Uyi',qr:true,total:'550 000',fact:null,rows:RNON}),780],
+ ['2','Home, All shops','The combined view: every person once, with the total from all shops. The title says “All shops”.',ownHome({name:'All shops',qr:false,total:'1 600 000',fact:'od1',rows:RALL}),780],
+ ['3','A person’s page, inside one shop','Only this shop’s debts. The card names the shop. “Also owes at Non Uyi” is information only: no amount, no button.',inBakery(),780],
+ ['4','A person’s page, in All shops','The total and one row per shop, not the debts. A tap on a shop switches to it and opens her page there (screen 3).',inAll(),780],
+ ['5','“+ Payment” in All shops: which shop','One row per shop where she owes, with the sum. “+ Debt” opens the same kind of sheet with all open shops.',pickPay(),780],
+ ['6','He lands on her page in that shop, with the payment open','Never on Home. “+ Debt” lands the same way, with Record a debt open for her.',payOn(inBakery(),'Bakery','800 000','Enter the amount you received.','Oldest debts are paid first.'),780],
+ ['7','The payment: never more than she owes at that shop','900 000 is refused while he types, because she owes Bakery 800 000.',overPay(),780],
+ ['8','“Record” at the bottom, in All shops','He picks the shop first; the form then opens in that shop, without a shop field.',recordNew(),780],
+ ['9','Confirming a customer’s payment','The card and the sheet name the shop, and the sums are that shop’s. He confirms without switching.',upd({shop:'Bakery',now:'800 000',after:'500 000',leaves:LEAVES('500 000')}),780],
+ ['10','The customer: an old payment that covered two shops, on Bakery’s page','Each shop’s page shows only the part that shop received, with the note.',pays('Bakery','800 000',[['300 000',PART],['150 000','18 Nov']]),620],
+ ['11','The same old payment, on Non Uyi’s page','The other part.',pays('Non Uyi','400 000',[['200 000',PART]]),620]
 ];}
+
+
 function fitPairs(){
-  const w=Math.min(1,(document.documentElement.clientWidth-16)/740);
-  document.querySelectorAll('.pair').forEach(p=>{p.style.transform=w<1?'scale('+w+')':'none';p.style.marginLeft=w<1?'8px':'auto';p.style.marginBottom=w<1?(-(1-w)*p.offsetHeight)+'px':'0';});
+  document.querySelectorAll('.pair').forEach(p=>{const W=p.children.length*380-20,w=Math.min(1,(document.documentElement.clientWidth-16)/W);p.style.width=W+'px';p.style.transform=w<1?'scale('+w+')':'none';p.style.marginLeft=w<1?'8px':'auto';p.style.marginBottom=w<1?(-(1-w)*p.offsetHeight)+'px':'0';});
 }
 function render(){
   document.documentElement.dataset.theme=S.theme;
-  const scr=(k,h,x)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'">('+k.toUpperCase()+')</div><div class="scr">'+x+'</div></div>';
-  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="stage" style="height:'+p[5]+'px">'+p[4]+'</div>').join('');
+  const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
+  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="stage" style="height:'+p[4]+'px">'+p[3]+'</div>').join('');
   fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
 }
 window.addEventListener('resize',fitPairs);
