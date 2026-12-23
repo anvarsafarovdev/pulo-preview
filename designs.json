@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "one-shop-choices-r1.html",
+   "rev": "r1",
+   "stamp": "23 Dec 2026",
+   "title": "One shop, one book: three choices before anything is built",
+   "what": "1) Old payments that covered two shops: show only each shop's part (recommended) or the whole payment on both. 2) The word: shop (recommended) or store. 3) The owner's + Payment when a person owes at several shops: a button per shop, or keep the bottom one and ask which shop (recommended)."
+  },
+  {
    "file": "locked-2026-12-22.html",
    "rev": "index",
    "stamp": "22 Dec 2026",
