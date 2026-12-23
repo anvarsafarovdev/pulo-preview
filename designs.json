@@ -2,6 +2,20 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "one-shop-customer-home-r3.html",
+   "rev": "r3",
+   "stamp": "23 Dec 2026",
+   "title": "The customer's Home: “My QR” as a round button before Mode, (OLD) and (NEW)",
+   "what": "The long QR button is deleted; My QR and Mode are two round buttons. Each shop on its own row."
+  },
+  {
+   "file": "one-shop-customer-locked.html",
+   "rev": "locked",
+   "stamp": "23 Dec 2026",
+   "title": "OH-53 LOCKED · The customer's shop page, Pay and one debt",
+   "what": "Locked 23 Dec: “Ok as it is.” Approved version only."
+  },
+  {
    "file": "one-shop-customer-r2.html",
    "rev": "r2",
    "stamp": "23 Dec 2026",
