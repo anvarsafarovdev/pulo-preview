@@ -2,11 +2,11 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "one-shop-customer-r1.html",
-   "rev": "r1",
+   "file": "one-shop-customer-r2.html",
+   "rev": "r2",
    "stamp": "23 Dec 2026",
-   "title": "One shop, one book: the customer's screens, TODAY next to NEW",
-   "what": "Six pairs: Home (one row per shop, by its own name), the shop page, Pay (never more than is owed at this shop), the debt sheet (the shop line goes), the QR scan, Updates. Each shop's name is its owner's; a one-shop business is unchanged."
+   "title": "One shop, one book: the customer's four screens that change, (OLD) and (NEW)",
+   "what": "Home, the shop page, Pay, one debt. The label is inside every screen; OLD is drawn from the real customer Home (OH-4, OH-39, OH-45). Replaces r1."
   },
   {
    "file": "one-shop-choices-r1.html",
