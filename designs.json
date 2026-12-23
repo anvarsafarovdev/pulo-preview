@@ -2,11 +2,11 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "add-a-shop-r1.html",
-   "rev": "r1",
+   "file": "add-a-shop-locked.html",
+   "rev": "locked",
    "stamp": "24 Dec 2026",
-   "title": "+ Add a shop, (OLD) and (NEW)",
-   "what": "The app has no button to add a second shop. On the Business page with one shop, on the Shops page with two or more; the sheet; the plan sheet when the plan is full."
+   "title": "OH-58 LOCKED · + Add a shop",
+   "what": "Locked 24 Dec: “approved and locked”. Approved version only."
   },
   {
    "file": "plan-ended-shops-locked.html",
@@ -14,13 +14,6 @@
    "stamp": "24 Dec 2026",
    "title": "OH-57 LOCKED · When a plan ends, the Shops menu, the Stars on the Plan button",
    "what": "Locked 24 Dec: “all attached are approved”. Approved version only."
-  },
-  {
-   "file": "plan-ended-shops-r2.html",
-   "rev": "r2",
-   "stamp": "24 Dec 2026",
-   "title": "When a paid plan ends, the Shops menu and the Stars on the Plan button, (OLD) and (NEW)",
-   "what": "Anvar's comments of 24 Dec: clearer words about payments, Approve opens a plan sheet, all shops in one menu, where the new-debts sheet comes from, Stars on the button. Replaces r1."
   },
   {
    "file": "one-shop-owner-locked-r2.html",

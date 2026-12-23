@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Add a shop (r1)</title>
+<title>Add a shop (OH-58 LOCKED)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -31,7 +31,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><b>“+ Add a shop”.</b> The app tells the owner to add a shop with Starter, but has no button for it. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><span class="status lock">LOCKED · OH-58 · 24 Dec</span> <b>“+ Add a shop”.</b> Only the approved version is shown. Anvar, 24 Dec: “approved and locked”.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -314,9 +314,10 @@ function addSheet(){
 }
 function addLimit(){return bizOne(true).replace('<span>Starter</span>','<span>Free</span>').replace('1 of 3','1 of 1')+sheet('','<div class="feel-sheet-body"><div class="up-hero"><span class="ic">'+STAR+'</span><h3 class="rd-h3-flush">Get Starter to add a shop</h3></div><p class="sub">Free has 1 shop. Starter has up to 3, Pro up to 5.</p><div class="dd-go"><button type="button" class="rr-go">See plans</button><button type="button" class="dd-cancel">Not now</button></div></div>');}
 function pairs(){return [
- ['1','He has one shop: the button is on his Business page','Today there is no way to add a second shop. The button is the same as on the Assistants page.',bizOne(false),[['',bizOne(true)]],780],
- ['2','He has two or more: the button is on the Shops page','Under the list.',null,[['',shopsAdd()]],620],
- ['3','He taps it','The name is needed, the address is not. A name he already uses for another shop is refused: “You already have a shop called Bakery.”',null,[['his plan allows it',addSheet()],['his plan is full',addLimit()]],780]
+ ['1','One shop: the button is on the Business page','',bizOne(true),780],
+ ['2','Two or more shops: the button is on the Shops page','Under the list.',shopsAdd(),620],
+ ['3','He taps it, and his plan allows it','The name is needed, the address is not.',addSheet(),780],
+ ['4','He taps it, and his plan is full','',addLimit(),780]
 ];}
 
 
@@ -328,7 +329,7 @@ function fitPairs(){
 function render(){
   document.documentElement.dataset.theme=S.theme;
   const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
-  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="pair">'+(p[3]===null?'':scr('old',p[5],p[3]))+p[4].map(n=>scr('new',p[5],n[1],n[0])).join('')+'</div>').join('');
+  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="stage" style="height:'+p[4]+'px">'+p[3]+'</div>').join('');
   fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
 }
 window.addEventListener('resize',fitPairs);
