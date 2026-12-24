@@ -2,13 +2,6 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "supplier-shop-page-r2.html",
-   "rev": "r2",
-   "stamp": "24 Dec 2026",
-   "title": "Minimarket's page with one shop open: the card's spacing, corrected",
-   "what": "One page only. The three lines in the card sit together again."
-  },
-  {
    "file": "supplier-shops-locked.html",
    "rev": "locked",
    "stamp": "24 Dec 2026",
