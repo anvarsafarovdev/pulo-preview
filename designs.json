@@ -2,11 +2,18 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "scratch-book-1-r1.html",
+   "file": "scratch-book-2-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Job 12, step 1: the scratch book's notes, (OLD) and (NEW)",
-   "what": "The list, deleting with Undo, Edit debt, Mark as paid, empty. OLD is OH-6."
+   "title": "Job 12, step 2: sending a note to the person, (OLD) and (NEW)",
+   "what": "The sheet, waiting, what the other person sees, accepted, declined or no answer."
+  },
+  {
+   "file": "scratch-book-notes-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-67 LOCKED: the scratch book's notes",
+   "what": "Five points, only the approved versions."
   },
   {
    "file": "pulo-offline-locked.html",

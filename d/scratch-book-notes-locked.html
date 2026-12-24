@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>The scratch book, step 1 (r1)</title>
+<title>OH-67 LOCKED: the scratch book’s notes</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -46,10 +46,11 @@
 .sk6-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border-radius:var(--r-1);padding:0 var(--s4);min-height:48px;margin-bottom:var(--s3);font-size:var(--t-2);color:var(--text-1)}.sk6-bar button{border:0;background:none;color:var(--text-1);font:inherit;font-weight:700;min-height:48px;padding:0}
 .sk6-ed .rd-amt input,.sk6-ed .rd-amt .feel-rise-ov{color:var(--text-1)!important}
 .sk6-only{margin:var(--s3) 0 0;text-align:center;font-size:var(--t-2);color:var(--text-3)}.sk6-e{margin:200px auto 0;max-width:250px;text-align:center;font-size:var(--t-2);color:var(--text-3);line-height:1.5}
+
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 12, step 1: the scratch book’s notes. OLD on the left, NEW on the right.</b> OLD is your locked drawing of 26 Nov; none of it is built yet. Sending a note to a person is step 2. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><span class="status lock">LOCKED · OH-67 · 24 Dec</span> <b>The scratch book’s notes.</b> Only the approved version is shown. Anvar, 24 Dec: “approved and locked” on each of the five points. No limit on notes; no due date on a note.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -441,7 +442,7 @@ function sb6(o){
 }
 const edit6=()=>'<div class="pulo-app"><div class="rd-screen sk6-ed"><div class="rd-body"><div class="rd-top"><h1 class="rd-title">Edit debt</h1></div><div class="rd-amt"><span class="feel-rise"><input class="feel-rise-input" type="text" value="50 000" readonly data-fit="t-7"><span class="feel-rise-ov">'+[...'50 000'].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')+'</span></span><span class="rd-cur"><span>UZS</span>'+DDN+'</span></div><div class="rd-phone"><input value="Akmal Qobilov" readonly></div><div class="rd-phone"><span class="pre">+998</span><input placeholder="90 123 45 67" readonly></div><p class="sk6-only">Only you see this note.</p></div><div class="sk6-foot"><button type="button" class="dd-pay">Save</button><button type="button" class="asx-out" style="margin-top:var(--s3)">Mark as paid</button></div></div></div>';
 function pairs(){return [
- ['1','The scratch book','Your drawing of 26 Nov. Two small updates: the line is now “Only you see this”, because this book is called “Personal”; and the switch looks like the one on the Plan page.',
+ ['1','The scratch book','OH-6 with “Only you see this” and the Plan page’s switch.',
   sb6({old:1,rows:AK+SH+BO}),[['',sb6({rows:AK+SH+BO})]],780],
  ['2','He taps ✕','The note is gone at once. “Undo” stays for 5 seconds, so a wrong tap costs nothing.',
   null,[['',sb6({rows:SH+BO,tot:[['200 000','UZS'],['3 500','USD']],bar:'Akmal Qobilov deleted'})]],780],
@@ -463,7 +464,7 @@ function fitPairs(){
 function render(){
   document.documentElement.dataset.theme=S.theme;
   const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
-  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="pair">'+(p[3]===null?'':scr('old',p[5],p[3]))+p[4].map(n=>scr('new',p[5],n[1],n[0])).join('')+'</div>').join('');
+  document.getElementById('flow').innerHTML=pairs().map(p=>p[4].map((v,x)=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="stage" style="height:'+p[5]+'px">'+v[1]+'</div>').join('')).join('');
   fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
 }
 window.addEventListener('resize',fitPairs);
