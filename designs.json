@@ -2,11 +2,18 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "supplier-shops-r1.html",
-   "rev": "r1",
+   "file": "supplier-shop-page-r2.html",
+   "rev": "r2",
    "stamp": "24 Dec 2026",
-   "title": "Shop to shop: the owner's screens when he is the supplier, (OLD) and (NEW)",
-   "what": "Home, the buyer's page in one shop and in All shops, + Bill, Send a bill, one bill, On Pulo, confirming a payment, and the one-time question for old bills. Redraws OH-21, OH-25 A, OH-37 and OH-41 for shop to shop."
+   "title": "Minimarket's page with one shop open: the card's spacing, corrected",
+   "what": "One page only. The three lines in the card sit together again."
+  },
+  {
+   "file": "supplier-shops-locked.html",
+   "rev": "locked",
+   "stamp": "24 Dec 2026",
+   "title": "OH-59 LOCKED · Shop to shop: the supplier's side",
+   "what": "Locked 24 Dec: “all new pages are approved and can be locked”. Approved version only."
   },
   {
    "file": "add-a-shop-locked.html",

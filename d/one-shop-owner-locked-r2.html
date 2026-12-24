@@ -22,6 +22,9 @@
 .pair .lbl{position:absolute;left:0;right:0;top:0;height:40px;display:grid;place-items:center;font:800 17px -apple-system,system-ui,sans-serif;letter-spacing:.04em;z-index:60}
 .lbl.old{background:#8a8a8a;color:#fff}.lbl.new{background:#1f7a3f;color:#fff}
 .pair .scr{position:absolute;left:0;right:0;top:40px;bottom:0;overflow:hidden;transform:translateZ(0);background:var(--ground)}
+/* The person and shop card's OWN spacing (design/components.css .pp-card: padding 16, 8px above the amount, 4px above the last line).
+   The built CSS lets PlanPage.css's global .pp-card (flex column, gap 12) leak onto it; this undoes the leak. */
+.pp-screen .pp-card{display:block;margin-top:var(--s3);padding:var(--s4)}
 .lbl small{font-size:12px;font-weight:600;letter-spacing:0}
 .step-h{max-width:740px!important}
 .intro{max-width:740px!important}

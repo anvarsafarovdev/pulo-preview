@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Shop to shop: the supplier's screens (r1)</title>
+<title>Minimarket's page: card spacing (r2)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -22,6 +22,9 @@
 .pair .lbl{position:absolute;left:0;right:0;top:0;height:40px;display:grid;place-items:center;font:800 17px -apple-system,system-ui,sans-serif;letter-spacing:.04em;z-index:60}
 .lbl.old{background:#8a8a8a;color:#fff}.lbl.new{background:#1f7a3f;color:#fff}
 .pair .scr{position:absolute;left:0;right:0;top:40px;bottom:0;overflow:hidden;transform:translateZ(0);background:var(--ground)}
+/* The person and shop card's OWN spacing (design/components.css .pp-card: padding 16, 8px above the amount, 4px above the last line).
+   The built CSS lets PlanPage.css's global .pp-card (flex column, gap 12) leak onto it; this undoes the leak. */
+.pp-screen .pp-card{display:block;margin-top:var(--s3);padding:var(--s4)}
 .lbl small{font-size:12px;font-weight:600;letter-spacing:0}
 .step-h{max-width:740px!important}
 .intro{max-width:740px!important}
@@ -31,7 +34,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><b>Shop to shop: your screens when you are the supplier. OLD on the left, NEW on the right.</b> Example: your shops are <b>Bakery</b> and <b>Non Uyi</b>. Both sell bread to <b>Minimarket</b>, which owes 1 500 000 to Bakery and 500 000 to Non Uyi. With one shop, only screens 4 to 6 change, in their words. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><b>One page only: the card’s spacing, corrected.</b> Nothing else changed.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -291,24 +294,7 @@ function ask(){
   const r=(n,on)=>'<button type="button" class="ex-row" role="radio" aria-checked="'+on+'"><span class="ex-txt"><span class="ex-k">'+n+'</span></span><span class="ex-dot"></span></button>';
   return supPage({lab:'All shops',owe:'2 000 000',list:[BB[1],BN[0],BB[2]].join('')})+sheet('bz-sheet','<div class="feel-sheet-body"><h3 class="rps-title">Which of your shops supplies Minimarket?</h3><p class="asx-line">The 3 bills you sent before will belong to that shop.</p><div class="ex-rows">'+r('Bakery',false)+r('Non Uyi',false)+'</div><button type="button" class="dd-pay" disabled>Save</button></div>');
 }
-function pairs(){return [
- ['1','Home, with Bakery open','Minimarket’s row and the total counted both of your shops. Now they are only what Minimarket owes Bakery.',
-  supHome({name:'Bakery',total:'3 200 000',sup:'2 000 000',mad:'1 200 000'}),[['',supHome({name:'Bakery',total:'2 300 000',sup:'1 500 000',mad:'800 000'})]],780],
- ['2','Minimarket’s page, with Bakery open','The bills of both shops were in one list. Now only the bills Bakery sent, the same way as Madina’s page.',
-  oldPage(),[['',pgB()]],780],
- ['3','Minimarket’s page in All shops, and “+ Bill”','One row for each of your shops, as on Madina’s page. “+ Bill” asks which shop is sending, then opens Send a bill in that shop.',
-  oldPage(),[['the page',pgAll()],['he taps + Bill',pickSw(pgAll(),'Which shop is this bill from?')]],780],
- ['4','Send a bill','The line said only where the bill goes. Now it says both shops.',
-  sendBill('Lands in their Minimarket'),[['',sendBill('From Bakery to Minimarket')]],780],
- ['5','One bill','The same line, on the bill itself.',
-  billSheet(oldPage(),'Lands in their Minimarket'),[['',billSheet(pgB(),'From Bakery to Minimarket')]],780],
- ['6','“On Pulo”','“Your bills land in Minimarket” only repeated the title. Now it says which of your shops supplies them.',
-  onPulo(oldPage(),'Your bills land in','Minimarket','2 000 000','They owe you'),[['',onPulo(pgB(),'Supplied by','Bakery','1 500 000','They owe Bakery')]],780],
- ['7','Minimarket pays: you confirm','It did not say which of your shops was paid. Now the card and the sheet say Bakery, with Bakery’s sums.',
-  supUpd({now:'2 000 000',after:'1 700 000',leaves:LEAVES('1 700 000')}),[['',supUpd({shop:'Bakery',now:'1 500 000',after:'1 200 000',leaves:LEAVES('1 200 000')})]],780],
- ['8','Bills sent before this change','Only if you have two or more shops. It is asked once for each buyer, when you open that buyer’s page. Nothing is chosen for you.',
-  null,[['asked once',ask()]],780]
-];}
+function pairs(){return [['','Minimarket’s page, with Bakery open','Corrected: the three lines in the card now sit together.',null,[['corrected',pgB()]],780]];}
 
 
 function fitPairs(){
