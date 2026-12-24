@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "after-a-move-r1.html",
+   "rev": "r1",
+   "stamp": "24 Dec 2026",
+   "title": "Job 2: after a supplier is moved, both sides, (OLD) and (NEW)",
+   "what": "Four screens: the buyer's Suppliers list and Bakery's page, the supplier's page of Minimarket, and + Bill."
+  },
+  {
    "file": "buyer-suppliers-locked.html",
    "rev": "LOCKED",
    "stamp": "24 Dec 2026",
