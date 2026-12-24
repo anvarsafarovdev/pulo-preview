@@ -2,11 +2,18 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "questions-r1.html",
+   "file": "more-time-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Job 7: the Questions page",
-   "what": "The page Me's Questions row opens, one answer open, all seven answers."
+   "title": "Job 21: more time on an installment, (OLD) and (NEW)",
+   "what": "The plan sheet, the new date, the history, the customer's message."
+  },
+  {
+   "file": "questions-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-72 LOCKED: the Questions page",
+   "what": "The page Me's Questions row opens, with its seven answers."
   },
   {
    "file": "plan-messages-locked.html",
