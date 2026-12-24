@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>The last supplier screens (r2)</title>
+<title>The last supplier screens (r3)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -32,12 +32,12 @@
 .rq-card .rq-go,.rql-row .rq-go{flex:none;display:flex;width:auto;height:auto;min-height:0;padding:0;border-radius:0;background:none;color:var(--text-3)}
 
 .tgc{padding:20px 14px;display:grid;gap:10px;align-content:start}.tgc-h{margin:0 0 4px;font-size:var(--t-2);color:var(--text-3)}.tgc-m{background:var(--surface);color:var(--text-1);border-radius:14px;padding:10px 13px;font-size:var(--t-2);line-height:1.45;max-width:300px}
-/* the date wraps to the start of its line; on one line it stays at the right */
-.apk .ap-kind-word{flex:auto}.apk .ap-when{margin-left:0}
+/* the date wraps under the first letter of the title, not under the icon; on one line it stays at the right */
+.ap-kind.apk{position:relative;padding-left:28px}.ap-kind.apk>svg{position:absolute;left:0;top:0}.ap-kind.apk .ap-kind-word{flex:auto;display:flex;align-items:center;min-height:22px}.ap-kind.apk .ap-when{margin-left:0;text-align:left}
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 4, point 4 only (r2). OLD on the left, NEW on the right.</b> <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><b>Job 4, point 4 only (r3). OLD on the left, NEW on the right.</b> <span class="k nw">COMPANION-PROPOSED</span></div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -403,7 +403,7 @@ const oldBills=(isNew)=>{
   return supPage({lab:'All shops',owe:'2 000 000',list:[BB[1],BN[0],BB[2]].join('')})+sheet('bz-sheet','<div class="feel-sheet-body"><h3 class="rps-title">Which of your shops supplies Minimarket?</h3><p class="asx-line">The 3 bills you sent before will belong to that shop.'+(isNew?'<br>You can’t change this later.':'')+'</p><div class="ex-rows">'+r('Bakery')+r('Non Uyi')+(isNew?r('Chorsu',1):'')+'</div><button type="button" class="dd-pay" disabled>Save</button></div>');
 };
 function pairs(){const a=pairsAll(),q=n=>a.find(x=>x[0]===n);return [
- ['4','Minimarket asks you to write off a bill','The date line now starts at the left, in line with the name.',
+ ['4','Minimarket asks you to write off a bill','The date line starts under the first letter of “Asks”, not under the icon.',
   q('16')[3],[['',q('16')[4][0][1].replace('class="ap-kind"','class="ap-kind apk"')]],560]
 ];}
 
