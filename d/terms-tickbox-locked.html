@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Accepting the Terms with one tickbox (r1)</title>
+<title>OH-76 LOCKED: accepting the Terms with one tickbox</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -48,10 +48,11 @@
 .sk6-only{margin:var(--s3) 0 0;text-align:center;font-size:var(--t-2);color:var(--text-3)}.sk6-e{margin:200px auto 0;max-width:250px;text-align:center;font-size:var(--t-2);color:var(--text-3);line-height:1.5}
 .inv-mark{display:block;width:64px;height:30px;margin:var(--s2) 0 var(--s4);color:var(--text-1)}.inv-mark svg{width:100%;height:100%;display:block}.inv-line{margin:var(--s2) 0 0;font-size:var(--t-3);line-height:1.4;color:var(--text-2)}.inv-go{margin-top:var(--s5)}
 .wl-alt[disabled]{color:var(--text-dim);cursor:default}
+
 </style>
 </head>
 <body>
-<div class="intro"><b>Accepting the Terms with one tickbox. OLD on the left, NEW on the right.</b> Your decision of 24 December. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><span class="status lock">LOCKED · OH-76 · 24 Dec</span> <b>Accepting the Terms with one tickbox.</b> Only the approved version is shown; tap the box in number 1 to try it. Anvar, 24 Dec: “approved and locked” on each of the four points.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -536,7 +537,7 @@ function fitPairs(){
 function render(){
   document.documentElement.dataset.theme=S.theme;
   const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
-  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="pair">'+(p[3]===null?'':scr('old',p[5],p[3]))+p[4].map(n=>scr('new',p[5],n[1],n[0])).join('')+'</div>').join('');
+  document.getElementById('flow').innerHTML=pairs().map(p=>p[4].map((v,x)=>'<div class="step-h"><h2><span class="n">'+p[0]+(p[4].length>1?'ab'[x]:'')+'</span>'+p[1]+(v[0]?' · '+v[0]:'')+'</h2><p>'+(x?'':p[2])+'</p></div><div class="stage" style="height:'+p[5]+'px">'+v[1]+'</div>').join('')).join('');
   document.querySelectorAll('.ctick.live').forEach(c=>{c.querySelector('[role=checkbox]').onclick=()=>{const on=c.dataset.on!=='1';c.dataset.on=on?1:0;c.querySelector('[role=checkbox]').setAttribute('aria-checked',on);c.querySelector('.cb').style.cssText='display:grid;place-items:center;width:24px;height:24px;border-radius:7px;'+cbS(on);c.closest('.stage').querySelectorAll('[data-j]').forEach(b=>b.disabled=!on);};});
   fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
 }

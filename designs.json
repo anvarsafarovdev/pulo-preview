@@ -2,10 +2,17 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "terms-tickbox-r1.html",
+   "file": "tickbox-last-pieces-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Accepting the Terms with one tickbox, (OLD) and (NEW)",
+   "title": "The tickbox: two last pieces",
+   "what": "A tap on a grey button without ticking; the family invite page."
+  },
+  {
+   "file": "terms-tickbox-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-76 LOCKED: accepting the Terms with one tickbox",
    "what": "The start page, ticked, the full agreement with a close button, a shop's page."
   },
   {
