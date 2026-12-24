@@ -2,11 +2,18 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "pulo-uz-home-r1.html",
+   "file": "read-terms-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Job 23: the public pages of pulo.uz",
-   "what": "The home page on a phone and a computer, and the page for the legal texts."
+   "title": "Reading the Terms before joining, (OLD) and (NEW)",
+   "what": "The first page's line, the Terms page (live), the end with Join active."
+  },
+  {
+   "file": "legal-page-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-75 LOCKED: the plain page for the legal texts",
+   "what": "Layout only, until Anvar's website exists."
   },
   {
    "file": "phone-not-confirmed-locked.html",
