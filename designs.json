@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "supplier-last-screens-r2.html",
+   "rev": "r2",
+   "stamp": "24 Dec 2026",
+   "title": "Job 4, point 4 only: the write-off request, date at the start of the line",
+   "what": "Points 1 to 3 and 5 to 7 of r1 are approved."
+  },
+  {
    "file": "supplier-last-screens-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
