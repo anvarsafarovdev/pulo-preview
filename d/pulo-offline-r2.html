@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>When Pulo is paused (r1)</title>
+<title>When Pulo is offline (r2)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -40,7 +40,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 11: when Pulo is stopped for work or trouble. OLD on the left, NEW on the right.</b> OLD is what a person sees today when Pulo can’t be reached. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><b>Job 11, points 2 and 3 (r2). OLD on the left, NEW on the right.</b> Point 1 stays as it is in the app today: “Offline. Saved on this phone.” <span class="k nw">COMPANION-PROPOSED</span></div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -424,13 +424,12 @@ const PAUSE='<svg class="i sm" viewBox="0 0 24 24" style="fill:none;stroke:curre
 const homeL=(g,t)=>ownHome({name:'Bakery',qr:true,total:'2 300 000',fact:null,rows:[['Madina','in','800 000',0,0,false],['Bekzod','in','250 000',0,0,false],['Jasur','in','1 250 000',0,0,false]]}).replace('</header>','</header><p class="hm-sync">'+g+'<span>'+t+'</span></p>');
 const full=(old)=>'<div class="pulo-app">'+(old?'<div class="pulo-empty" style="padding-top:220px"><svg viewBox="0 0 24 24" style="width:34px;height:34px;margin:0 auto 10px;display:block;color:var(--text-3);fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M7.2 18.2a4.8 4.8 0 01-.6-9.56M9.9 5.4a5.9 5.9 0 018 4.4 4.2 4.2 0 012 7.4"/><path d="M3.6 3.6l16.8 16.8"/></svg><p>Pulo cannot be reached, and this phone has no saved copy yet.</p></div>':
  '<div class="bk-opening"><p class="v">Pulo is paused</p><p class="k">It will be back soon. Nothing is lost.</p></div><div style="z-index:51;position:absolute;left:var(--gut);right:var(--gut);bottom:var(--s6)"><button type="button" class="dd-pay" style="width:100%">Try again</button></div>')+'</div>';
+const offl=()=>full(0).replace('<div class="bk-opening">','<div class="bk-opening"><svg viewBox="0 0 24 24" style="width:92px;height:92px;margin-bottom:var(--s5);color:var(--text-1);fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"><path d="M2.6 9.2a13.6 13.6 0 0118.8 0M5.9 12.7a8.8 8.8 0 0112.2 0M9.1 16.1a4.2 4.2 0 015.8 0"/><circle cx="12" cy="19.2" r=".6" fill="currentColor"/><path d="M4.4 4l15.6 15.6" stroke="var(--ground)" stroke-width="3.2" transform="translate(1.15 -1.15)"/><path d="M4.4 4l15.6 15.6"/></svg>').replace('Pulo is paused','Pulo is offline');
 function pairs(){return [
- ['1','An owner, his phone has the book','One line, in the place where “Offline” stands today. He reads the book and records debts as always; they are sent when Pulo is back.',
-  homeL(OFFG,'Offline. Saved on this phone.'),[['',homeL(PAUSE,'Pulo is paused. Saved on this phone.')]],780],
- ['2','A customer, or anyone whose phone has nothing saved','A full page. It opens by itself when Pulo is back; “Try again” checks at once.',
-  full(1),[['',full(0)]],620],
- ['3','Someone writes to the bot','One answer, whatever he writes.',
-  null,[['',ma(['Pulo is paused.\nIt will be back soon. Nothing is lost.'])]],180]
+ ['2','A customer, or anyone whose phone has nothing saved','A crossed-out Wi-Fi sign and “Pulo is offline”. The rest is as you saw it.',
+  full(1),[['',offl()]],620],
+ ['3','Someone writes to the bot','The same words as the page.',
+  null,[['',ma(['Pulo is offline.\nIt will be back soon. Nothing is lost.'])]],180]
 ];}
 
 

@@ -2,11 +2,11 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "pulo-paused-r1.html",
-   "rev": "r1",
+   "file": "pulo-offline-r2.html",
+   "rev": "r2",
    "stamp": "24 Dec 2026",
-   "title": "Job 11: when Pulo is paused, (OLD) and (NEW)",
-   "what": "The owner's Home, the full page, the bot's answer."
+   "title": "Job 11: when Pulo is offline, points 2 and 3, (OLD) and (NEW)",
+   "what": "The full page with the crossed-out Wi-Fi sign, and the bot's answer. Point 1 stays as in the app today."
   },
   {
    "file": "daily-summary-locked.html",
