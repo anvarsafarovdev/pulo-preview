@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>More time on an installment (r1)</title>
+<title>When a phone number can’t be confirmed (r1)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -50,7 +50,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 21: more time on an installment. OLD on the left, NEW on the right.</b> Today is 24 December. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><b>Job 24: when a phone number can’t be confirmed. OLD on the left, NEW on the right.</b> First sign-up only. <span class="k nw">COMPANION-PROPOSED</span></div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -497,13 +497,15 @@ const list=ls=>pBase()+sheet('ds dso pls','<div class="feel-sheet-body"><div cla
 const paid=ev('in','#1','Paid 17 Nov','400 000','paid'),rec=ev('in','Plan recorded','Bakery','1 200 000','17 Oct');
 const wh=()=>'<div class="rd-wheelbox" data-retired="false" style="background:none;padding:0;margin-top:20px"><div class="rd-wheelhead"><span class="l">In 14 days</span><span class="r" style="color:var(--text-2)">7 Jan 2027</span></div><div class="rd-wheel"><div class="rd-hl"></div><div class="rd-track" style="overflow:hidden;justify-content:center">'+[11,12,13,14,15,16,17].map(n=>'<div class="rd-item" data-d="'+Math.min(Math.abs(n-14),3)+'">'+n+'</div>').join('')+'</div></div></div>';
 const more=()=>pBase()+sheet('sp-sheet','<div class="feel-sheet-body"><h3>Give more time</h3><p class="sub">#2 moves, and the ones after it follow.</p>'+wh()+'<div style="margin-top:20px;display:grid;gap:8px;font-size:var(--t-3)">'+[['#2','17 Dec','7 Jan'],['#3','17 Jan','7 Feb']].map(r=>'<div style="display:flex;justify-content:space-between"><span>'+r[0]+'</span><span><span style="color:var(--text-3)">'+r[1]+' → </span><b>'+r[2]+'</b></span></div>').join('')+'</div><div class="sp-go" style="margin-top:20px"><button class="dd-pay" type="button" style="width:100%">Move to 7 Jan</button><button class="sp-cancel" type="button">Not now</button></div></div>')+'</div>';
+
+const phF=(l,b)=>'<p><span><b>'+l+'</b> '+b+'</span></p>';
+const phP=(t,lead,facts,btn,quiet)=>'<div class="pulo-app"><div class="ph-screen" style="height:100%"><div class="ph-body" style="display:flex;flex-direction:column"><span class="ph-mark" role="img" aria-label="Pulo"><svg viewBox="0 0 1298 609"><path fill="currentColor" d="'+MARK+'"/></svg></span><div style="'+(facts?'':'margin:auto 0')+'"><h1 class="ph-title">'+t+'</h1><p class="ph-lead">'+lead+'</p>'+(facts?'<div class="ph-facts">'+facts+'</div>':'')+'</div></div><div class="ph-foot"><button class="ph-go" type="button">'+btn+'</button>'+(quiet?'<button type="button" class="dd-cancel" style="width:100%">'+quiet+'</button>':'')+'</div></div></div>';
 function pairs(){return [
- ['1','The plan sheet: “Give more time”','Aziz missed #2. Today your only way out is to cancel the plan. The new quiet button stands beside it.',plan(['Cancel the plan']),[['',plan(['Give more time','Cancel the plan'])]],780],
- ['2','You choose the new date','The same day wheel as on Record. The number of installments and the sums don’t change, only the dates.',null,[['',more()]],780],
- ['3','It stays in the history','Installments, after the move. The old date is never hidden.',
-  list([ev('late','#2 · next','17 Dec','400 000','7 days overdue'),ev('','#3','17 Jan','400 000','due'),paid,rec]),
-  [['',list([ev('next','#2 · next','7 Jan','400 000','due'),ev('','#3','7 Feb','400 000','due'),ev('','More time given','#2 was due 17 Dec','','24 Dec'),paid,rec])]],780],
- ['4','Aziz gets a message','He is told at once. The same new dates show on his side.',null,[['',mb([['Bakery: you have more time.\n400 000 UZS is now due on 7 January. The last one is due on 7 February.','See details']])]],210]
+ ['1','His number could not be confirmed','He shared his number, but Pulo can’t prove it is his. Today Pulo lets him in and only makes a note, so someone could register another person’s number. From now on he stops here.',null,[['',phP('We couldn’t confirm your number','Nothing was saved. Please share it again.','','Share my number')]],700],
+ ['2','It fails a second time','A second line of advice, and a way to reach your team.',null,[['',phP('We still couldn’t confirm it','Update Telegram, then share your number again.','','Share my number','Message the Pulo team')]],700],
+ ['3','He says no to sharing','The page beside it, in the same style. Today it is a wall of text.',
+  phP('Pulo cannot set you up without it','You can stop here, and nothing is saved. But there is no other way in, so it is worth knowing why.',phF('There is no code by SMS.','Not now and not later. Telegram’s own prompt is the only way Pulo ever learns a number.')+phF('Without it, nobody can prove the account is yours','if you lose your Telegram, and two people could end up registering the same number.')+phF('Nothing has been created.','Come back whenever you like. This is the first screen you will see.'),'Share it after all'),
+  [['',phP('Pulo needs your number','It proves the account is yours. Nothing was saved.','','Share my number')]],700]
 ];}
 
 

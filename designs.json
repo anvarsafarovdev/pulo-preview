@@ -2,10 +2,17 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "more-time-r1.html",
+   "file": "phone-not-confirmed-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Job 21: more time on an installment, (OLD) and (NEW)",
+   "title": "Job 24: when a phone number can't be confirmed",
+   "what": "First refusal, second refusal, and the page after he says no."
+  },
+  {
+   "file": "more-time-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-73 LOCKED: give more time on an installment",
    "what": "The plan sheet, the new date, the history, the customer's message."
   },
   {
