@@ -51,7 +51,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><span class="status lock">LOCKED · OH-72 · 24 Dec</span> <b>The “Questions” page.</b> Only the approved version is shown. Anvar, 24 Dec: “all ok, approved and locked”.</div>
+<div class="intro"><span class="status lock">LOCKED · OH-72 · 24 Dec</span> <b>The “Questions” page.</b> Only the approved version is shown. Anvar, 24 Dec: “all ok, approved and locked”; two answers (internet, new phone) corrected and approved again the same day.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -481,8 +481,8 @@ const QA=[
  ['Who can see my debts?','You and the other person. If it’s a shop, the people who work there see them too. Other customers never do.'],
  ['A debt is wrong. What do I do?','Talk to the shop. Only they can correct it, and you’ll see the change here.'],
  ['What if the other person isn’t on Pulo?','You can still record the debt. Send them the link, and they’ll see it when they open Pulo.'],
- ['Does it work without internet?','Yes. What you record is saved on your phone and sent when you’re back online.'],
- ['I have a new phone. Is my book lost?','No. Open Pulo with the same Telegram account. Everything is there.']];
+ ['Does it work without internet?','You need internet to open Pulo. If you run a shop and lose the signal while it’s open, keep recording. It’s saved on your phone and sent later.'],
+ ['I have a new phone. Is my book lost?','No. Open Pulo with the same Telegram account. Only what you recorded offline and never sent stays on the old phone.']];
 const chev=o=>'<svg viewBox="0 0 24 24" style="width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--text-3);transform:rotate('+(o?180:0)+'deg)"><path d="M6 9.5l6 6 6-6"/></svg>';
 const qrow=(q,a,o)=>'<div style="background:var(--surface);border-radius:var(--r-1)"><button type="button" class="ac-row" aria-expanded="'+o+'" style="min-height:56px;background:none"><span class="txt"><span class="k" style="font-weight:400">'+q+'</span></span>'+chev(o)+'</button>'+(o?'<p style="margin:0;padding:0 var(--s4) 16px;font-size:var(--t-2);line-height:1.5;color:var(--text-2)">'+a+'</p>':'')+'</div>';
 const faq=(open,team)=>'<div class="pulo-app"><div class="ac-screen"><header class="ac-appbar"><h1 class="ac-title">Questions</h1></header><div class="ac-body"><div class="ac-rows">'+QA.map((x,k)=>qrow(x[0],x[1],k===open)).join('')+'</div>'+(team?'<div class="ac-rows ac-group"><button type="button" class="ac-row" style="min-height:56px"><span class="txt"><span class="k" style="font-weight:400">Message the Pulo team</span></span>'+GOC+'</button></div>':'')+'</div></div></div>';
@@ -490,7 +490,7 @@ const allA=()=>'<div class="pulo-app"><div class="ac-screen"><div class="ac-body
 function pairs(){return [
  ['1','Me → Questions','You approved the row “Questions” on Me, but not what it opens. It opens this page: seven questions, the same for everyone. The last row opens a chat with your team.',null,[['',faq(-1,true)]],700],
  ['2','He taps a question','The answer opens in place. Tapping another one closes this one.',null,[['',faq(3,true)]],760],
- ['3','My draft of all seven answers','Shown open together so you can read them. In Pulo only one is open at a time. Change any word you like.',null,[['',allA()]],1010]
+ ['3','My draft of all seven answers','Shown open together so you can read them. In Pulo only one is open at a time. Change any word you like.',null,[['',allA()]],1080]
 ];}
 
 

@@ -2,10 +2,17 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "phone-not-confirmed-r1.html",
+   "file": "pulo-uz-home-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Job 24: when a phone number can't be confirmed",
+   "title": "Job 23: the public pages of pulo.uz",
+   "what": "The home page on a phone and a computer, and the page for the legal texts."
+  },
+  {
+   "file": "phone-not-confirmed-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-74 LOCKED: a phone number that can't be confirmed",
    "what": "First refusal, second refusal, and the page after he says no."
   },
   {

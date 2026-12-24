@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>When a phone number can’t be confirmed (r1)</title>
+<title>pulo.uz home page and text pages (r1)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -47,10 +47,11 @@
 .sk6-ed .rd-amt input,.sk6-ed .rd-amt .feel-rise-ov{color:var(--text-1)!important}
 .sk6-only{margin:var(--s3) 0 0;text-align:center;font-size:var(--t-2);color:var(--text-3)}.sk6-e{margin:200px auto 0;max-width:250px;text-align:center;font-size:var(--t-2);color:var(--text-3);line-height:1.5}
 .inv-mark{display:block;width:64px;height:30px;margin:var(--s2) 0 var(--s4);color:var(--text-1)}.inv-mark svg{width:100%;height:100%;display:block}.inv-line{margin:var(--s2) 0 0;font-size:var(--t-3);line-height:1.4;color:var(--text-2)}.inv-go{margin-top:var(--s5)}
+.pair.widep{display:block!important;width:min(860px,calc(100vw - 32px))!important;max-width:none!important;margin:12px 0 0 50%!important;transform:translateX(-50%)!important;overflow-x:auto}
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 24: when a phone number can’t be confirmed. OLD on the left, NEW on the right.</b> First sign-up only. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><b>Job 23: the public pages of pulo.uz.</b> New pages, so there is no OLD. <span class="k nw">COMPANION-PROPOSED</span></div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -500,12 +501,24 @@ const more=()=>pBase()+sheet('sp-sheet','<div class="feel-sheet-body"><h3>Give m
 
 const phF=(l,b)=>'<p><span><b>'+l+'</b> '+b+'</span></p>';
 const phP=(t,lead,facts,btn,quiet)=>'<div class="pulo-app"><div class="ph-screen" style="height:100%"><div class="ph-body" style="display:flex;flex-direction:column"><span class="ph-mark" role="img" aria-label="Pulo"><svg viewBox="0 0 1298 609"><path fill="currentColor" d="'+MARK+'"/></svg></span><div style="'+(facts?'':'margin:auto 0')+'"><h1 class="ph-title">'+t+'</h1><p class="ph-lead">'+lead+'</p>'+(facts?'<div class="ph-facts">'+facts+'</div>':'')+'</div></div><div class="ph-foot"><button class="ph-go" type="button">'+btn+'</button>'+(quiet?'<button type="button" class="dd-cancel" style="width:100%">'+quiet+'</button>':'')+'</div></div></div>';
+
+const WM=w=>'<svg viewBox="0 0 1298 609" style="width:'+w+'px;height:auto;display:block" role="img" aria-label="Pulo"><path fill="#1B1D20" d="'+MARK+'"/></svg>';
+const lang='<button type="button" style="display:flex;align-items:center;gap:4px;min-height:44px;border:0;background:none;color:#5F6368;font:inherit;font-size:15px;padding:0">English<svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round"><path d="M6 9.5l6 6 6-6"/></svg></button>';
+const vidw='<div style="position:relative;aspect-ratio:16/9;border-radius:18px;background:#E4E6E9;display:grid;place-items:center"><span style="width:64px;height:64px;border-radius:50%;background:#1B1D20;display:grid;place-items:center"><svg viewBox="0 0 24 24" style="width:26px;height:26px;margin-left:3px"><path d="M7 4.8v14.4L19 12z" fill="#fff"/></svg></span><span style="position:absolute;left:14px;bottom:10px;font-size:13px;color:#5F6368">your video</span></div>';
+const wbtn='<button type="button" style="width:100%;min-height:56px;border:0;border-radius:14px;background:#1B1D20;color:#fff;font:inherit;font-weight:700;font-size:17px">Open in Telegram</button>';
+const foot=(c)=>'<div style="display:flex;flex-wrap:wrap;gap:4px 20px;font-size:14px;color:#5F6368;'+(c||'')+'"><span>Terms</span><span>Privacy</span><span>Refunds</span><span>Security</span></div>';
+const web=(pad,inner)=>'<div class="web" style="position:absolute;inset:0;background:#F4F5F6;color:#1B1D20;display:flex;flex-direction:column;padding:'+pad+';overflow:hidden;text-align:left">'+inner+'</div>';
+const top_=w=>'<div style="display:flex;justify-content:space-between;align-items:center">'+WM(w)+lang+'</div>';
+const h1=z=>'<h1 style="margin:0;font-size:'+z+'px;line-height:1.15;letter-spacing:-.02em;font-weight:700">Who owes you, and how much?</h1><p style="margin:14px 0 0;font-size:18px;line-height:1.5;color:#5F6368">Pulo remembers, and they see the same. It’s free.</p>';
+const homeM=()=>web('14px 20px 22px',top_(72)+'<div style="margin:34px 0 24px">'+h1(34)+'</div>'+wbtn+'<div style="margin-top:24px">'+vidw+'</div>'+foot('margin-top:auto'));
+const homeD=()=>web('26px 44px 28px',top_(92)+'<div style="flex:1;display:grid;grid-template-columns:1fr 1.15fr;gap:48px;align-items:center"><div>'+h1(42)+'<div style="margin-top:28px;max-width:280px">'+wbtn+'</div></div>'+vidw+'</div>'+foot());
+const bar=w=>'<div style="height:10px;border-radius:5px;background:#E4E6E9;width:'+w+'%;margin-top:11px"></div>';
+const sec=(t,ws)=>'<h2 style="margin:28px 0 4px;font-size:18px;font-weight:700">'+t+'</h2>'+ws.map(bar).join('');
+const textP=()=>web('14px 20px 22px',top_(72)+'<h1 style="margin:30px 0 0;font-size:30px;line-height:1.2;letter-spacing:-.02em;font-weight:700">Privacy</h1><p style="margin:8px 0 0;font-size:15px;color:#5F6368">Updated on [date]</p>'+sec('1. [heading]',[100,94,98,60])+sec('2. [heading]',[96,100,88,92,40])+sec('3. [heading]',[100,90,52])+foot('margin-top:auto'));
 function pairs(){return [
- ['1','His number could not be confirmed','He shared his number, but Pulo can’t prove it is his. Today Pulo lets him in and only makes a note, so someone could register another person’s number. From now on he stops here.',null,[['',phP('We couldn’t confirm your number','Nothing was saved. Please share it again.','','Share my number')]],700],
- ['2','It fails a second time','A second line of advice, and a way to reach your team.',null,[['',phP('We still couldn’t confirm it','Update Telegram, then share your number again.','','Share my number','Message the Pulo team')]],700],
- ['3','He says no to sharing','The page beside it, in the same style. Today it is a wall of text.',
-  phP('Pulo cannot set you up without it','You can stop here, and nothing is saved. But there is no other way in, so it is worth knowing why.',phF('There is no code by SMS.','Not now and not later. Telegram’s own prompt is the only way Pulo ever learns a number.')+phF('Without it, nobody can prove the account is yours','if you lose your Telegram, and two people could end up registering the same number.')+phF('Nothing has been created.','Come back whenever you like. This is the first screen you will see.'),'Share it after all'),
-  [['',phP('Pulo needs your number','It proves the account is yours. Nothing was saved.','','Share my number')]],700]
+ ['1','pulo.uz on a phone','What someone sees if they type pulo.uz or find it in a search. The words are the ones you approved for Share Pulo. “Open in Telegram” opens the bot.',null,[['',homeM()]],700],
+ ['2','pulo.uz on a computer','The same page, side by side.',null,[['',homeD()]],480,860],
+ ['3','Terms, Privacy, Refunds, Security','One plain page for all four. The grey lines are where the lawyer’s text will go.',null,[['',textP()]],740]
 ];}
 
 
@@ -519,6 +532,7 @@ function render(){
   document.documentElement.dataset.theme=S.theme;
   const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
   document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="pair">'+(p[3]===null?'':scr('old',p[5],p[3]))+p[4].map(n=>scr('new',p[5],n[1],n[0])).join('')+'</div>').join('');
+  pairs().forEach((p,x)=>{ if(p[6]){ const st=document.querySelectorAll('#flow .pair')[x]; st.classList.add('widep'); st.querySelectorAll('.stage').forEach(q=>{q.style.width=p[6]+'px'; q.style.maxWidth='none'; const sc=q.querySelector('.scr'); sc.style.width=p[6]+'px'; sc.style.maxWidth='none'; sc.querySelector('.web').style.width=p[6]+'px'; const lb=q.querySelector('.lbl'); lb.style.width=p[6]+'px'; lb.style.maxWidth='none'; q.style.display='block'; let n=q.parentElement; while(n&&n!==st){n.style.width=p[6]+'px';n.style.maxWidth='none';n.style.flex='none';n=n.parentElement;}}); } });
   fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
 }
 window.addEventListener('resize',fitPairs);
