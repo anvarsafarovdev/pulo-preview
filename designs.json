@@ -2,25 +2,18 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "oh13-buyer-suppliers-r2.html",
-   "rev": "r2",
+   "file": "buyer-suppliers-locked.html",
+   "rev": "LOCKED",
    "stamp": "24 Dec 2026",
-   "title": "OH-13: disconnecting, moving and adding a supplier, (OLD) and (NEW)",
-   "what": "The three sheets Anvar commented on: far fewer words on Disconnect and Move, a taller Add a supplier. Points 1 to 6 of r1 are approved."
-  },
-  {
-   "file": "oh13-buyer-suppliers-r1.html",
-   "rev": "r1",
-   "stamp": "24 Dec 2026",
-   "title": "OH-13 only: the buyer and his suppliers, (OLD) and (NEW)",
-   "what": "9 points: suppliers list, a supplier's page, both shops owing, paying, approving a bill, On Pulo, disconnecting, moving, adding a supplier."
+   "title": "OH-60 LOCKED: the buyer and his suppliers (OH-13 redrawn)",
+   "what": "Nine points, only the approved versions."
   },
   {
    "file": "buyer-shops-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Shop to shop: the buyer's side, and what was left of the supplier's, (OLD) and (NEW)",
-   "what": "17 points. The buyer: Home, a supplier's page, paying, approving a bill, one debt, suppliers list, On Pulo, disconnecting, moving, adding a supplier, All shops, Telegram messages. The supplier: connecting, disconnecting, + Bill in a shop that takes no new debts, a write-off request, Telegram messages. Redraws OH-13."
+   "title": "DRAWN, NOT APPROVED (parked): Shop to shop: the buyer's side, and what was left of the supplier's, (OLD) and (NEW)",
+   "what": "Points 2-4 and 6-11 are replaced by OH-60 (locked). Points 1, 5 and 12-17 are parked: not approved, never build from them."
   },
   {
    "file": "supplier-shops-locked.html",

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>OH-13: the buyer and his suppliers (r1)</title>
+<title>OH-60 LOCKED: the buyer and his suppliers</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -31,11 +31,10 @@
 /* PATCH-006, as confirmed in OH-47b: the request card's chevron does not take the request page's black button rule. */
 .rq-card .rq-go,.rql-row .rq-go{flex:none;display:flex;width:auto;height:auto;min-height:0;padding:0;border-radius:0;background:none;color:var(--text-3)}
 
-.tgc{padding:20px 14px;display:grid;gap:10px;align-content:start}.tgc-h{margin:0 0 4px;font-size:var(--t-2);color:var(--text-3)}.tgc-m{background:var(--surface);color:var(--text-1);border-radius:14px;padding:10px 13px;font-size:var(--t-2);line-height:1.45;max-width:300px}
 </style>
 </head>
 <body>
-<div class="intro"><b>OH-13 only: the buyer and his suppliers. OLD on the left, NEW on the right.</b> You are looking as the owner of <b>Minimarket</b>. He owes 1 500 000 to <b>Bakery</b> and 500 000 to <b>Non Uyi</b>, two shops of one owner. His second shop is <b>Oltin</b>. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><span class="status lock">LOCKED · OH-60 · 24 Dec</span> <b>Shop to shop: the buyer and his suppliers (OH-13 redrawn).</b> Only the approved version is shown. Anvar, 24 Dec: “approved and locked” on each of the nine points. Minimarket owes Bakery 1 500 000 and Non Uyi 500 000, two shops of one owner. His second shop is Oltin.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -300,7 +299,7 @@ function ask(){
 const g=p=>'<svg class="i sm" viewBox="0 0 24 24">'+p+'</svg>';
 const G={check:'<path d="M4.6 12.6l5 5 9.8-11"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.6V12l2.9 1.9"/>',eye:'<path d="M2.6 12S6.2 5.8 12 5.8 21.4 12 21.4 12 17.8 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.8"/>',ban:'<circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/>',info:'<circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5M12 8.1h.15"/>',send:'<path d="M21.4 3.4L11 13.8M21.4 3.4l-6.6 18-3.8-7.6-7.6-3.8z"/>',lock:'<rect x="5" y="10.4" width="14" height="9.6" rx="2.4"/><path d="M8.2 10.4V7.6a3.8 3.8 0 017.6 0v2.8"/>',store:'<path d="M4 9.4L5.4 4.8h13.2L20 9.4a3 3 0 01-5.3 2 3 3 0 01-5.4 0 3 3 0 01-5.3-2z"/><path d="M5.4 11.4V19.2h13.2v-7.8"/>',box:'<path d="M4.4 8.2L12 4.4l7.6 3.8v7.6L12 19.6l-7.6-3.8z"/><path d="M4.4 8.2L12 12l7.6-3.8M12 12v7.6"/>',cash:'<rect x="2.8" y="6.4" width="18.4" height="11.2" rx="2.2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.4 12h.15M17.45 12h.15"/>'};
 const bHome=rows=>ownHome({name:'Minimarket',qr:true,total:'640 000',out:'2 000 000',fact:null,rows:[...rows,['Jasur','in','640 000',0,0,false]]});
-const bl=(a,l)=>bill(a,l,'out');
+const bl=(a,l)=>bill(a,'Bill · '+l,'out');
 const X1=bl('1 000 000','20 Dec · due in 7 days'),X2=bl('500 000','10 Dec · due in 2 days'),Y1=bl('500 000','18 Dec · due in 5 days');
 function bPage(o){
   return '<div class="pulo-app"><div class="pp-screen redrawn"><header class="pp-head" data-folded="false"><div class="pp-namerow" data-invite="no"><p class="pp-name cf">'+(o.name||'Bakery')+'</p></div><p class="pp-sub"><span class="pp-num" data-edit="no">+998 99 000 12 34</span><button type="button" class="sk-pill">'+LINK+'On Pulo<svg viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button></p></header><div class="pp-pane"><section class="pp-card" data-folded="false"><div class="pp-c-top"><p class="pp-c-lab">I owe'+(o.lab?' · '+o.lab:'')+'</p></div><div class="pp-amt out"><span class="v cf">'+o.owe+'</span><span class="c">UZS</span></div></section><div class="pp-lab"><span>Debts</span></div><div class="pp-list" data-folded="false">'+o.list+'</div></div><div class="pp-acts"><button type="button" class="pp-pay">'+g(G.cash).replace('i sm','i xs')+'Pay</button></div></div></div>';
@@ -386,7 +385,30 @@ function pairsAll(){return [
  ['17','Your messages in Telegram, as the supplier','They say which of your shops, and what is owed to that shop only.',
   chat(['Minimarket: bill approved, 300 000 UZS.\nThey now owe you 2 300 000 UZS.','Minimarket says they paid you 300 000 UZS.\nConfirm it, or dispute it if it\'s not right.','Minimarket: bill disputed, 300 000 UZS.\nThe bill is unchanged. You can send a corrected one.','Minimarket asks to write off a bill of 500 000 UZS.\nNothing changes until you agree.']),[['',chat(['Minimarket: bill from Bakery approved, 300 000 UZS.\nThey now owe Bakery 1 800 000 UZS.','Minimarket says they paid Bakery 300 000 UZS.\nConfirm it, or dispute it if it\'s not right.','Minimarket: bill from Bakery disputed, 300 000 UZS.\nThe bill is unchanged. You can send a corrected one.','Minimarket asks to write off a bill of 500 000 UZS from Bakery.\nNothing changes until you agree.'])]],560]
 ];}
-function pairs(){const a=pairsAll();return ['6','2','11','3','4','7','8','9','10'].map((n,k)=>{const p=a.find(x=>x[0]===n).slice();p[0]=String(k+1);if(n==='11')p[1]='Bakery’s page when both his shops owe it';return p;});}
+/* ── r2: the three commented sheets ── */
+const lite=(base,t,sub,mid,btn,go,no)=>base+sheet('sp-sheet','<div class="feel-sheet-body"><h3>'+t+'</h3><p class="sub">'+sub+'</p>'+mid+'<div class="sp-go"><button class="'+btn+'" type="button">'+go+'</button><button class="sp-cancel" type="button">'+no+'</button></div></div>');
+const radios=a=>'<div class="sk-rows">'+a.map((n,i)=>'<button type="button" class="ast-row sk-radio" role="radio" aria-checked="'+(i===0)+'"><span class="txt"><span class="nm">'+n+'</span></span><span class="sk-dot"></span></button>').join('')+'</div>';
+const gi=p=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
+const QRG='<rect x="4" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.4"/><path d="M13.8 13.8h2.6v2.6M20 13.8v.15M20 17v3h-3.2M13.8 20v-.15"/>';
+const addN=()=>addS('They will send bills to Oltin.').replace('<button type="button" class="dd-pay sk-go">','<div class="asx-facts" style="margin-top:var(--s5)"><p>'+gi(QRG)+'<span>They scan your code to connect.</span></p><p>'+gi(G.check)+'<span>You approve each bill they send.</span></p></div><button type="button" class="dd-pay sk-go" style="margin-top:var(--s6)">');
+
+function pairs(){const a=pairsAll(),nw=(n,k)=>a.find(x=>x[0]===n)[4][k||0][1];return [
+ ['1','His suppliers list','One row for each supplier shop, by its own name.',nw('6'),560],
+ ['2','A supplier’s page, one shop open','Only what the open shop owes this supplier shop. The card names his own shop.',nw('2'),780],
+ ['3a','When two of his shops owe it: All shops','One row for each of his shops.',nw('11',0),780],
+ ['3b','“Pay” in All shops','It asks which of his shops is paying.',nw('11',1),780],
+ ['3c','The same page with Minimarket open','The card says that Oltin also owes them.',nw('11',2),780],
+ ['4','He pays','Never more than the open shop owes this supplier shop.',nw('3'),780],
+ ['5','A bill arrives: he approves it','The card and the sheet name both shops.',nw('4'),780],
+ ['6','“On Pulo”','',nw('7'),640],
+ ['7','He disconnects','It names every shop of this supplier, because it stops them all.',lite(bNew(),'Disconnect Bakery and Non Uyi?','They can’t send you new bills.<br>What you owe stays.','','sp-commit','Disconnect','Keep them'),780],
+ ['8a','He moves the supplier: two shops','Nothing to pick.',lite(bNew(),'Move Bakery and Non Uyi to Oltin?','New bills go to Oltin.<br>Old ones stay with Minimarket.','','sp-primary','Move','Leave them'),780],
+ ['8b','He moves the supplier: three or more shops','He picks the shop.',lite(bNew(),'Move Bakery and Non Uyi?','Pick the shop for new bills.<br>Old ones stay with Minimarket.',radios(['Oltin','Chorsu']),'sp-primary','Move','Leave them'),780],
+ ['9a','He adds a supplier, one shop open','No question: the code is for the open shop.',sList([])+addN(),780],
+ ['9b','The code','',nw('10',1),780],
+ ['9c','He adds a supplier from All shops','It asks which shop first.',nw('10',2),780]
+];}
+
 
 
 
@@ -397,7 +419,7 @@ function fitPairs(){
 function render(){
   document.documentElement.dataset.theme=S.theme;
   const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
-  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="pair">'+(p[3]===null?'':scr('old',p[5],p[3]))+p[4].map(n=>scr('new',p[5],n[1],n[0])).join('')+'</div>').join('');
+  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="stage" style="height:'+p[4]+'px">'+p[3]+'</div>').join('');
   fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
 }
 window.addEventListener('resize',fitPairs);
