@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Messages between two shops (r1)</title>
+<title>OH-62 LOCKED: messages between two shops</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -35,7 +35,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 3: Telegram messages between two shops. OLD on the left, NEW on the right.</b> One rule for all of them: <b>who did it → who it is for</b>. The reader’s own shop is always second. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><span class="status lock">LOCKED · OH-62 · 24 Dec</span> <b>Telegram messages between two shops.</b> Only the approved version is shown. Anvar, 24 Dec: “approved and locked” on each of the four points. The first line is always <b>who did it → who it is for</b>.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -420,7 +420,7 @@ function fitPairs(){
 function render(){
   document.documentElement.dataset.theme=S.theme;
   const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
-  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="pair">'+(p[3]===null?'':scr('old',p[5],p[3]))+p[4].map(n=>scr('new',p[5],n[1],n[0])).join('')+'</div>').join('');
+  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="stage" style="height:'+p[5]+'px">'+p[4][0][1]+'</div>').join('');
   fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
 }
 window.addEventListener('resize',fitPairs);

@@ -2,11 +2,11 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "shop-messages-r1.html",
-   "rev": "r1",
+   "file": "shop-messages-locked.html",
+   "rev": "LOCKED",
    "stamp": "24 Dec 2026",
-   "title": "Job 3: Telegram messages between two shops, (OLD) and (NEW)",
-   "what": "What the buyer gets, what the supplier gets, the end of a connection, and two in Uzbek."
+   "title": "OH-62 LOCKED: Telegram messages between two shops",
+   "what": "The words only; the bubbles stand in for Telegram's own."
   },
   {
    "file": "after-a-move-locked.html",
