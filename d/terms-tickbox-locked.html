@@ -52,7 +52,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><span class="status lock">LOCKED · OH-76 · 24 Dec</span> <b>Accepting the Terms with one tickbox.</b> Only the approved version is shown; tap the box in number 1 to try it. Anvar, 24 Dec: “approved and locked” on each of the four points.</div>
+<div class="intro"><span class="status lock">LOCKED · OH-76 · 24 Dec</span> <b>Accepting the Terms with one tickbox.</b> Only the approved version is shown; tap the box in number 1 to try it. Anvar, 24 Dec: “approved and locked” on points 1 to 4; “Agreed to all, lock it” on 5 and 6.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -518,13 +518,20 @@ const start=(on,live)=>{let h='<div class="pulo-app">'+WL.replace(/<p class="wl-
 const XCL='<button type="button" aria-label="Close" style="flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -10px -8px 0;border:0;background:none;color:var(--text-1)"><svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
 const docP=()=>'<div class="pulo-app"><div class="td-screen" style="height:100%"><header class="td-appbar" style="display:flex;justify-content:space-between;align-items:center"><h1 class="td-title">Terms of Use</h1>'+XCL+'</header><div class="td-body" style="overflow-y:auto;flex:1;padding-bottom:24px">'+longT()+'</div></div></div>';
 const shop=(t,dis)=>'<div class="pulo-app"><div class="rd-screen"><header class="rd-appbar"><div class="rd-head"><h1 class="rd-title">Bakery</h1></div></header><div class="rd-body"><div style="display:flex;justify-content:center;align-items:baseline;gap:8px;padding-top:56px"><span style="font-size:var(--t-7);font-weight:700;letter-spacing:-.02em;color:var(--text-1)">45 000</span><span style="font-size:var(--t-2);font-weight:600;color:var(--text-2)">UZS</span></div><p class="sr-lead sr-as" style="margin:var(--s2) 0 0;text-align:center">As <span style="color:var(--text-1)">Gulnora</span></p></div><div class="rd-foot">'+t+'<button class="rd-save" type="button"'+(dis?' disabled':'')+'>Send</button></div></div></div>';
+const hintH='<p class="thx" style="margin:0 0 8px;font-size:var(--t-2);font-weight:600;color:var(--out);text-align:left">Tick the box first</p>';
+const hinted=()=>start(false).replace('<div class="ctick',hintH+'<div class="ctick').replace(/box-shadow:inset 0 0 0 2px color-mix\(in srgb,var\(--text-1\) 45%,transparent\)/,'box-shadow:inset 0 0 0 2px var(--out)');
+const fam=t=>'<div class="pulo-app"><div class="ac-screen fam-kid" style="height:100%"><div class="ac-body"><div class="fam-mid"><h1 class="ac-title">Dad invites you</h1><p class="fam-lead">from •• 45 67</p><p>Buy on Dad’s account at any Pulo shop. You won’t see Dad’s debts.</p></div></div><div class="fam-acts">'+t+'<button type="button" class="dd-pay" style="width:100%"'+(t?' disabled':'')+'>Join</button><button type="button" class="dd-cancel" style="width:100%">Not now</button></div></div></div>';
 function pairs(){return [
  ['1','The start page','One tickbox, never ticked beforehand. Both buttons stay grey until it is ticked. Tap the box in the NEW one to try it.',
   start(false).replace(/<div class="ctick[\s\S]*?<\/div>/,'<p class="wl-consent">By starting, you share '+lk('your number')+' and accept the '+lk('Terms')+'.</p>').replace(/ disabled data-j/g,''),[['',start(false,true)]],720],
  ['2','Ticked','Both buttons are active.',null,[['',start(true)]],720],
  ['3','He taps “Terms of Use”','The full agreement. He may read it or not. The ✕ at the top right brings him back to the start page. The grey lines are the text.',null,[['',docP()]],720],
  ['4','Someone who never sees the start page','For example, he came by a shop’s QR code. The same tickbox stands where the Terms line stands today, only until he has accepted once.',
-  shop('<p class="sr-terms" style="margin:0 0 var(--s3)">By sending you agree to Pulo’s '+lk('Terms')+'</p>',false),[['',shop(box(false,ST2),true)]],560]
+  shop('<p class="sr-terms" style="margin:0 0 var(--s3)">By sending you agree to Pulo’s '+lk('Terms')+'</p>',false),[['',shop(box(false,ST2),true)]],560],
+ ['5','He taps a grey button without ticking','The line shakes once, the box turns red, and he reads what is missing. It goes away when he ticks. The same on every page with this tickbox.',
+  null,[['',hinted()]],720],
+ ['6','The family invite page','A person who is only a customer, and never accepted the Terms, can join a family today without accepting. The same tickbox closes that gap. Someone who has already accepted sees no tickbox.',
+  fam(''),[['',fam(box(false,ST2))]],640]
 ];}
 
 
