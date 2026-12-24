@@ -2,10 +2,17 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "assistant-offer-r1.html",
+   "file": "plan-messages-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Job 22: an assistant is offered the business, (OLD) and (NEW)",
+   "title": "Jobs 18 and 25: plan messages and leftover messages, (OLD) and (NEW)",
+   "what": "Renews, ends, ended; payment received; a shop closes while a request waits."
+  },
+  {
+   "file": "assistant-offer-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-70 LOCKED: an assistant is offered the business",
    "what": "His Updates card, the offer page, the other assistants' message."
   },
   {

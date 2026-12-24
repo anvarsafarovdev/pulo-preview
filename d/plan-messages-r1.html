@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>An assistant is offered the business (r1)</title>
+<title>Plan messages and leftover messages (r1)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -50,7 +50,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 22: your assistant is offered your business. OLD on the left, NEW on the right.</b> You said yes to this on 28 October. Dilshod offers <b>Bakery</b> to his assistant <b>Aziz</b>. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><b>Jobs 18 and 25: the plan messages and the leftover ones. OLD on the left, NEW on the right.</b> All are Telegram messages. <span class="k nw">COMPANION-PROPOSED</span></div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -470,14 +470,27 @@ function updO(card){
 }
 const offerP=(t,lines,facts)=>'<div class="pulo-app"><div class="rc-screen"><header class="rc-appbar"><h1 class="rc-title">'+t+'</h1><p class="rc-sub">Dilshod is handing it to you · 3 days to answer</p></header><div class="rc-body"><div class="rc2-facts">'+lines.map(l=>'<p>'+icn(l[0]).replace(l[2]?'color:var(--text-2)':'~','color:var(--in)')+'<span>'+l[1]+'</span></p>').join('')+'</div><p class="rc2-owed">'+facts+'</p></div><div class="rc-foot"><div class="rc2-foot"><button type="button" class="dd-pay" style="width:100%">Hold to accept</button><button type="button" class="dd-cancel" style="width:100%">Decline</button></div></div></div></div>';
 const mon="What it’s owed becomes yours to collect, and what it owes becomes yours to pay.", out="Dilshod is out at once. There is no undo.";
+
+const bub=(t,b)=>'<div><div class="tgc-m">'+t.replace(/(\d) (?=\d{3})/g,'$1\u00a0').replace(/ (UZS|Stars)/g,'\u00a0$1').replace(/\n/g,'<br>')+'</div>'+(b?'<div class="tgc-m" style="margin-top:4px;text-align:center;font-weight:600">'+b+'</div>':'')+'</div>';
+const mb=l=>'<div class="pulo-app"><div class="tgc">'+l.map(x=>bub(x[0],x[1])).join('')+'</div></div>';
 function pairs(){return [
- ['1','Your assistant opens Pulo','You offered Bakery to Aziz, who works there. Today he sees nothing, and the offer ends after 3 days. Now he gets the same card anyone else gets.',
-  updO(false),[['',updO(true)]],640],
- ['2','He opens the offer','The page you locked on 29 Nov, for everyone. Only the first line is new for him: he already works here, so it says what changes.',
-  offerP('Take over Bakery?',[[CK,'You become the sole owner: every store, debt and contact.',1],[HAND,mon],[LK,out]],'2 stores · 12 debts · owed 2 300 000 UZS'),
-  [['',offerP('Take over Bakery?',[[CK,'You stop being an assistant and become the owner.',1],[HAND,mon],[LK,out]],'2 shops · 12 debts · owed 2 300 000 UZS')]],780],
- ['3','What the other assistants get','One message. They keep their work and their shops.',
-  null,[['',ma(['Bakery has a new owner: Aziz.\nYour work doesn’t change.'])]],180]
+ ['1','The plan renews soon','Dilshod has Starter, paid every month. Shorter, and still no button: he has nothing to do.',
+  mb([['Dilshod: Starter plan renews on 30 December.\nYour <b>Starter</b> plan renews on <b>30 December</b>.\n<b>165 Stars</b> will be taken from your Telegram balance.\n\nYou do not need to do anything. If you want to stop it, cancel the subscription inside Telegram.']]),
+  [['',mb([['Dilshod: Starter renews on 30 December.\nTelegram takes 165 Stars. To stop it, cancel it in Telegram.']])]],270],
+ ['2','He cancelled, and the plan ends soon','It now says what changes for his shops, as you locked in OH-57. The button opens the Plan page.',
+  mb([['Dilshod: Starter plan ends on 30 December.\nYou cancelled this subscription, so it ends on <b>30 December</b>.\n\n<b>Starter</b> stays on until that day. Nothing more will be charged.\n\nAfter that the business moves to <b>Free</b>. Your <b>2 repeating debts</b> will pause; everything you have already recorded stays exactly as it is.']]),
+  [['',mb([['Dilshod: Starter ends on 30 December.\nYou cancelled it, so nothing more is charged.\nAfter that, new debts go in 1 shop. You can still receive payments in all your shops.','See plans']])]],320],
+ ['3','A plan paid once ends soon','He paid for 3, 6 or 12 months. The same button.',
+  mb([['Dilshod: Starter plan ends on 30 December.\nYour <b>3 months of Starter</b> end on <b>30 December</b>.\n\n<b>Nothing will be charged.</b> You paid for this stretch once and it does not renew by itself.\n\nAfter that day the business moves to <b>Free</b>. Your <b>2 repeating debts</b> will pause; everything you have already recorded stays exactly as it is.\n\nTo keep Starter, buy another stretch before then.']]),
+  [['',mb([['Dilshod: Starter ends on 30 December.\nIt doesn’t renew by itself. To keep it, pay again before then.\nAfter that, new debts go in 1 shop. You can still receive payments in all your shops.','See plans']])]],390],
+ ['4','The plan has ended','Top: he has several shops, so it names the shop Pulo picked, and the button lets him choose another. Bottom: he has one shop, so nothing about shops.',
+  mb([['Dilshod: Starter plan has ended, now on Free.\nYour <b>Starter</b> plan ended on <b>30 December</b>. The business is on <b>Free</b> now.\n\n<b>2 repeating debts have paused.</b> Everything you have already recorded is still here, and every debt in it can still be settled.\n\nYou can start a plan again whenever you like.']]),
+  [['',mb([['Dilshod: Starter has ended.\nNew debts now go in Bakery. You can still receive payments in all your shops.','Choose the shop'],['Dilshod: Starter has ended.\nYou’re on Free now. Everything you recorded is still here.','See plans']])]],330],
+ ['5','A customer gets “payment received”','Today it says “Not right? Tap below.”, but there is no button below. Those words go.',
+  mb([['Bakery: payment received, 100 000 UZS.\nYou now owe 200 000 UZS. Not right? Tap below.']]),
+  [['',mb([['Bakery: payment received, 100 000 UZS.\nYou now owe 200 000 UZS.']])]],150],
+ ['6','A shop closes while a customer’s request waits','Today the customer hears nothing and keeps waiting. Now Pulo tells them once, when the shop closes.',
+  null,[['',mb([['Bakery: request not recorded, 45 000 UZS.\nThe shop has closed. Nothing was added.']])]],150]
 ];}
 
 
