@@ -2,10 +2,17 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "share-pulo-r1.html",
+   "file": "assistant-offer-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Job 19: Share Pulo, (OLD) and (NEW)",
+   "title": "Job 22: an assistant is offered the business, (OLD) and (NEW)",
+   "what": "His Updates card, the offer page, the other assistants' message."
+  },
+  {
+   "file": "share-pulo-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-69 LOCKED: Share Pulo",
    "what": "The pop-up, the row on Me, what the friend gets."
   },
   {

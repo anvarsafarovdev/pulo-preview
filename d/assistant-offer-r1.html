@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>Share Pulo (r1)</title>
+<title>An assistant is offered the business (r1)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -50,7 +50,7 @@
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 19: Share Pulo. OLD on the left, NEW on the right.</b> Your idea of 3 Dec: a person shares Pulo with friends from his own Telegram, with your video. Pulo counts how many businesses come from it, and never sees who got it. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><b>Job 22: your assistant is offered your business. OLD on the left, NEW on the right.</b> You said yes to this on 28 October. Dilshod offers <b>Bakery</b> to his assistant <b>Aziz</b>. <span class="k nw">COMPANION-PROPOSED</span></div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -459,13 +459,25 @@ const meShare=()=>me(true).replace(meRow('Pulo channel'),meRow('Share Pulo')+meR
 const vid='<div style="height:300px;margin:-10px -13px 10px;border-radius:14px 14px 0 0;background:var(--raised);display:grid;place-items:center;align-content:center;gap:10px;color:var(--text-2);font-size:var(--t-2)"><svg viewBox="0 0 48 48" style="width:56px;height:56px"><circle cx="24" cy="24" r="23" fill="var(--text-1)"/><path d="M19.5 15.5v17l14-8.5z" fill="var(--ground)"/></svg><span>your video, 0:45</span></div>';
 const btnT='<div style="margin-top:6px;max-width:260px;background:var(--surface);border-radius:12px;text-align:center;padding:11px;font-size:var(--t-2);font-weight:600">Open Pulo</div>';
 const friend=(v)=>'<div class="pulo-app"><div class="tgc"><div><div class="tgc-m" style="max-width:260px;overflow:hidden">'+(v?vid:'')+'Who owes you, and how much? Pulo remembers, and they see the same. It’s free.</div>'+btnT+'</div></div></div>';
+
+const icn=p=>'<svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px;flex:none;margin-top:1px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;color:var(--text-2)">'+p+'</svg>';
+const HAND='<path d="M5 9h13M15 6l3 3-3 3"/><path d="M19 15H6M9 12l-3 3 3 3"/>',LK='<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',CK='<path d="M4.6 12.6l5 5 9.8-11"/>';
+function updO(card){
+  const seat=(i,l,x)=>'<button type="button" class="hm-tab"'+(x||'')+'><span class="puck">'+i+'</span>'+(l==='Updates'&&card?'<span class="cnt">1</span>':'')+'<span class="lb">'+l+'</span></button>';
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:150px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span>'+seat(I.home,'Home')+seat(I.plus,'Record',' data-seat="create"')+seat(I.bell,'Updates',' aria-current="page"')+seat(I.me,'Me')+'</nav>';
+  const c=card?'<div class="ap-card" data-kind="offer" data-tone="loud"><p class="ap-kind">'+'<svg class="i xs" viewBox="0 0 24 24">'+HAND+'</svg><span class="ap-kind-word">Offers you their business</span><span class="ap-when">Today</span></p><p class="ap-name">Dilshod</p><p class="ap-meta">Bakery · 12 debts · 3 days to answer</p><div class="ap-acts"><button class="ap-yes" type="button" style="grid-column:1/-1">Open the offer</button></div></div>':'<div class="ap-none" style="padding-top:190px"><svg class="i" viewBox="0 0 24 24">'+CK+'</svg><p>You’re all caught up</p></div>';
+  return '<div class="pulo-app"><div class="ap-screen"><header class="ap-appbar"><h1 class="ap-title">Updates</h1></header><div class="ap-body">'+c+'</div>'+dock+'</div></div>';
+}
+const offerP=(t,lines,facts)=>'<div class="pulo-app"><div class="rc-screen"><header class="rc-appbar"><h1 class="rc-title">'+t+'</h1><p class="rc-sub">Dilshod is handing it to you · 3 days to answer</p></header><div class="rc-body"><div class="rc2-facts">'+lines.map(l=>'<p>'+icn(l[0]).replace(l[2]?'color:var(--text-2)':'~','color:var(--in)')+'<span>'+l[1]+'</span></p>').join('')+'</div><p class="rc2-owed">'+facts+'</p></div><div class="rc-foot"><div class="rc2-foot"><button type="button" class="dd-pay" style="width:100%">Hold to accept</button><button type="button" class="dd-cancel" style="width:100%">Decline</button></div></div></div></div>';
+const mon="What it’s owed becomes yours to collect, and what it owes becomes yours to pay.", out="Dilshod is out at once. There is no undo.";
 function pairs(){return [
- ['1','The pop-up','It opens over Home after something good has happened, never at the start and never while he is working. “Share” opens his own Telegram chats; he picks the friend.',
-  null,[['',shareS(homeB())]],780],
- ['2','Me: always there','A row “Share Pulo”, for everyone: owners, assistants and customers.',
-  me(true),[['',meShare()]],1070],
- ['3','What the friend gets','Your video, a short text and one button. Until your video is ready, the same message goes without it.',
-  null,[['with your video',friend(1)],['until it is ready',friend(0)]],560]
+ ['1','Your assistant opens Pulo','You offered Bakery to Aziz, who works there. Today he sees nothing, and the offer ends after 3 days. Now he gets the same card anyone else gets.',
+  updO(false),[['',updO(true)]],640],
+ ['2','He opens the offer','The page you locked on 29 Nov, for everyone. Only the first line is new for him: he already works here, so it says what changes.',
+  offerP('Take over Bakery?',[[CK,'You become the sole owner: every store, debt and contact.',1],[HAND,mon],[LK,out]],'2 stores · 12 debts · owed 2 300 000 UZS'),
+  [['',offerP('Take over Bakery?',[[CK,'You stop being an assistant and become the owner.',1],[HAND,mon],[LK,out]],'2 shops · 12 debts · owed 2 300 000 UZS')]],780],
+ ['3','What the other assistants get','One message. They keep their work and their shops.',
+  null,[['',ma(['Bakery has a new owner: Aziz.\nYour work doesn’t change.'])]],180]
 ];}
 
 
