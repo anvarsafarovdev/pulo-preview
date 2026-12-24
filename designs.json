@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "add-a-shop-one-closed-r1.html",
+   "rev": "r1",
+   "stamp": "24 Dec 2026",
+   "title": "One open and one closed shop: where + Add a shop sits, (OLD) and (NEW)",
+   "what": "One question before MICRO-114."
+  },
+  {
    "file": "buyer-suppliers-locked.html",
    "rev": "LOCKED",
    "stamp": "24 Dec 2026",
