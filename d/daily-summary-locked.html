@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>On Pulo in All shops, and paying while a payment waits (r1)</title>
+<title>OH-65 LOCKED: the morning and evening messages</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -32,10 +32,16 @@
 .rq-card .rq-go,.rql-row .rq-go{flex:none;display:flex;width:auto;height:auto;min-height:0;padding:0;border-radius:0;background:none;color:var(--text-3)}
 
 .tgc{padding:20px 14px;display:grid;gap:10px;align-content:start}.tgc-h{margin:0 0 4px;font-size:var(--t-2);color:var(--text-3)}.tgc-m{background:var(--surface);color:var(--text-1);border-radius:14px;padding:10px 13px;font-size:var(--t-2);line-height:1.45;max-width:300px}
+.ac-screen.mepg .ac-row .k{font-weight:var(--type-body-weight,400)}
+.ac-screen.mepg .ac-row:has(.ac-mark){min-height:64px;padding:13px var(--s4)}
+.ac-screen.mepg .ac-row .ac-mark{width:34px;height:34px}
+.ac-screen.mepg .ac-row:has(.ac-mark) .k{font-size:var(--t-4);line-height:1.2}
+.ac-screen.mepg .ac-row:has(.ac-mark) .d{margin:0;line-height:1.15}
+
 </style>
 </head>
 <body>
-<div class="intro"><b>Jobs 5 and 6: the end of the supplier screens. OLD on the left, NEW on the right.</b> The buyer’s shops <b>Minimarket</b> and <b>Oltin</b> both have the supplier <b>Bakery</b>. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><span class="status lock">LOCKED · OH-65 · 24 Dec</span> <b>The morning and evening messages.</b> Only the approved version is shown. Anvar, 24 Dec: “approved and locked” on each of the three points.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -393,25 +399,35 @@ const gi=p=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
 const QRG='<rect x="4" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.4"/><path d="M13.8 13.8h2.6v2.6M20 13.8v.15M20 17v3h-3.2M13.8 20v-.15"/>';
 const addN=()=>addS('They will send bills to Oltin.').replace('<button type="button" class="dd-pay sk-go">','<div class="asx-facts" style="margin-top:var(--s5)"><p>'+gi(QRG)+'<span>They scan your code to connect.</span></p><p>'+gi(G.check)+'<span>You approve each bill they send.</span></p></div><button type="button" class="dd-pay sk-go" style="margin-top:var(--s6)">');
 
-const conn=(as,go)=>'<div class="pulo-app"><div class="cn-screen"><header class="cn-appbar"><h1 class="cn-title">Connect to a shop</h1></header><div class="cn-body"><div class="cn-card"><div class="cn-mark">'+g(G.store)+'</div><p class="cn-store">Minimarket</p><p class="cn-addr">Chilonzor 12</p></div>'+as+'</div><div class="cn-foot"><p class="cn-why">You can send them bills to approve.</p><button class="cn-go" type="button"'+(go?'':' disabled')+'>'+g(G.check)+' <span>Connect</span></button><button class="cn-not" type="button">Not now</button></div></div></div>';
-const connOne=()=>conn('<p class="cn-lab">You are connecting as</p><div class="cn-as"><span class="v">Bakery</span></div>',true);
-const connAll=()=>conn('<p class="cn-lab">Which of your shops is connecting?</p><div class="sk-rows">'+['Bakery','Non Uyi'].map(n=>'<button type="button" class="ast-row sk-radio" role="radio" aria-checked="false"><span class="txt"><span class="nm">'+n+'</span></span><span class="sk-dot"></span></button>').join('')+'</div>',false);
-const oldBills=(isNew)=>{
-  const r=(n,c)=>'<button type="button" class="ex-row" role="radio" aria-checked="false"><span class="ex-txt"><span class="ex-k">'+n+'</span>'+(c?'<span class="ex-s">Closed</span>':'')+'</span><span class="ex-dot"></span></button>';
-  return supPage({lab:'All shops',owe:'2 000 000',list:[BB[1],BN[0],BB[2]].join('')})+sheet('bz-sheet','<div class="feel-sheet-body"><h3 class="rps-title">Which of your shops supplies Minimarket?</h3><p class="asx-line">The 3 bills you sent before will belong to that shop.'+(isNew?'<br>You can’t change this later.':'')+'</p><div class="ex-rows">'+r('Bakery')+r('Non Uyi')+(isNew?r('Chorsu',1):'')+'</div><button type="button" class="dd-pay" disabled>Save</button></div>');
-};
+const msg=ms=>'<div class="pulo-app"><div class="tgc">'+ms.map(m=>'<div class="tgc-m">'+m.replace(/(\d) (?=\d{3})/g,'$1\u00a0').replace(/ UZS/g,'\u00a0UZS').replace(/^([^:]+):/,(a,b)=>'<b>'+b+'</b>:').replace(/\n/g,'<br>')+'</div>').join('')+'</div></div>';
+const ma=ms=>'<div class="pulo-app"><div class="tgc">'+ms.map(m=>'<div class="tgc-m">'+m.replace(/(\d) (?=\d{3})/g,'$1\u00a0').replace(/ UZS/g,'\u00a0UZS').replace(/\n/g,'<br>')+'</div>').join('')+'</div></div>';
+const GOC='<svg class="ac-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const PENCIL='<svg viewBox="0 0 24 24"><path d="M14.6 5.6l3.8 3.8M4.6 19.4l1-4.6L15.9 4.5a1.9 1.9 0 012.7 0l.9.9a1.9 1.9 0 010 2.7L9.2 18.4z"/></svg>';
+const PERSONF='<svg class="f" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.2"/><path d="M4.2 19.4c0-3.9 3.5-6.6 7.8-6.6s7.8 2.7 7.8 6.6c0 .77-.63 1.4-1.4 1.4H5.6c-.77 0-1.4-.63-1.4-1.4z"/></svg>';
+const PLUS='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+function meRow(k,tail){return '<button type="button" class="ac-row"><span class="txt"><span class="k">'+k+'</span></span>'+(tail||'')+GOC+'</button>';}
+function meSw(k,on){return '<button type="button" class="ac-row ac-switch-row" role="switch" aria-checked="'+on+'"><span class="txt"><span class="k">'+k+'</span></span><span class="ac-switch"></span></button>';}
+function me(sum){
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:211px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span><button type="button" class="hm-tab"><span class="puck">'+I.home+'</span><span class="lb">Home</span></button><button type="button" class="hm-tab" data-seat="create"><span class="puck">'+I.plus+'</span><span class="lb">Record</span></button><button type="button" class="hm-tab"><span class="puck">'+I.bell+'</span><span class="cnt">3</span><span class="lb">Updates</span></button><button type="button" class="hm-tab" aria-current="page"><span class="puck">'+I.me+'</span><span class="lb">Me</span></button></nav>';
+  return '<div class="pulo-app"><div class="ac-screen ac-docked mepg"><header class="ac-appbar"><h1 class="ac-title">Me</h1></header><div class="ac-body">'+
+   '<div class="ac-me ac-me-p"><span class="txt"><span class="nm">Dilshod</span><span class="ph">+998 99 000 12 34</span></span><button class="ac-pen" type="button" aria-label="Rename">'+PENCIL+'</button></div>'+
+   '<p class="ac-lab">Your books</p><div class="ac-rows" role="list">'+
+     '<button type="button" class="ac-row"><span class="ac-mark ac-glyph">'+PERSONF+'</span><span class="txt"><span class="k">Personal</span><span class="d">Your own debts</span></span>'+GOC+'</button>'+
+     '<button type="button" class="ac-row ac-book-on" aria-current="true"><span class="ac-mark">B</span><span class="txt"><span class="k">Bakery</span><span class="d">Business · open</span></span>'+GOC+'</button>'+
+     '<button type="button" class="ac-row"><span class="ac-plus">'+PLUS+'</span><span class="txt"><span class="k">Add a business book</span></span>'+GOC+'</button></div>'+
+   '<div class="ac-rows ac-group">'+meRow('Language','<span class="ac-val">English</span>')+meSw('Dark mode',false)+meSw('Vibration',true)+(sum?meSw('Daily summary',true):'')+meRow('Pulo channel')+meRow('Questions')+meRow('Message the Pulo team')+meRow('Terms of use')+'</div>'+
+   '</div>'+dock+'</div></div>';
+}
 
-const swRow=n=>'<button type="button" class="sw-row"><span class="txt"><span class="nm">'+n+'</span></span></button>';
-const onAll=()=>bAll()+sheet('sw-sheet sw-books','<div class="feel-sheet-body"><h3>Bakery on Pulo</h3><p class="asx-line">Sends bills to</p><div class="sw-stores">'+swRow('Minimarket')+swRow('Oltin')+'</div></div>');
-const onMini=()=>bAll()+sheet('rps-sheet asx-sheet','<div class="feel-sheet-body"><div class="asx"><h2 class="rps-title">Bakery on Pulo</h2><p class="asx-line">Sends bills to Minimarket</p><div class="asx-menu"><button type="button" class="asx-out asx-danger">Disconnect</button></div></div></div>');
-const waitPay=(lab,nw)=>bPay(bNew(),'1 000 000','','',"0").replace('You owe · UZS',lab).replace(/<b>Bakery confirms it first\.<\/b>[^<]*/,(nw?'<b>Enter the amount you paid.</b>500 000 UZS is already waiting for Bakery.':'<b>Enter the amount you paid.</b>Bakery confirms it first.')).replace('class="rps-confirm"','class="rps-confirm" aria-disabled="true"');
 function pairs(){return [
- ['1','The buyer taps “On Pulo” in All shops','Both his shops are connected to this supplier. First he sees which shops, then he opens one. “Move” is not there, because both already have this supplier.',
-  bConn(bAllOld(),'Their bills land at Minimarket','Move to another store'),[['All shops',onAll()],['he taps Minimarket',onMini()],['he taps Disconnect',lite(bAll(),'Disconnect Bakery?','They can’t send new bills to Minimarket.<br>What you owe stays.','','sp-commit','Disconnect','Keep them')]],780],
- ['2','You, the supplier, tap “On Pulo” in All shops','No question here: it names your shops that supply them, and Disconnect always stops all of yours.',
-  onPulo(oldPage(),'Your bills land in','Minimarket','2 000 000','They owe you'),[['',onPulo(pgAll(),'Supplied by','Bakery, Non Uyi','2 000 000','They owe you')]],780],
- ['3','The buyer pays while another payment waits','He owes 1 500 000, and 500 000 is already waiting. The same words as you chose for customers.',
-  waitPay('You owe · UZS'),[['',waitPay('You can still pay · UZS',1)]],780]
+ ['1','09:00, the morning','One message, a line for each shop. A shop with nothing overdue is not in it.',
+  ma(['Good morning. 4 customers are overdue: 1 600 000 UZS.\n2 payments are waiting for you.']),
+  [['',ma(['Good morning. Overdue today:\n\nBakery: 3 people, 1 200 000 UZS\nNon Uyi: 1 person, 400 000 UZS\n\n2 payments are waiting for you.'])],['one shop',ma(['Good morning. Overdue today:\n3 people, 1 200 000 UZS\n\n2 payments are waiting for you.'])]],290],
+ ['2','19:00, the evening','The same way. New debts and payments of the day, for each shop.',
+  ma(['Today at Bakery: 5 new debts, 900 000 UZS.\nPayments received: 4, 650 000 UZS.']),
+  [['',ma(['Today\n\nBakery\n5 new debts: 900 000 UZS\n4 payments: 650 000 UZS\n\nNon Uyi\n2 new debts: 150 000 UZS'])],['one shop',ma(['Today\n5 new debts: 900 000 UZS\n4 payments: 650 000 UZS'])]],290],
+ ['3','Me: one switch for both','On from the start. Only a shop owner has this row.',
+  me(false),[['',me(true)]],1010]
 ];}
 
 
@@ -424,7 +440,7 @@ function fitPairs(){
 function render(){
   document.documentElement.dataset.theme=S.theme;
   const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
-  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="pair">'+(p[3]===null?'':scr('old',p[5],p[3]))+p[4].map(n=>scr('new',p[5],n[1],n[0])).join('')+'</div>').join('');
+  document.getElementById('flow').innerHTML=pairs().map(p=>p[4].map((v,x)=>'<div class="step-h"><h2><span class="n">'+p[0]+(p[4].length>1?'abc'[x]:'')+'</span>'+p[1]+(v[0]?' · '+v[0]:'')+'</h2><p>'+(x?'':p[2])+'</p></div><div class="stage" style="height:'+p[5]+'px">'+v[1]+'</div>').join('')).join('');
   fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
 }
 window.addEventListener('resize',fitPairs);
