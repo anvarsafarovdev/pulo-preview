@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "oh13-buyer-suppliers-r1.html",
+   "rev": "r1",
+   "stamp": "24 Dec 2026",
+   "title": "OH-13 only: the buyer and his suppliers, (OLD) and (NEW)",
+   "what": "9 points: suppliers list, a supplier's page, both shops owing, paying, approving a bill, On Pulo, disconnecting, moving, adding a supplier."
+  },
+  {
    "file": "buyer-shops-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
