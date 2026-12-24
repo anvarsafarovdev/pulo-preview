@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "pulo-paused-r1.html",
+   "rev": "r1",
+   "stamp": "24 Dec 2026",
+   "title": "Job 11: when Pulo is paused, (OLD) and (NEW)",
+   "what": "The owner's Home, the full page, the bot's answer."
+  },
+  {
    "file": "daily-summary-locked.html",
    "rev": "LOCKED",
    "stamp": "24 Dec 2026",
