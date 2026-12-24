@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>After a supplier is moved (r1)</title>
+<title>OH-61 LOCKED: after a supplier is moved</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -31,11 +31,10 @@
 /* PATCH-006, as confirmed in OH-47b: the request card's chevron does not take the request page's black button rule. */
 .rq-card .rq-go,.rql-row .rq-go{flex:none;display:flex;width:auto;height:auto;min-height:0;padding:0;border-radius:0;background:none;color:var(--text-3)}
 
-.tgc{padding:20px 14px;display:grid;gap:10px;align-content:start}.tgc-h{margin:0 0 4px;font-size:var(--t-2);color:var(--text-3)}.tgc-m{background:var(--surface);color:var(--text-1);border-radius:14px;padding:10px 13px;font-size:var(--t-2);line-height:1.45;max-width:300px}
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 2: after a supplier is moved. OLD on the left, NEW on the right.</b> The buyer moved Bakery and Non Uyi from <b>Minimarket</b> to his other shop, <b>Oltin</b>. Minimarket still owes them for old bills. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><span class="status lock">LOCKED · OH-61 · 24 Dec</span> <b>After a supplier is moved to another shop.</b> Only the approved version is shown. Anvar, 24 Dec: “confirmed and locked” on each of the four screens. The buyer moved Bakery and Non Uyi from Minimarket to Oltin; Minimarket still owes them for old bills.</div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -419,7 +418,7 @@ function fitPairs(){
 function render(){
   document.documentElement.dataset.theme=S.theme;
   const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
-  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="pair">'+(p[3]===null?'':scr('old',p[5],p[3]))+p[4].map(n=>scr('new',p[5],n[1],n[0])).join('')+'</div>').join('');
+  document.getElementById('flow').innerHTML=pairs().map(p=>'<div class="step-h"><h2><span class="n">'+p[0]+'</span>'+p[1]+'</h2><p>'+p[2]+'</p></div><div class="stage" style="height:'+p[5]+'px">'+p[4][0][1]+'</div>').join('');
   fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
 }
 window.addEventListener('resize',fitPairs);
