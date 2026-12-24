@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "supplier-last-screens-r1.html",
+   "rev": "r1",
+   "stamp": "24 Dec 2026",
+   "title": "Job 4: the last supplier screens, (OLD) and (NEW)",
+   "what": "Seven points: scanning the code, disconnecting, + Bill in a shop that takes no new debts, a write-off request, the buyer's Home and one bill, the question about old bills. Replaces what was parked on buyer-shops-r1."
+  },
+  {
    "file": "shop-messages-locked.html",
    "rev": "LOCKED",
    "stamp": "24 Dec 2026",
@@ -21,13 +28,6 @@
    "stamp": "24 Dec 2026",
    "title": "OH-60 LOCKED: the buyer and his suppliers (OH-13 redrawn)",
    "what": "Nine points, only the approved versions."
-  },
-  {
-   "file": "buyer-shops-r1.html",
-   "rev": "r1",
-   "stamp": "24 Dec 2026",
-   "title": "DRAWN, NOT APPROVED (parked): Shop to shop: the buyer's side, and what was left of the supplier's, (OLD) and (NEW)",
-   "what": "Points 2-4 and 6-11 are replaced by OH-60 (locked). Points 1, 5 and 12-17 are parked: not approved, never build from them."
   },
   {
    "file": "supplier-shops-locked.html",
