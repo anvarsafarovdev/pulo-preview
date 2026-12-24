@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "supplier-jobs-5-6-r2.html",
+   "rev": "r2",
+   "stamp": "24 Dec 2026",
+   "title": "Jobs 5 and 6, point 2 only: On Pulo for the supplier in All shops",
+   "what": "One line per shop; a long name ends with an ellipsis. Points 1 and 3 of r1 are approved."
+  },
+  {
    "file": "supplier-jobs-5-6-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
