@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>OH-68 LOCKED: sending a scratch book note</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
+<link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
+<link rel="stylesheet" href="kit-1222.css?v=202612233">
+<style>
+/* Every screen is the built app's markup on the built CSS of 23 Dec (be73c70c): HomeScreen (OH-45 card and rows),
+   PersonScreen (OH-48), WhichPaymentSheet, PaySheet (OH-22), ApprovalsScreen and its payment sheet (OH-33).
+   Nothing is restyled. A shop heading in the list is the page’s own .pp-lab line, with its count place (.n) holding the sum. */
+.stage .rv-screen{position:absolute;inset:0;display:flex;flex-direction:column}
+.stage .rv-scroll{flex:1;min-height:0;overflow:hidden}
+.stage .feel-sheet-layer{z-index:20}
+/* Always side by side: OLD left, NEW right (scaled down together on a narrow window). The label is inside the screen. */
+.pair{display:flex;justify-content:center;gap:20px;width:740px;margin:12px auto 0;transform-origin:0 0}
+.pair .stage{margin:0;flex:none;max-width:none}
+.pair .lbl{position:absolute;left:0;right:0;top:0;height:40px;display:grid;place-items:center;font:800 17px -apple-system,system-ui,sans-serif;letter-spacing:.04em;z-index:60}
+.lbl.old{background:#8a8a8a;color:#fff}.lbl.new{background:#1f7a3f;color:#fff}
+.pair .scr{position:absolute;left:0;right:0;top:40px;bottom:0;overflow:hidden;transform:translateZ(0);background:var(--ground)}
+/* The person and shop card's OWN spacing (design/components.css .pp-card: padding 16, 8px above the amount, 4px above the last line).
+   The built CSS lets PlanPage.css's global .pp-card (flex column, gap 12) leak onto it; this undoes the leak. */
+.pp-screen .pp-card{display:block;margin-top:var(--s3);padding:var(--s4)}
+.lbl small{font-size:12px;font-weight:600;letter-spacing:0}
+.step-h{max-width:740px!important}
+.intro{max-width:740px!important}
+/* PATCH-006, as confirmed in OH-47b: the request card's chevron does not take the request page's black button rule. */
+.rq-card .rq-go,.rql-row .rq-go{flex:none;display:flex;width:auto;height:auto;min-height:0;padding:0;border-radius:0;background:none;color:var(--text-3)}
+
+.tgc{padding:20px 14px;display:grid;gap:10px;align-content:start}.tgc-h{margin:0 0 4px;font-size:var(--t-2);color:var(--text-3)}.tgc-m{background:var(--surface);color:var(--text-1);border-radius:14px;padding:10px 13px;font-size:var(--t-2);line-height:1.45;max-width:300px}
+.ac-screen.mepg .ac-row .k{font-weight:var(--type-body-weight,400)}
+.ac-screen.mepg .ac-row:has(.ac-mark){min-height:64px;padding:13px var(--s4)}
+.ac-screen.mepg .ac-row .ac-mark{width:34px;height:34px}
+.ac-screen.mepg .ac-row:has(.ac-mark) .k{font-size:var(--t-4);line-height:1.2}
+.ac-screen.mepg .ac-row:has(.ac-mark) .d{margin:0;line-height:1.15}
+.sk6{padding:var(--s5) var(--gut) 150px;height:100%;overflow:hidden}.sk6 .ac-title{margin:0}.sk6-sub{margin:4px 0 var(--s4);font-size:var(--t-2);color:var(--text-3)}
+.sk6-card{background:var(--surface);border-radius:var(--r-1);padding:var(--s4)}.sk6-l{margin:0 0 2px;font-size:var(--t-2);color:var(--text-2);display:flex;gap:6px;align-items:center}.sk6-t{margin:0;color:var(--out);font-size:var(--t-1);line-height:1.35}.sk6-t b{font-size:var(--t-4);font-weight:700}
+.sk6-oldsw .feel-pill-plate{background:var(--ground)!important;margin:4px;width:calc(50% - 8px)!important;height:calc(100% - 8px)!important}.sk6-oldsw>button[aria-checked=true]{color:var(--text-1)!important;font-weight:400!important}
+.sk6-list{margin-top:var(--s5);display:grid;gap:var(--s5)}.sk6-top{display:flex;align-items:center;gap:8px}.sk6-n{margin:0;flex:1;font-size:var(--t-4);font-weight:700;color:var(--text-1)}.sk6-ic{width:40px;height:40px;border-radius:50%;background:var(--surface);display:grid;place-items:center;color:var(--text-1)}.sk6-ic svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.sk6-d{margin:0;font-size:var(--t-2);color:var(--text-3)}.sk6-a{margin:2px 0 0;font-size:var(--t-2);color:var(--text-3);text-transform:lowercase}.sk6-a b{font-size:var(--t-4);color:var(--out);font-weight:700}.sk6-a.paid b{color:var(--text-1)}
+.sk6-foot{position:absolute;left:0;right:0;bottom:0;padding:var(--s3) var(--gut) var(--s5);background:var(--ground);z-index:3}.sk6-foot .dd-pay{width:100%;margin:0}
+.sk6-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border-radius:var(--r-1);padding:0 var(--s4);min-height:48px;margin-bottom:var(--s3);font-size:var(--t-2);color:var(--text-1)}.sk6-bar button{border:0;background:none;color:var(--text-1);font:inherit;font-weight:700;min-height:48px;padding:0}
+.sk6-ed .rd-amt input,.sk6-ed .rd-amt .feel-rise-ov{color:var(--text-1)!important}
+.sk6-only{margin:var(--s3) 0 0;text-align:center;font-size:var(--t-2);color:var(--text-3)}.sk6-e{margin:200px auto 0;max-width:250px;text-align:center;font-size:var(--t-2);color:var(--text-3);line-height:1.5}
+
+</style>
+</head>
+<body>
+<div class="intro"><span class="status lock">LOCKED · OH-68 · 24 Dec</span> <b>Sending a scratch book note to the person.</b> Only the approved version is shown. Anvar, 24 Dec: “approved and locked” on each of the five points. Laylo owes Akmal 50 000 UZS.</div>
+<div id="flow"></div>
+<div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
+<script src="kit-1222.js?v=202612233"></script>
+<script>
+const MARK="M58.0674 246.667C49.7558 263.967 45.5996 283.344 45.5996 304.8C45.5996 328.4 50.8002 349.8 61.2002 369C71.6002 387.8 86.0005 402.599 104.4 413.399C122.8 424.199 143.4 429.6 166.2 429.6C188.389 429.6 208.382 424.66 226.181 414.78L258.701 447.301C257.286 448.219 255.853 449.119 254.4 450C230 464.4 202.4 471.6 171.6 471.6C144.8 471.6 120.4 466 98.4004 454.8C76.8004 443.2 59.4002 427.999 46.2002 409.199V585.6C46.2002 592.8 43.9996 598.399 39.5996 602.399C35.5997 606.799 30.2002 609 23.4004 609C16.2004 609 10.4 606.799 6 602.399C2.00007 598.399 0 592.8 0 585.6V302.399C0.400028 271.199 7.80023 243.199 22.2002 218.399C23.1381 216.802 24.0952 215.226 25.0732 213.673L58.0674 246.667ZM699.019 140.399C705.819 140.399 711.418 142.6 715.818 147C720.218 151 722.419 156.399 722.419 163.199V445.199C722.419 452.399 720.218 458.2 715.818 462.6C711.418 466.599 705.818 468.6 699.019 468.6C692.219 468.6 686.619 466.6 682.219 462.6C678.219 458.2 676.219 452.399 676.219 445.199V424.758C665.622 436.975 652.823 447.189 637.818 455.399C616.618 466.599 593.018 472.199 567.019 472.199C538.619 472.199 513.218 466.4 490.818 454.8C468.418 442.8 450.619 425.399 437.419 402.6C424.619 379.8 418.219 351.999 418.219 319.199V163.199C418.219 156.8 420.419 151.4 424.818 147C429.218 142.6 434.619 140.399 441.019 140.399C447.819 140.399 453.418 142.6 457.818 147C462.218 151.4 464.419 156.799 464.419 163.199V319.199C464.419 343.999 469.019 364.399 478.219 380.399C487.819 396.399 500.619 408.399 516.619 416.399C533.019 424.399 551.419 428.399 571.818 428.399C591.418 428.399 609.019 424.6 624.619 417C640.619 409.4 653.219 399 662.419 385.8C671.331 373.012 675.927 358.535 676.205 342.369L676.219 340.8V163.199C676.219 156.4 678.219 151 682.219 147C686.619 142.6 692.219 140.399 699.019 140.399ZM1016.41 259.01C1011.5 273.045 1009.04 288.309 1009.04 304.8C1009.04 328.8 1014.25 350.2 1024.65 369C1035.45 387.8 1050.05 402.599 1068.45 413.399C1086.85 424.199 1107.65 429.6 1130.85 429.6C1147.94 429.6 1163.72 426.669 1178.21 420.809L1210.48 453.078C1187.02 465.425 1160.48 471.6 1130.85 471.6C1098.85 471.6 1070.24 464.4 1045.04 450C1019.85 435.6 1000.05 415.8 985.646 390.6C971.246 365.4 964.045 336.8 964.045 304.8C964.045 275.106 970.094 248.436 982.189 224.789L1016.41 259.01ZM841.073 0C847.873 0 853.273 2.19962 857.273 6.59961C861.673 10.5996 863.873 15.9998 863.873 22.7998V364.8C863.873 382 867.273 396 874.073 406.8C881.273 417.6 890.273 423 901.073 423H916.073C922.073 423 926.874 425.2 930.474 429.6C934.074 433.6 935.873 439 935.873 445.8C935.873 452.6 933.273 458.2 928.073 462.6C923.273 466.6 916.873 468.6 908.873 468.6H901.073C885.073 468.6 870.673 464.199 857.873 455.399C845.473 446.599 835.674 434.4 828.474 418.8C821.674 403.2 818.273 385.2 818.273 364.8V22.7998C818.273 15.9998 820.273 10.5996 824.273 6.59961C828.673 2.19966 834.273 4.249e-05 841.073 0ZM1130.85 137.399C1162.85 137.399 1191.25 144.6 1216.04 159C1241.24 173.4 1261.05 193.199 1275.45 218.399C1289.85 243.599 1297.25 272.4 1297.65 304.8C1297.65 336.8 1290.25 365.4 1275.45 390.6C1273.71 393.635 1271.9 396.59 1270.01 399.469L1237.53 366.992C1247.21 348.68 1252.04 327.95 1252.04 304.8C1252.04 280.8 1246.85 259.4 1236.45 240.6C1226.05 221.4 1211.65 206.4 1193.25 195.6C1174.85 184.8 1154.05 179.399 1130.85 179.399C1107.65 179.399 1086.85 184.8 1068.45 195.6C1067.96 195.884 1067.48 196.172 1067 196.462L1035.45 164.915C1038.56 162.851 1041.76 160.88 1045.04 159C1070.24 144.6 1098.85 137.399 1130.85 137.399ZM166.2 137.399C198.2 137.399 226.8 144.8 252 159.6C277.2 174 297 193.8 311.4 219C326.2 244.2 333.6 272.8 333.6 304.8C333.6 335.723 326.703 363.581 312.913 388.376L278.84 354.303C284.946 339.045 288 322.545 288 304.8C288 280.8 282.6 259.4 271.8 240.6C261.4 221.8 247 206.999 228.6 196.199C210.2 184.999 189.4 179.399 166.2 179.399C147.687 179.399 130.625 183.092 115.013 190.476L82.8369 158.3C107.722 144.366 135.51 137.399 166.2 137.399Z";
+const I={
+ moon:'<svg class="i sm moon" viewBox="0 0 24 24"><path d="M20.3 14.3A8.6 8.6 0 019.7 3.7a8.6 8.6 0 1010.6 10.6z"/></svg>',
+ sun:'<svg class="i sm sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.3"/><path d="M12 2.6v2.3M12 19.1v2.3M21.4 12h-2.3M4.9 12H2.6M18.6 5.4l-1.6 1.6M7 17l-1.6 1.6M18.6 18.6L17 17M7 7L5.4 5.4"/></svg>',
+ qr:'<svg class="i sm" viewBox="0 0 24 24"><rect x="4" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.4"/><path d="M13.6 13.6h2.6v2.6h-2.6zM18 18h2v2h-2zM13.6 18.4v1.6M18.4 13.6H20"/></svg>',
+ truckPath:'<rect x="2.6" y="7" width="11" height="9.4" rx="1.4"/><path d="M13.6 10.4h3.6l2.8 3v3h-6.4z"/><circle cx="7" cy="18.4" r="1.8"/><circle cx="17" cy="18.4" r="1.8"/>',
+ go:'<svg class="i sm" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>',
+ dd:'<svg class="dd" viewBox="0 0 24 24"><path d="M5.6 9.2L10.5 14.1Q12 15.6 13.5 14.1L18.4 9.2"/></svg>',
+ inA:'<svg class="i xs" viewBox="0 0 24 24"><path d="M17 7L7 17M16.4 17H7V7.6"/></svg>',
+ outA:'<svg class="i xs" viewBox="0 0 24 24"><path d="M7 17L17 7M7.6 7H17v9.4"/></svg>',
+ mg:'<svg class="i sm mg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.6"/><path d="M19.6 19.6l-3.9-3.9"/></svg>',
+ scan:'<svg class="i sm" viewBox="0 0 24 24"><path d="M4.4 8.6V6.2a1.8 1.8 0 011.8-1.8h2.4"/><path d="M15.4 4.4h2.4a1.8 1.8 0 011.8 1.8v2.4"/><path d="M19.6 15.4v2.4a1.8 1.8 0 01-1.8 1.8h-2.4"/><path d="M8.6 19.6H6.2a1.8 1.8 0 01-1.8-1.8v-2.4"/><path d="M4.4 12h15.2"/></svg>',
+ warn:'<svg class="i xs" viewBox="0 0 24 24"><path d="M10.3 4.9L3.3 17.2a2 2 0 001.7 3h14a2 2 0 001.7-3L13.7 4.9a2 2 0 00-3.4 0z"/><path d="M12 9.6v4M12 16.7v.15"/></svg>',
+ invite:'<svg class="i xs" viewBox="0 0 24 24"><circle cx="10" cy="8.2" r="3.4"/><path d="M3.8 19.4a6.2 6.2 0 0112.4 0"/><path d="M18.4 6.4v5.2M15.8 9h5.2"/></svg>',
+ cam:'<svg class="i xs" viewBox="0 0 24 24"><path d="M3.4 8.6a2 2 0 012-2h1.9l1.3-2h6.8l1.3 2h1.9a2 2 0 012 2v8.8a2 2 0 01-2 2H5.4a2 2 0 01-2-2z"/><circle cx="12" cy="12.8" r="3.4"/></svg>',
+ home:'<svg class="f" viewBox="0 0 24 24"><path d="M11.02 2.79a1.6 1.6 0 011.96 0l7.4 5.75c.39.3.62.77.62 1.26v9.3c0 .99-.8 1.8-1.8 1.8h-3.8a1 1 0 01-1-1v-4.6a2.4 2.4 0 00-4.8 0v4.6a1 1 0 01-1 1H4.8c-1 0-1.8-.81-1.8-1.8V9.8c0-.5.23-.96.62-1.26z"/></svg>',
+ plus:'<svg class="f" viewBox="0 0 24 24"><path d="M12 3.2c.83 0 1.5.67 1.5 1.5v5.8h5.8a1.5 1.5 0 010 3h-5.8v5.8a1.5 1.5 0 01-3 0v-5.8H4.7a1.5 1.5 0 010-3h5.8V4.7c0-.83.67-1.5 1.5-1.5z"/></svg>',
+ bell:'<svg class="f" viewBox="0 0 24 24"><path d="M12 2.6a6.1 6.1 0 00-6.1 6.1v3.7l-1.7 2.9a1.3 1.3 0 001.1 2h13.4a1.3 1.3 0 001.1-2l-1.7-2.9V8.7A6.1 6.1 0 0012 2.6z"/><path d="M9.3 18.9h5.4a2.7 2.7 0 01-5.4 0z"/></svg>',
+ me:'<svg class="f" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.2"/><path d="M4.2 19.4c0-3.9 3.5-6.6 7.8-6.6s7.8 2.7 7.8 6.6c0 .77-.63 1.4-1.4 1.4H5.6c-.77 0-1.4-.63-1.4-1.4z"/></svg>',
+};
+
+/* ── words: the app's own, from copy-uz.ts / copy-uz-cyrl.ts / copy-ru.ts (still-English rows stay English, as in the app) ── */
+const W={
+ en:{book:'Your book today',owe:'They owe me',iowe:'I owe',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'All',owesMe:'Owes me',iOweF:'I owe',overdue:'Overdue',disputed:'Disputed',settled:'Settled',od:d=>'Overdue · '+d+' days',out:'Outstanding',invite:'Invite',home:'Home',record:'Record',updates:'Updates',me:'Me',addSup:'Add a supplier',
+     c:{qr:'Shop QR',sup:'Supplier',mode:'Mode'},
+     d:{A:'Wed, 16 Dec 2026',B:'Wednesday, 16 December',C:'16 Dec · Wednesday'}},
+ uz:{book:'Bugungi daftaringiz',owe:'Menga qarzdor',iowe:'Qarzlarim',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'Hammasi',owesMe:'Menga qarzdor',iOweF:'Suppliers',overdue:'Muddati ötgan',disputed:'Eʼtirozli',settled:'Uzilgan',od:d=>'Muddati ötgan · '+d+' kun',out:'Uzilmagan',invite:'Taklif qiliş',home:'Asosiy',record:'Yoziş',updates:'Updates',me:'Men',addSup:'Add a supplier',
+     c:{qr:'Dökon QR',sup:'Taʼminotçi',mode:'Rejim'},
+     d:{A:'Çor, 16 dek 2026',B:'Çorşanba, 16 dekabr',C:'16 dek · çorşanba'}},
+ cy:{book:'Бугунги дафтарингиз',owe:'Менга қарздор',iowe:'Қарзларим',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'Ҳаммаси',owesMe:'Менга қарздор',iOweF:'Suppliers',overdue:'Муддати ўтган',disputed:'Эътирозли',settled:'Узилган',od:d=>'Муддати ўтган · '+d+' кун',out:'Узилмаган',invite:'Таклиф қилиш',home:'Асосий',record:'Ёзиш',updates:'Updates',me:'Мен',addSup:'Add a supplier',
+     c:{qr:'Дўкон QR',sup:'Таъминотчи',mode:'Режим'},
+     d:{A:'Чор, 16 дек 2026',B:'Чоршанба, 16 декабр',C:'16 дек · чоршанба'}},
+ ru:{book:'Ваш журнал сегодня',owe:'Мне должны',iowe:'Мои долги',overdueN:n=>n+' overdue',bills:'1 bill',people:'People',all:'Все',owesMe:'Мне должны',iOweF:'Suppliers',overdue:'Просрочено',disputed:'Оспорено',settled:'Погашено',od:d=>'Просрочено · '+d+' дней',out:'Не погашено',invite:'Пригласить',home:'Главная',record:'Записать',updates:'Updates',me:'Профиль',addSup:'Add a supplier',
+     c:{qr:'QR магазина',sup:'Поставщик',mode:'Тема'},
+     d:{A:'Ср, 16 дек 2026',B:'Среда, 16 декабря',C:'16 дек · среда'}},
+};
+
+/* ── who ── */
+const ROLES={
+ shop:{name:'Teddys',switcher:true,qr:true,sup:true,scan:true,chips:['all','owesMe','iOweF','overdue','disputed','settled'],
+   cells:[{side:'in',amts:[['6 757 700','UZS','t-5','1.55rem'],['200','USD','t-7','2.05rem']],fact:'od9'},{side:'out',amts:[['249 000','UZS','t-3','1.2rem']],fact:'bill'}],
+   rows:[['Test Supplier','out','249 000',9,0,false],['Walk Assist','in','1 200',3,26.39,true],['Gulnora','in','415 000',9,0,false],['Madina','in','180 000',9,.44,false],['Anvar','in','6 500',17,8.36,false],['Test Plan Customer','in','2 500 000',0,0,true]]},
+ supplier:{name:'Test Supplier',switcher:false,qr:true,sup:true,scan:true,chips:['all','owesMe','iOweF','overdue','settled'],
+   cells:[{side:'in',amts:[['249 000','UZS','t-5','1.6rem']],fact:'od1'},{side:'out',amts:[['0','UZS','t-3','1.2rem']],fact:null}],
+   rows:[['Test Shop Pro','in','249 000',9,0,false]]},
+ customer:{name:'Gulnora',switcher:false,qr:false,sup:false,scan:false,chips:null,solo:true,
+   cells:[{side:'in',amts:[['15 000','UZS','t-5','1.9rem']],fact:'od1'}],
+   rows:[['Laylo Friend','in','15 000',17,0,false],['Kamola','in','8 000',0,0,true],['Bekzod','in','2 000',0,0,true]]},
+ personal:{name:'Laylo',switcher:false,qr:false,sup:false,scan:false,chips:null,solo:true,
+   cells:[{side:'in',amts:[['120 000','UZS','t-5','1.9rem']],fact:null}],
+   rows:[['Sardor','in','100 000',0,0,true],['Dilnoza','in','20 000',4,0,true]]},
+};
+const NUMS={
+ shop:{short:[{side:'in',amts:[['850 000','UZS','t-7','1rem']],fact:'od9'},{side:'out',amts:[['249 000','UZS','t-5','1rem']],fact:'bill'}],
+       long:[{side:'in',amts:[['125 400 000','UZS','t-7','1rem'],['3 200','USD','t-7','1rem']],fact:'od9'},{side:'out',amts:[['249 000','UZS','t-5','1rem']],fact:'bill'}],
+       huge:[{side:'in',amts:[['999 999 999 999','UZS','t-7','1rem'],['999 999','USD','t-7','1rem']],fact:'od9'},{side:'out',amts:[['48 600 000 000','UZS','t-5','1rem']],fact:'bill'}]},
+ shop_huge:null,
+ supplier:{short:[{side:'in',amts:[['249 000','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['0','UZS','t-5','1rem']],fact:null}],
+       long:[{side:'in',amts:[['48 249 000','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['1 500 000','UZS','t-5','1rem']],fact:null}],
+       huge:[{side:'in',amts:[['999 999 999 999','UZS','t-7','1rem']],fact:'od1'},{side:'out',amts:[['2 400 000 000','UZS','t-5','1rem']],fact:null}]},
+};
+const S={screen:'new',role:'shop',nums:'real',big:'A',lang:'en',rows:'now',photo:'new',count:'1',theme:'light'};
+
+function cell(c,w){
+  const lab=c.side==='in'?I.inA+'<span class="hm-book-words">'+w.owe+'</span>':I.outA+'<span class="hm-book-words">'+w.iowe+'</span>';
+  const fact=c.fact==='od9'?'<p class="hm-book-fact late">'+w.overdueN(9)+'</p>':c.fact==='od1'?'<p class="hm-book-fact late">'+w.overdueN(1)+'</p>':c.fact==='bill'?'<p class="hm-book-fact">'+w.bills+'</p>':'<p class="hm-book-fact">&nbsp;</p>';
+  return '<button type="button" class="hm-book-cell tap"><p class="hm-book-lab hm-'+c.side+'">'+lab+'</p><div class="hm-book-amts">'+
+   c.amts.map(a=>'<p class="hm-book-num hm-'+c.side+' cf" data-fit="'+a[2]+'" data-side="'+c.side+'" style="font-size:'+a[3]+'"><span class="fig"><span class="feel-roll">'+a[0]+'</span></span> <span class="cur">'+a[1]+'</span></p>').join('')+'</div>'+fact+'</button>';
+}
+function row(r,w){
+  const [n,side,v,od,pie,inv]=r;
+  const when=od?'<p class="hm-when hot" data-tone="late">'+I.warn+w.od(od)+'</p>':'<p class="hm-when" data-tone="calm">'+w.out+'</p>';
+  return '<div role="button" tabindex="0" class="feel-press hm-person"><div class="hm-top"><p class="hm-name cf">'+n+'</p>'+(S.rows==='right'?'':'<div class="hm-slot">'+(inv?'<button type="button" class="hm-act">'+I.invite+w.invite+'</button>':'')+'</div>')+'</div>'+when+(S.rows==='right'&&inv?'<button type="button" class="hm-act hm-inv">'+I.invite+w.invite+'</button>':'')+
+   '<div class="hm-amts"><div class="hm-amt hm-'+side+'"><span class="v cf">'+v+'</span><span class="c">UZS</span><svg class="hm-pie" viewBox="0 0 20 20"><circle class="tk" cx="10" cy="10" r="7" fill="none" stroke-width="6"/><circle class="fg" cx="10" cy="10" r="7" fill="none" stroke-width="6" stroke-dasharray="'+pie+' 43.98"/></svg><span class="go">'+I.go+'</span></div></div></div>';
+}
+function home(isNew){
+  const R=ROLES[S.role], w=W[isNew?S.lang:'en'];
+  const acts=isNew?'':'<div class="hm-appbar-acts"><button type="button" class="hm-iconbtn" data-act="mode">'+I.moon+I.sun+'</button>'+(R.qr?'<button type="button" class="hm-iconbtn hm-qrbtn">'+I.qr+'</button>':'')+'</div>';
+  const nm=R.switcher?'<button type="button" class="hm-store cf"><span class="nm">'+R.name+I.dd+'</span></button>':'<p class="hm-store cf"><span class="nm">'+R.name+'</span></p>';
+  const top=isNew?'':'<div class="cc-top"><span class="cc-top-l">'+w.book+'</span>'+(R.solo?'':'<span class="cc-top-r">'+R.name+'</span>')+'</div>';
+  const cells=(isNew&&S.nums!=='real'&&NUMS[S.role]&&NUMS[S.role][S.nums])||R.cells;
+  const book='<section class="hm-book'+(R.solo?' solo':'')+'"><span class="cc-ring"></span>'+top+'<div class="cc-grid">'+cells.map(c=>cell(c,w)).join('')+'</div></section>';
+  let circles='';
+  if(isNew){
+    const cs=[];
+    if(R.qr) cs.push('<button type="button" class="hm-circle"><span class="disc">'+I.qr.replace('class="i sm"','')+'</span><span class="lb">'+w.c.qr+'</span></button>');
+    if(R.sup) cs.push('<button type="button" class="hm-circle"><span class="disc"><svg class="truck" viewBox="1.9 6.3 18.8 14.6">'+I.truckPath+'</svg></span><span class="lb">'+w.c.sup+'</span></button>');
+    cs.push('<button type="button" class="hm-circle" data-act="mode"><span class="disc">'+I.moon.replace('class="i sm moon"','class="moon"')+I.sun.replace('class="i sm sun"','class="sun"')+'</span><span class="lb">'+w.c.mode+'</span></button>');
+    circles='<div class="hm-circles">'+cs.join('')+'</div>';
+  }
+  const door=(!isNew&&R.sup)?'<button class="hm-door" type="button"><span class="ic"><svg viewBox="1.9 6.3 18.8 14.6">'+I.truckPath+'</svg></span><span class="t"><span class="k">'+w.addSup+'</span></span><span class="go">'+I.go+'</span></button>':'';
+  const find='<div class="hm-findrow"><div class="hm-find">'+I.mg+'<span class="pfx">+998</span><span class="feel-rise"><input inputmode="numeric" placeholder="90 123 45 67" class="feel-rise-input" type="text"></span></div>'+(R.scan?'<button type="button" class="hm-scan">'+I.scan+'</button>':'')+'</div>';
+  const chips=R.chips?'<div class="feel-pill hm-chiprow hm-chiprow-rest"><span class="feel-pill-plate" style="left:23px;top:12px;width:'+(w.all.length*8+34)+'px;height:38px;border-radius:10px"></span>'+R.chips.map((k,i)=>'<button type="button" aria-pressed="'+(i===0)+'" class="hm-chip">'+w[k]+'</button>').join('')+'</div>':'';
+  const people='<div class="hm-seclab"><span>'+w.people+'</span><span class="n">'+R.rows.length+'</span></div><div class="hm-people r-'+S.rows+'">'+R.rows.map(r=>row(r,w)).join('')+'</div>';
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:6px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span><button type="button" class="hm-tab" aria-current="page"><span class="puck">'+I.home+'</span><span class="lb">'+w.home+'</span></button><button type="button" class="hm-tab" data-seat="create"><span class="puck">'+I.plus+'</span><span class="lb">'+w.record+'</span></button><button type="button" class="hm-tab"><span class="puck">'+I.bell+'</span><span class="cnt">3</span><span class="lb">'+w.updates+'</span></button><button type="button" class="hm-tab"><span class="puck">'+I.me+'</span><span class="lb">'+w.me+'</span></button></nav>';
+  return '<div class="pulo-app"><div class="hm-screen redrawn '+(isNew?'v-new':'v-now')+'"><header class="hm-appbar"><div class="hm-who">'+nm+'</div>'+acts+'</header><div class="hm-body">'+book+circles+door+find+chips+people+'</div><div class="hm-fade"></div>'+dock+'</div></div>';
+}
+function sheet(){
+  const n=+S.count, imgs=['img/standin-photo-1.jpg','img/standin-photo-2.jpg'];
+  let tiles='';
+  const shown=Math.min(n,3);
+  for(let i=0;i<shown;i++){
+    let inner;
+    if(S.photo==='now') inner=I.cam;
+    else if(S.photo==='loading') inner=I.cam;
+    else inner='<img alt="" src="'+imgs[i%2]+'">'+(i===2&&n>3?'<span class="more">+'+(n-3)+'</span>':'');
+    tiles+='<button type="button" class="dpg-ph'+(S.photo==='loading'?' loading':'')+'">'+inner+'</button>';
+  }
+  if(S.photo==='now'){ tiles=''; for(let i=0;i<n;i++) tiles+='<button type="button" class="dpg-ph">'+I.cam+'</button>'; }
+  const ds='<div class="feel-scrim open"></div><div role="dialog" class="feel-sheet open tall ds dso" data-tall="true" style="--feel-sheet-kb:0px"><div class="feel-sheet-grab"></div><div class="feel-sheet-body"><div class="ds-wrap"><div class="ds-body"><div class="ds-lead"><div class="dpg-amt dpg-in"><span class="v" data-fit="t-7">2 700</span><span class="c">UZS</span></div><p class="ds-date">Lenovo Phone · 14 Dec 2026</p><p class="ds-date">Teddys</p></div><div class="ds-cells"><div class="ds-cell"><span class="ds-cell-l">Due</span><span class="ds-cell-v">28 Dec</span><span class="ds-cell-s">in 12 days</span></div><div class="ds-cell"><span class="ds-cell-l">Collected</span><span class="ds-cell-v">0</span><span class="ds-cell-s">of 2 700</span></div></div>'+
+   '<div class="ds-evidence"><div class="dpg-photos ds-photos">'+tiles+'</div></div>'+
+   '<button type="button" class="feel-press ds-hist"><span>History</span>'+I.go+'</button><button type="button" class="dd-pay ds-pay">Record payment</button><div class="ds-close"><div class="ds-quiet"><button type="button" class="ds-q">Write it off</button><button type="button" class="ds-q">Correct amount</button></div></div></div></div></div></div>';
+  const h=home(false);
+  return h.replace(/<\/div><\/div>$/,ds+'</div></div>');
+}
+const SIDE_BY_SIDE_MAX=9999999;
+function fitCard(){ document.querySelectorAll('.v-new .cc-grid').forEach(fitOne); }
+function fitOne(g){
+  const nums=[...g.querySelectorAll('.hm-book-num')]; if(!nums.length) return;
+  const rem=parseFloat(getComputedStyle(document.documentElement).fontSize), MAX=1.6*rem;
+  const solo=g.children.length<2;
+  const big=nums.some(n=>+n.querySelector('.feel-roll').textContent.replace(/\D/g,'')>SIDE_BY_SIDE_MAX);
+  if(!solo&&big) g.setAttribute('data-rows',S.big); else g.removeAttribute('data-rows');
+  const groups=[...g.querySelectorAll('.hm-book-amts')];
+  nums.forEach(n=>n.style.fontSize='100px');
+  const w100=groups.map(a=>a.scrollWidth);
+  nums.forEach(n=>n.style.fontSize='1px');
+  const avail=groups.map(a=>a.closest('.hm-book-cell').getBoundingClientRect().width);
+  const size=Math.floor(Math.min(MAX,...w100.map((w,i)=>avail[i]/w*100*0.97)));
+  nums.forEach(n=>n.style.fontSize=size+'px');
+  groups.forEach(a=>{const f=a.parentElement.querySelector('.hm-book-fact'); if(f) f.style.minWidth=a.getBoundingClientRect().width+'px';});
+}
+
+/* The app's own BookGrid measure (HomeScreen.tsx, OH-45): one size for the card, the largest that fits every cell. */
+function fitOne(g){
+  g.querySelectorAll('.hm-book-num').forEach(n=>{n.style.removeProperty('font-size');n.removeAttribute('data-fit')});
+  const rows=[...g.querySelectorAll('.feel-roll')].some(r=>+r.textContent.replace(/\D/g,'')>9999999)&&g.children.length>1;
+  if(rows) g.setAttribute('data-rows',''); else g.removeAttribute('data-rows');
+  const blocks=[...g.querySelectorAll('.hm-book-cell')].map(c=>({c,a:c.querySelector('.hm-book-amts'),f:c.querySelector('.hm-book-fact')})).filter(b=>b.a);
+  blocks.forEach(b=>b.f&&b.f.style.removeProperty('min-width'));
+  let size=1.6;
+  for(const b of blocks){let r=1.6;for(;r>0.9;r-=0.02){g.style.setProperty('--hm-book-size',r+'rem');if(b.a.scrollWidth<=b.c.clientWidth*0.97)break;}size=Math.min(size,r);}
+  g.style.setProperty('--hm-book-size',size.toFixed(2)+'rem');
+  blocks.forEach(b=>{if(b.f&&b.a.scrollWidth>0)b.f.style.minWidth=b.a.scrollWidth+'px';});
+}
+S.phone='360'; S.lang='en'; S.rows='now';
+const CH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const CLOCK='<svg viewBox="0 0 24 24" aria-hidden="true" data-icon="clock"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.4V12l3 1.8"/></svg>';
+const RCH='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>';
+const fmt=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+function sheet(cls,inner,style){return '<div class="feel-sheet-layer"><div class="feel-scrim open"></div><div role="dialog" class="feel-sheet open '+cls+'"'+(style?' style="'+style+'"':'')+'><div class="feel-sheet-grab"></div>'+inner+'</div></div>';}
+function kp(){return '<div class="kp">'+[1,2,3,4,5,6,7,8,9].map((n,i)=>'<span>'+n+(i?'<small>'+['','ABC','DEF','GHI','JKL','MNO','PQRS','TUV','WXYZ'][i]+'</small>':'')+'</span>').join('')+'<span class="x"></span><span>0</span><span class="x">⌫</span></div>';}
+
+const LEAVES=v=>'Then they owe '+v+' UZS';
+
+/* ══ THE OWNER (HomeScreen, PersonScreen, WhichPaymentSheet, PaySheet, ApprovalsScreen) ══ */
+ROLES.own={switcher:true,qr:true,sup:true,scan:true,chips:['all','owesMe','iOweF','overdue','settled'],cells:[],rows:[]};
+const TRUCK=I.truckPath;
+function ownHome(o){
+  const R=ROLES.own; R.name=o.name; R.rows=o.rows; R.qr=o.qr;
+  R.cells=[{side:'in',amts:[[o.total,'UZS','','']],fact:o.fact},{side:'out',amts:[[o.out||'0','UZS','','']],fact:null}];
+  S.role='own';S.lang='en';S.rows='now';S.nums='real';
+  let h=home(true).replace(/class="lb">(Shop QR|Supplier|Mode)</g,'class="lab">$1<');
+  h=h.replace('<span class="disc"><svg class="truck"','<span class="disc hm-sup"><svg class="truck"').replace(/<button type="button" class="hm-circle"><span class="disc hm-sup">/,'<button type="button" class="hm-circle hm-circle-supplier"><span class="disc">').replace('<span class="cnt">3</span>','<span class="cnt">1</span>');
+  return h.replace(/(left:23px;top:12px;width:)\d+px/,'$1 50px');
+}
+const WARN='<svg class="i xs" viewBox="0 0 24 24"><path d="M12 4.5l8.5 15h-17z"/><path d="M12 10v4M12 17h.01"/></svg>';
+function debt(r){return '<button type="button" class="pp-debt"><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">'+r[0]+'</span> <span class="c">UZS</span></span></span>'+(r[2]?'<span class="pp-d-title">'+r[2]+'</span>':'')+(r[3]?'<span class="pp-d-meta"><span class="pp-state hot">'+WARN+r[1]+'</span></span>':'<span class="pp-d-date">'+r[1]+'</span>')+'<svg class="pp-d-go" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button>';}
+const B=[['500 000','12 Dec · due in 5 days'],['200 000','8 Dec · due today','Flour'],['100 000','Overdue · 22 days','',1]], N=[['400 000','14 Dec · due in 9 days']];
+function person(grouped){
+  const list=grouped?[['Bakery','800 000',B],['Non Uyi','400 000',N]].map(g=>'<div class="pp-lab"><span>'+g[0]+'</span><span class="n">'+g[1]+' UZS</span></div>'+g[2].map(debt).join('')).join(''):[N[0],...B].map(debt).join('');
+  return '<div class="pulo-app"><div class="pp-screen redrawn"><header class="pp-head" data-folded="false"><div class="pp-namerow" data-invite="no"><p class="pp-name cf">Madina</p></div><p class="pp-sub"><span class="pp-num" data-edit="no">+998 99 000 31 20</span></p></header><div class="pp-pane"><section class="pp-card" data-folded="false"><div class="pp-c-top"><p class="pp-c-lab">They owe me</p></div><div class="pp-amt in"><span class="v cf">1 200 000</span><span class="c">UZS</span></div></section>'+(grouped?'':'<div class="pp-lab"><span>Debts</span></div>')+'<div class="pp-list" data-folded="false">'+list+'</div></div><div class="pp-acts"><button type="button" class="pp-pay">+ Payment</button><button type="button" class="pp-new">+ Debt</button></div></div></div>';
+}
+function whichShop(){
+  const r=(n,a)=>'<button type="button" class="wp-row"><span class="wp-label">'+n+'</span><span class="wp-amt in"><span class="v">'+a+'</span> <span class="c">UZS</span></span><svg class="wp-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button>';
+  return person(true)+sheet('dd-sheet dsm','<div class="feel-sheet-body"><h3 class="rps-title wp-title">Which shop is this payment for?</h3><div class="wp-menu">'+r('Bakery','800 000')+r('Non Uyi','400 000')+'</div></div>');
+}
+function ownPay(o){
+  const v=o.typed||'';
+  const inner='<div class="rps"><div class="rps-scroll"><h2 class="rps-title">Payment from Madina</h2><div class="rps-bal"><span>'+o.ref+' · UZS</span><b class="rps-in">'+o.owe+'</b></div><div class="rps-field rps-in"><span class="feel-rise"><input class="feel-rise-input" type="text" inputmode="numeric" value="'+v+'" readonly'+(v?'':' placeholder="0"')+'><span class="feel-rise-ov">'+[...v].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')+'</span></span><p class="cur">UZS</p></div></div><div class="rps-foot"><div class="rps-after" data-tone="'+(o.err?'err':'idle')+'"><span><b>'+o.head+'</b>'+(o.body||'')+'</span></div><button type="button" class="rps-confirm"'+(o.off?' aria-disabled="true"':'')+'>Confirm payment</button></div></div>';
+  return person(o.grouped)+sheet('tall rise-kb rps-sheet pay-sheet',inner,'--sheet-kb:290px')+kp();
+}
+function upd(o){
+  const seat=(i,l,x)=>'<button type="button" class="hm-tab"'+(x||'')+'><span class="puck">'+i+'</span>'+(l==='Updates'?'<span class="cnt">1</span>':'')+'<span class="lb">'+l+'</span></button>';
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:150px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span>'+seat(I.home,'Home')+seat(I.plus,'Record',' data-seat="create"')+seat(I.bell,'Updates',' aria-current="page"')+seat(I.me,'Me')+'</nav>';
+  const card='<div class="ap-card" data-dir="in" data-tone="loud"><p class="ap-kind"><svg class="i xs" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 19.5c.6-3.6 3.4-5.6 7-5.6s6.4 2 7 5.6"/></svg><span class="ap-kind-word">Paid</span><span class="ap-when">Today</span></p><p class="ap-name">Madina</p><p class="ap-amt"><span class="ap-fig">300 000</span> <span class="ap-cur">UZS</span></p>'+(o.shop?'<p class="ap-for">For: '+o.shop+'</p>':'')+'<p class="ap-after">'+o.leaves+'</p><div class="ap-acts"><button class="ap-yes" type="button">Confirm</button><button class="ap-no" type="button">Dispute</button></div></div>';
+  const page='<div class="pulo-app"><div class="ap-screen"><header class="ap-appbar"><h1 class="ap-title">Updates</h1></header><div class="ap-body">'+card+'</div>'+dock+'</div></div>';
+  const cell=(l,v,c)=>'<div class="ds-cell'+(c||'')+'"><span class="ds-cell-l">'+l+'</span><span class="ds-cell-v">'+v+'</span></div>';
+  return page+sheet('ap-sheet','<div class="feel-sheet-body"><div class="ap-pay-head"><p class="ap-pay-who">Madina paid</p><p class="ap-pay-amt"><span class="v">300 000</span><span class="c">UZS</span></p><p class="ap-pay-date">23 Dec</p>'+(o.shop?'<p class="ap-pay-date">'+o.shop+'</p>':'')+'</div><div class="ds-cells ap-pay-cells" data-count="2">'+cell('They owe now',o.now)+cell('After you confirm',o.after,' ap-pay-after')+'</div><div class="ap-go"><button type="button" class="ap-commit">Confirm</button><button type="button" class="ap-cancel">Not now</button></div></div>');
+}
+const RALL=[['Madina','in','1 200 000',22,0,false],['Bekzod','in','250 000',0,0,false],['Gulnora','in','150 000',0,0,false]], RNON=[['Madina','in','400 000',0,0,false],['Gulnora','in','150 000',0,0,false]];
+
+/* ── the person page inside one shop, and in All shops ── */
+const page2=(lab,fig,of,label,list)=>'<div class="pulo-app"><div class="pp-screen redrawn"><header class="pp-head" data-folded="false"><div class="pp-namerow" data-invite="no"><p class="pp-name cf">Madina</p></div><p class="pp-sub"><span class="pp-num" data-edit="no">+998 99 000 31 20</span></p></header><div class="pp-pane"><section class="pp-card" data-folded="false"><div class="pp-c-top"><p class="pp-c-lab">They owe me'+(lab?' · '+lab:'')+'</p></div><div class="pp-amt in"><span class="v cf">'+fig+'</span><span class="c">UZS</span></div>'+(of?'<p class="pp-of">'+of+'</p>':'')+'</section><div class="pp-lab"><span>'+label+'</span></div><div class="pp-list" data-folded="false">'+list+'</div></div><div class="pp-acts"><button type="button" class="pp-pay">+ Payment</button><button type="button" class="pp-new">+ Debt</button></div></div></div>';
+const inBakery=()=>page2('Bakery','800 000','Also owes at Non Uyi','Debts',B.map(debt).join(''));
+const PCH='<svg class="pp-d-go" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const shopRow=(n,a,l,late)=>'<button type="button" class="pp-debt"><span class="pp-d-title" style="margin:0 0 2px">'+n+'</span><span class="pp-d-top"><span class="pp-d-amt cf in"><span class="v">'+a+'</span> <span class="c">UZS</span></span></span>'+(late?'<span class="pp-d-meta"><span class="pp-state hot">'+WARN+l+'</span></span>':'<span class="pp-d-date">'+l+'</span>')+PCH+'</button>';
+const inAll=()=>page2('All shops','1 200 000','','Shops',shopRow('Bakery','800 000','Overdue · 22 days',1)+shopRow('Non Uyi','400 000','Due 1 Jan'));
+function pickPay(){
+  const r=(n,a)=>'<button type="button" class="wp-row"><span class="wp-label">'+n+'</span><span class="wp-amt in"><span class="v">'+a+'</span> <span class="c">UZS</span></span><svg class="wp-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button>';
+  return inAll()+sheet('dd-sheet dsm','<div class="feel-sheet-body"><h3 class="rps-title wp-title">Which shop is this payment for?</h3><div class="wp-menu">'+r('Bakery','800 000')+r('Non Uyi','400 000')+'</div></div>');
+}
+function payOn(base,ref,owe,head,body){
+  const inner='<div class="rps"><div class="rps-scroll"><h2 class="rps-title">Payment from Madina</h2><div class="rps-bal"><span>'+ref+' · UZS</span><b class="rps-in">'+owe+'</b></div><div class="rps-field rps-in"><span class="feel-rise"><input class="feel-rise-input" type="text" inputmode="numeric" value="" readonly placeholder="0"><span class="feel-rise-ov"></span></span><p class="cur">UZS</p></div></div><div class="rps-foot"><div class="rps-after" data-tone="idle"><span><b>'+head+'</b>'+body+'</span></div><button type="button" class="rps-confirm" aria-disabled="true">Confirm payment</button></div></div>';
+  return base+sheet('tall rise-kb rps-sheet pay-sheet',inner,'--sheet-kb:290px')+kp();
+}
+/* ── Record from the bottom bar, in All shops ── */
+const DDN='<svg class="i" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg>';
+function recordOld(){
+  return '<div class="pulo-app" style="bottom:290px;height:auto!important"><div class="rd-screen rd-own-foot"><div class="rd-body" style="overflow:hidden"><div class="rd-top"><h1 class="rd-title">Record a debt</h1><button type="button" class="rd-plan press">PRO</button></div>'+
+  '<div class="rd-amt rd-sec"><span class="feel-rise"><input class="feel-rise-input cf" type="text" placeholder="0" readonly><span class="feel-rise-ov"></span></span><button type="button" class="rd-cur press"><span>UZS</span>'+DDN+'</button></div>'+
+  '<div class="rd-who rd-sec dim"><span class="pfx">+998</span><input type="text" placeholder="90 123 45 67" readonly></div><div class="rd-store"><span style="flex:1">Choose a store</span>'+DDN+'</div><div class="rd-card rd-sec dim"><div class="rd-due"><b>When is it due?</b></div><div class="rd-wheel" data-unset=""><div class="rd-track" style="overflow:hidden"><div style="flex:0 0 calc(50% - 26px)"></div>'+[0,1,2,3,4,5].map(n=>'<div class="rd-item">'+n+'</div>').join('')+'</div></div></div></div>'+
+  '<div class="rd-foot"><p class="rd-why"></p><button type="button" class="rd-save" aria-disabled="true">Next</button></div></div></div>'+kp();
+}
+function recordNew(){
+  const r=n=>'<button type="button" class="sw-row"><span class="txt"><span class="nm">'+n+'</span></span></button>';
+  return ownHome({name:'All shops',qr:false,total:'1 600 000',fact:'od1',rows:RALL})+sheet('sw-sheet sw-books','<div class="feel-sheet-body"><h3>Which shop is this debt for?</h3><div class="sw-stores">'+r('Bakery')+r('Non Uyi')+'</div></div>');
+}
+/* ── the customer's Payments list ── */
+function pays(shop,owe,rows){
+  return '<div class="pulo-app"><div class="rv-screen"><div class="rv-scroll"><h1 class="cs-title">'+shop+'</h1><section class="rv-hero cs-tot"><p class="rv-k">You owe</p><p class="rv-amt">'+owe+' <span class="rv-cur">UZS</span></p></section><div class="cc-seg" role="group"><button type="button" aria-pressed="false">Debts</button><button type="button" aria-pressed="true">Payments</button></div><div class="cs-list">'+rows.map(r=>'<button class="cs-card cs-tap" type="button"><span class="cs-card-body"><p class="cs-amt g">'+r[0]+'<span class="cur">UZS</span></p><p class="cs-r2">'+r[1]+'</p></span><span class="cs-chev">'+CH+'</span></button>').join('')+'</div></div></div></div>';
+}
+const PART='2 Dec · part of a 500 000 payment';
+
+/* ══ THE OWNER AS THE SUPPLIER ══ (HomeScreen SuppliedRow, SupplierShopScreen, SendBillScreen, ApprovalsScreen supplied card) */
+const noRing=h=>{const k=h.indexOf('hm-person');const a=h.indexOf('<svg',h.indexOf('class="c"',k));const seg=h.slice(k);const m=seg.match(/<span class="c">UZS<\/span>([\s\S]*?)<span class="go">/);return m?h.slice(0,k)+seg.replace(m[1],''):h;};
+const supHome=o=>noRing(ownHome({name:o.name,qr:o.qr!==false,total:o.total,fact:'od1',rows:[['Minimarket','in',o.sup,0,0,false],['Madina','in',o.mad,22,0,false]]}));
+const LINK='<svg viewBox="0 0 24 24"><path d="M10.2 13.8a3.6 3.6 0 005.1 0l3-3a3.6 3.6 0 00-5.1-5.1l-.9.9"/><path d="M13.8 10.2a3.6 3.6 0 00-5.1 0l-3 3a3.6 3.6 0 005.1 5.1l.9-.9"/></svg>';
+const bill=(a,l,t)=>'<button type="button" class="pp-debt"><span class="pp-d-top"><span class="pp-d-amt cf '+(t||'in')+'"><span class="v">'+a+'</span> <span class="c">UZS</span></span></span><span class="pp-d-date pp-d-cut">'+l+'</span>'+PCH+'</button>';
+const BB=[bill('300 000','Sent 23 Dec · waiting for them','t2'),bill('1 000 000','20 Dec · due in 7 days'),bill('500 000','10 Dec · due in 2 days')], BN=[bill('500 000','18 Dec · due in 5 days')];
+function supPage(o){
+  return '<div class="pulo-app"><div class="pp-screen redrawn ssp-screen"><header class="pp-head"><div class="pp-namerow"><p class="pp-name cf">Minimarket</p></div><p class="pp-sub"><span>+998 99 000 55 10</span><button type="button" class="sk-pill">'+LINK+'On Pulo<svg viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button></p></header><div class="pp-pane"><section class="pp-card"><div class="pp-c-top"><p class="pp-c-lab">They owe me'+(o.lab?' · '+o.lab:'')+'</p></div><div class="pp-amt in"><span class="v cf">'+o.owe+'</span><span class="c">UZS</span></div>'+(o.of?'<p class="pp-of">'+o.of+'</p>':'')+'</section><div class="pp-list"><p class="ssp-label">'+(o.head||'Bills')+'</p>'+o.list+'</div><div class="pp-acts"><button type="button" class="pp-pay">+ Bill</button></div></div></div></div>';
+}
+const oldPage=()=>supPage({owe:'2 000 000',list:[BB[0],BB[1],BN[0],BB[2]].join('')});
+const pgB=()=>supPage({lab:'Bakery',owe:'1 500 000',of:'Also owes at Non Uyi',list:BB.join('')});
+const pgAll=()=>supPage({lab:'All shops',owe:'2 000 000',head:'Shops',list:shopRow('Bakery','1 500 000','Due in 2 days')+shopRow('Non Uyi','500 000','Due in 5 days')});
+const pickSw=(base,q)=>{const r=n=>'<button type="button" class="sw-row"><span class="txt"><span class="nm">'+n+'</span></span></button>';return base+sheet('sw-sheet sw-books','<div class="feel-sheet-body"><h3>'+q+'</h3><div class="sw-stores">'+r('Bakery')+r('Non Uyi')+'</div></div>');};
+function sendBill(line){
+  const I2=p=>'<svg class="i sm" viewBox="0 0 24 24">'+p+'</svg>';
+  const wheel=[4,5,6,7,8,9,10].map(n=>'<div class="rd-item" data-d="'+Math.min(Math.abs(n-7),3)+'">'+n+'</div>').join('');
+  return '<div class="pulo-app"><div class="rd-screen" data-dir="in"><header class="rd-appbar"><div class="rd-head"><h1 class="rd-title">Send a bill</h1></div></header><div class="rd-body"><div class="sp-pickwrap"><select class="sp-pick"><option>Minimarket</option></select><svg class="i" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></div><p class="bl-store">'+line+'</p><div class="rd-amt"><span class="feel-rise bl-amt"><input class="feel-rise-input" type="text" value="1 000 000" readonly data-fit="t-7"><span class="feel-rise-ov">'+[...'1 000 000'].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')+'</span></span><span class="rd-cur"><span>UZS</span>'+DDN+'</span></div><div class="rd-wheelbox" data-retired="false"><div class="rd-wheelhead"><span class="l">In 7 days</span><span class="r">31 Dec 2026</span></div><div class="rd-wheel"><div class="rd-hl"></div><div class="rd-track" style="overflow:hidden;justify-content:center;padding:0">'+wheel+'</div></div></div><div class="rd-small"><button type="button" class="rd-opt press">'+I2('<path d="M4 6.4h5.2l5.6 11.2H20"/><path d="M4 17.6h5.2l2.2-4.4"/><path d="M17 3.8l3 2.6-3 2.6"/><path d="M17 15l3 2.6-3 2.6"/>')+'Installments</button><button type="button" class="rd-opt press">'+I2('<path d="M5 6.6h14M5 12h14M5 17.4h8.4"/>')+'Add note</button></div></div><div class="rd-foot"><p class="rd-why">It goes on their book once they accept.</p><button type="button" class="dd-pay">Send the bill</button></div></div></div>';
+}
+function onPulo(base,l,v,owe,own){
+  return base+sheet('rps-sheet asx-sheet','<div class="feel-sheet-body"><div class="asx"><p class="ssp-on">On Pulo</p><h2 class="rps-title ssp-shop cf">Minimarket</h2><div class="ds-cells ssp-cells"><div class="ds-cell"><span class="ds-cell-l">'+l+'</span><span class="ds-cell-v ssp-store">'+v+'</span></div><div class="ds-cell"><span class="ds-cell-l">'+own+'</span><span class="ds-cell-v ssp-owe cf">'+owe+'</span><span class="ds-cell-s">1 bill waiting</span></div></div><div class="asx-menu"><button type="button" class="asx-out asx-danger">Disconnect</button></div></div></div>');
+}
+function billSheet(base,line){
+  return base+sheet('ds dso','<div class="feel-sheet-body"><div class="ds-wrap"><div class="ds-body"><div class="ds-lead"><div class="dpg-amt dpg-in"><span class="v">1 000 000</span><span class="c">UZS</span></div><p class="ds-date">Bill · 20 Dec 2026</p><p class="ds-date">'+line+'</p></div><div class="ds-cells ssp-cells"><div class="ds-cell"><span class="ds-cell-l">Due</span><span class="ds-cell-v">31 Dec</span><span class="ds-cell-s">in 7 days</span></div><div class="ds-cell"><span class="ds-cell-l">Collected</span><span class="ds-cell-v">0</span><span class="ds-cell-s">of 1 000 000</span><span class="ssp-bar"></span></div></div><button type="button" class="ds-hist"><span>History</span><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button></div></div></div>');
+}
+const SHOPG='<svg class="i xs" viewBox="0 0 24 24"><path d="M4 9.4L5.4 4.8h13.2L20 9.4a3 3 0 01-5.3 2 3 3 0 01-5.4 0 3 3 0 01-5.3-2z"/><path d="M5.4 11.4V19.2h13.2v-7.8"/></svg>';
+function supUpd(o){return upd(o).replace(/<p class="ap-kind">[\s\S]*?<span class="ap-kind-word">Paid</,'<p class="ap-kind">'+SHOPG+'<span class="ap-kind-word">Paid you<').replace('class="ap-name">Madina<','class="ap-name">Minimarket<').replace('Madina paid','Minimarket paid').replace(/23 Dec</g,'24 Dec<');}
+function ask(){
+  const r=(n,on)=>'<button type="button" class="ex-row" role="radio" aria-checked="'+on+'"><span class="ex-txt"><span class="ex-k">'+n+'</span></span><span class="ex-dot"></span></button>';
+  return supPage({lab:'All shops',owe:'2 000 000',list:[BB[1],BN[0],BB[2]].join('')})+sheet('bz-sheet','<div class="feel-sheet-body"><h3 class="rps-title">Which of your shops supplies Minimarket?</h3><p class="asx-line">The 3 bills you sent before will belong to that shop.</p><div class="ex-rows">'+r('Bakery',false)+r('Non Uyi',false)+'</div><button type="button" class="dd-pay" disabled>Save</button></div>');
+}
+
+/* ══ THE BUYER ══ (HomeScreen, PersonScreen payable, PaySheet, ApprovalsScreen bill card, DebtSheet, SuppliersScreen, SupplierSheets, ConnectSupplierScreen) */
+const g=p=>'<svg class="i sm" viewBox="0 0 24 24">'+p+'</svg>';
+const G={check:'<path d="M4.6 12.6l5 5 9.8-11"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.6V12l2.9 1.9"/>',eye:'<path d="M2.6 12S6.2 5.8 12 5.8 21.4 12 21.4 12 17.8 18.2 12 18.2 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.8"/>',ban:'<circle cx="12" cy="12" r="8.2"/><path d="M6.2 6.2l11.6 11.6"/>',info:'<circle cx="12" cy="12" r="8.4"/><path d="M12 11.2v5M12 8.1h.15"/>',send:'<path d="M21.4 3.4L11 13.8M21.4 3.4l-6.6 18-3.8-7.6-7.6-3.8z"/>',lock:'<rect x="5" y="10.4" width="14" height="9.6" rx="2.4"/><path d="M8.2 10.4V7.6a3.8 3.8 0 017.6 0v2.8"/>',store:'<path d="M4 9.4L5.4 4.8h13.2L20 9.4a3 3 0 01-5.3 2 3 3 0 01-5.4 0 3 3 0 01-5.3-2z"/><path d="M5.4 11.4V19.2h13.2v-7.8"/>',box:'<path d="M4.4 8.2L12 4.4l7.6 3.8v7.6L12 19.6l-7.6-3.8z"/><path d="M4.4 8.2L12 12l7.6-3.8M12 12v7.6"/>',cash:'<rect x="2.8" y="6.4" width="18.4" height="11.2" rx="2.2"/><circle cx="12" cy="12" r="2.6"/><path d="M6.4 12h.15M17.45 12h.15"/>'};
+const bHome=rows=>ownHome({name:'Minimarket',qr:true,total:'640 000',out:'2 000 000',fact:null,rows:[...rows,['Jasur','in','640 000',0,0,false]]});
+const bl=(a,l)=>bill(a,'Bill · '+l,'out');
+const X1=bl('1 000 000','20 Dec · due in 7 days'),X2=bl('500 000','10 Dec · due in 2 days'),Y1=bl('500 000','18 Dec · due in 5 days');
+function bPage(o){
+  return '<div class="pulo-app"><div class="pp-screen redrawn"><header class="pp-head" data-folded="false"><div class="pp-namerow" data-invite="no"><p class="pp-name cf">'+(o.name||'Bakery')+'</p></div><p class="pp-sub"><span class="pp-num" data-edit="no">+998 99 000 12 34</span><button type="button" class="sk-pill">'+LINK+'On Pulo<svg viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button></p></header><div class="pp-pane"><section class="pp-card" data-folded="false"><div class="pp-c-top"><p class="pp-c-lab">I owe'+(o.lab?' · '+o.lab:'')+'</p></div><div class="pp-amt out"><span class="v cf">'+o.owe+'</span><span class="c">UZS</span></div></section><div class="pp-lab"><span>Debts</span></div><div class="pp-list" data-folded="false">'+o.list+'</div></div><div class="pp-acts"><button type="button" class="pp-pay">'+g(G.cash).replace('i sm','i xs')+'Pay</button></div></div></div>';
+}
+const bOld=()=>bPage({owe:'2 000 000',list:X1+Y1+X2}), bNew=()=>bPage({lab:'Minimarket',owe:'1 500 000',list:X1+X2});
+function bPay(base,owe,typed,err,left){
+  const inner='<div class="rps"><div class="rps-scroll"><h2 class="rps-title">Pay Bakery</h2><div class="rps-bal"><span>You owe · UZS</span><b class="rps-out">'+owe+'</b></div><div class="rps-field rps-out"><span class="feel-rise"><input class="feel-rise-input" type="text" value="'+typed+'" readonly><span class="feel-rise-ov">'+[...typed].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')+'</span></span><p class="cur">UZS</p></div></div><div class="rps-foot"><div class="rps-after" data-tone="'+(err?'err':'idle')+'"><span>'+(err?'<b>You owe '+owe+' UZS.</b>You cannot pay more than that.':'<b>Bakery confirms it first.</b>Then you owe '+left+' UZS.')+'</span></div><button type="button" class="rps-confirm"'+(err?' aria-disabled="true"':'')+'>Send to Bakery</button></div></div>';
+  return base+sheet('tall rise-kb rps-sheet pay-sheet',inner,'--sheet-kb:290px')+kp();
+}
+function bUpd(line,sub,open){
+  const seat=(i,l,x)=>'<button type="button" class="hm-tab"'+(x||'')+'><span class="puck">'+i+'</span>'+(l==='Updates'?'<span class="cnt">1</span>':'')+'<span class="lb">'+l+'</span></button>';
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:150px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span>'+seat(I.home,'Home')+seat(I.plus,'Record',' data-seat="create"')+seat(I.bell,'Updates',' aria-current="page"')+seat(I.me,'Me')+'</nav>';
+  const page='<div class="pulo-app"><div class="ap-screen"><header class="ap-appbar"><h1 class="ap-title">Updates</h1></header><div class="ap-body"><div class="ap-card" data-kind="bill" data-dir="out" data-tone="loud"><p class="ap-kind">'+g(G.box).replace('i sm','i xs')+'<span class="ap-kind-word">Sent you a bill</span><span class="ap-when">Yesterday</span></p><p class="ap-name">Bakery</p><p class="ap-amt"><span class="ap-fig">300 000</span> <span class="ap-cur">UZS</span></p>'+(line?'<p class="ap-for">'+line+'</p>':'')+'<div class="ap-acts"><button class="ap-yes" type="button">Approve</button><button class="ap-no" type="button">Dispute</button></div></div></div>'+dock+'</div></div>';
+  const f=(p,t)=>'<p>'+g(p).replace('<svg ','<svg style="width:15px;height:15px;flex:none;margin-top:3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round" ')+'<span>'+t+'</span></p>';
+  return page+sheet('ap-sheet','<div class="feel-sheet-body"><h3>Approve this bill?</h3><div class="ap-facts">'+f(G.check,sub)+f(G.clock,'Until you approve, neither record changes.')+'</div><div class="ap-go"><button type="button" class="ap-commit">Approve</button><button type="button" class="ap-cancel">Not now</button></div></div>');
+}
+function bDebt(base,line){
+  return base+sheet('ds dso','<div class="feel-sheet-body"><div class="ds-wrap"><div class="ds-body"><div class="ds-lead"><div class="dpg-amt dpg-out"><span class="v">1 000 000</span><span class="c">UZS</span></div><p class="ds-date">20 Dec 2026</p><p class="ds-date">'+line+'</p></div><div class="ds-cells"><div class="ds-cell"><span class="ds-cell-l">Due</span><span class="ds-cell-v">31 Dec</span><span class="ds-cell-s">in 7 days</span></div><div class="ds-cell"><span class="ds-cell-l">Paid</span><span class="ds-cell-v">0</span><span class="ds-cell-s">of 1 000 000</span></div></div><button type="button" class="ds-hist"><span>History</span><svg viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round"><path d="M9.4 5.4L14.9 10.5Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button><button type="button" class="dd-pay ds-pay">Pay</button></div></div></div>');
+}
+function sList(rows){
+  const r=x=>'<button type="button" class="ac-row"><span class="txt"><span class="k">'+x[0]+'</span><span class="d">'+x[1]+'</span></span><svg class="ac-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button>';
+  return '<div class="pulo-app"><div class="ac-screen skl-screen"><header class="ac-appbar"><h1 class="ac-title">Suppliers</h1></header><div class="ac-body"><div class="ac-rows">'+rows.map(r).join('')+'<button type="button" class="ac-row"><span class="ac-plus"><svg viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13"/></svg></span><span class="txt"><span class="k">Add a supplier</span></span><svg class="ac-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button></div></div></div></div>';
+}
+const bConn=(base,l,mv)=>base+sheet('rps-sheet asx-sheet','<div class="feel-sheet-body"><div class="asx"><h2 class="rps-title">Bakery on Pulo</h2><p class="asx-line">'+l+'</p><div class="asx-menu"><button type="button" class="asx-out">'+mv+'</button><button type="button" class="asx-out asx-danger">Disconnect</button></div></div></div>');
+const fx=(p,b,t)=>'<p>'+g(p)+'<span>'+(b?'<b>'+b+'</b> ':'')+t+'</span></p>';
+const disc=(base,t,sub,rows,go,keep)=>base+sheet('sp-sheet','<div class="feel-sheet-body"><h3>'+t+'</h3>'+(sub?'<p class="sub">'+sub+'</p>':'')+'<div class="sp-fx">'+rows+'</div><div class="sp-go"><button class="sp-commit" type="button">'+go+'</button><button class="sp-cancel" type="button">'+keep+'</button></div></div>');
+const buyDisc=(base,a,b)=>disc(base,'Disconnect Bakery?',a,fx(G.eye,'Every debt and payment you have with them stays exactly as it is,','and stays visible to both of you.')+fx(G.ban,b,'That is the only thing that stops.')+fx(G.info,'You can reconnect any time, in a week or in two years.','It comes back the same, with the same history.'),'Disconnect them','Keep the connection');
+
+/* ── added: move, add a supplier, All shops, messages ── */
+const QR=`<svg viewBox="0 0 35 35" class="segno"><path class="qrline" stroke="#000" d="M3 3.5h7m1 0h4m2 0h1m1 0h5m1 0h7m-29 1h1m5 0h1m1 0h2m1 0h1m1 0h2m1 0h3m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m2 0h5m4 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h3m2 0h1m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m3 0h3m1 0h2m1 0h3m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h3m1 0h1m2 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h2m3 0h2m1 0h2m-21 1h1m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m2 0h4m1 0h1m2 0h1m1 0h2m-29 1h1m1 0h4m1 0h2m1 0h1m1 0h1m3 0h5m1 0h3m3 0h1m-29 1h1m1 0h2m1 0h3m1 0h1m2 0h1m1 0h1m1 0h3m7 0h2m-28 1h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h3m4 0h1m1 0h3m3 0h1m-29 1h2m1 0h1m2 0h2m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m5 0h2m-27 1h1m1 0h1m2 0h1m4 0h2m1 0h5m1 0h2m1 0h1m3 0h3m-26 1h2m1 0h4m1 0h4m1 0h1m1 0h4m1 0h1m2 0h3m-26 1h3m1 0h3m6 0h1m3 0h2m2 0h1m2 0h1m-28 1h2m1 0h4m1 0h4m2 0h2m3 0h3m1 0h3m1 0h1m-27 1h5m1 0h2m1 0h1m1 0h2m1 0h1m1 0h1m2 0h1m2 0h1m1 0h3m-28 1h1m2 0h1m1 0h3m1 0h1m1 0h1m3 0h2m3 0h1m3 0h1m1 0h1m-23 1h2m3 0h1m2 0h1m1 0h1m1 0h4m1 0h1m1 0h2m1 0h1m-26 1h3m1 0h2m3 0h2m1 0h1m1 0h4m1 0h7m-19 1h1m2 0h1m1 0h1m4 0h1m1 0h1m3 0h5m-29 1h7m1 0h1m2 0h3m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h1m1 0h3m5 0h1m1 0h1m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h1m2 0h2m1 0h1m2 0h5m1 0h3m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h6m2 0h1m4 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h2m2 0h4m3 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m3 0h2m3 0h1m1 0h4m1 0h1m-28 1h7m1 0h2m1 0h2m1 0h1m3 0h3m1 0h1m4 0h1"/></svg>`;
+const sup2=()=>sList([['Bakery','Sends bills to Minimarket'],['Non Uyi','Sends bills to Minimarket']]);
+const moveS=(base,sub,lab,b1,b2)=>base+sheet('sp-sheet','<div class="feel-sheet-body"><h3>Move Bakery?</h3><p class="sub">'+sub+'</p><div class="sp-fx"><div class="sp-movepick"><span class="k">'+lab+'</span><div class="sp-pickwrap"><select class="sp-pick"><option>Oltin</option></select><svg class="i" viewBox="0 0 24 24"><path d="M6 9.5l6 6 6-6"/></svg></div></div>'+fx(G.eye,'Bills they have already sent stay where they are.',b1)+fx(G.ban,'They are not asked and not told.','You decide which '+b2+' works with each supplier.')+fx(G.info,'You can move it with money still outstanding.','Existing debts don\'t need to be settled first.')+'</div><div class="sp-go"><button class="sp-primary" type="button">Move them</button><button class="sp-cancel" type="button">Leave it</button></div></div>');
+const addS=(q,rows)=>sheet('rps-sheet asx-sheet sk-sheet','<div class="feel-sheet-body"><div class="asx"><h2 class="rps-title">Add a supplier</h2><p class="asx-line">'+q+'</p>'+(rows?'<div class="sk-rows">'+rows.map((n,i)=>'<button type="button" class="ast-row sk-radio" role="radio" aria-checked="'+(i===0)+'"><span class="txt"><span class="nm">'+n+'</span></span><span class="sk-dot"></span></button>').join('')+'</div>':'')+'<button type="button" class="dd-pay sk-go">Show my code</button></div></div>');
+const codeS=n=>sheet('rps-sheet asx-sheet sk-sheet','<div class="feel-sheet-body"><div class="asx" data-supplier-sheet="E"><h2 class="rps-title">Show them this code</h2><p class="asx-line">They scan it to send bills to '+n+'.</p><div class="sk-qr"><div class="sp-qrbox">'+QR+'</div></div><p class="sk-expiry">Works until 31 Dec</p><div class="asx-menu"><button type="button" class="asx-out">Copy link</button></div></div></div>');
+const oRow=(n,a,l)=>shopRow(n,a,l).replace('pp-d-amt cf in','pp-d-amt cf out');
+const O1=bl('400 000','19 Dec · due in 6 days');
+const bAll=()=>bPage({lab:'All shops',owe:'1 900 000',list:oRow('Minimarket','1 500 000','Due in 2 days')+oRow('Oltin','400 000','Due in 6 days')}).replace('<span>Debts</span>','<span>Shops</span>');
+const bAllOld=()=>bPage({owe:'2 400 000',list:X1+O1+Y1+X2});
+const bWhich=()=>{const r=(n,a)=>'<button type="button" class="wp-row"><span class="wp-label">'+n+'</span><span class="wp-amt out"><span class="v">'+a+'</span> <span class="c">UZS</span></span><svg class="wp-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button>';return bAll()+sheet('dd-sheet dsm','<div class="feel-sheet-body"><h3 class="rps-title wp-title">Which shop is paying?</h3><div class="wp-menu">'+r('Minimarket','1 500 000')+r('Oltin','400 000')+'</div></div>');};
+const bAlso=()=>bNew().replace('</section>','<p class="pp-of">Oltin also owes them</p></section>');
+const chat=ms=>'<div class="pulo-app"><div class="tgc"><p class="tgc-h">Pulo in Telegram</p>'+ms.map(m=>'<div class="tgc-m">'+m.replace(/\n/g,'<br>')+'</div>').join('')+'</div></div>';
+const wOff=(line,left)=>{
+  const h=bUpd('','').replace(/<div class="feel-sheet-layer">[\s\S]*$/,'');
+  return h.replace(/<div class="ap-card"[\s\S]*?(?=<\/div><nav class="hm-dock">)/,'<div class="ap-card" data-dir="in" data-tone="loud"><p class="ap-kind">'+g(G.store).replace('i sm','i xs')+'<span class="ap-kind-word">Asks to close your bill</span><span class="ap-when">Today · your bill of 10 Dec</span></p><p class="ap-name">Minimarket</p><p class="ap-amt"><span class="ap-fig">500 000</span> <span class="ap-cur">UZS</span></p>'+(line?'<p class="ap-for">'+line+'</p>':'')+'<p class="ap-after">'+left+'</p><div class="ap-acts"><button class="ap-yes" type="button">Agree</button><button class="ap-no" type="button">Refuse</button></div></div>');
+};
+function connect(o){
+  return '<div class="pulo-app"><div class="cn-screen"><header class="cn-appbar"><h1 class="cn-title">'+o.t+'</h1><p class="cn-sub">'+o.s+'</p></header><div class="cn-body"><p class="cn-lab">'+o.c+'</p><div class="cn-card"><div class="cn-mark">'+g(G.store)+'</div><p class="cn-store">Minimarket</p><p class="cn-addr">Chilonzor 12</p><p class="cn-biz">'+o.b+'</p></div><p class="cn-lab">You are connecting as</p><div class="cn-as"><span class="v">'+o.as+'</span></div><p class="cn-lab">Before you tap connect</p><div class="cn-scope"><p class="hd">'+g(G.lock)+' <span>Every bill you send them lands at Minimarket</span></p><p>'+o.x+'</p></div></div><div class="cn-foot"><p class="cn-why">Connecting does not share your prices, customers, or other suppliers.</p><button class="cn-go" type="button">'+g(G.check)+' <span>Connect</span></button><button class="cn-not" type="button">Not now</button></div></div></div>';
+}
+const plus2=()=>supPage({lab:'Non Uyi',owe:'500 000',of:'Also owes at Bakery',list:BN.join('')});
+function pairsAll(){return [
+ ['1','Home of Minimarket','He owes two shops, so he sees two rows, each by its own name. His “I owe” total does not change.',
+  bHome([['Bakery','out','2 000 000',0,0,false]]),[['',bHome([['Bakery','out','1 500 000',0,0,false],['Non Uyi','out','500 000',0,0,false]])]],780],
+ ['2','Bakery’s page','Only what he owes Bakery. The card also says which of his own shops owes it: Minimarket. Non Uyi has its own page. Bills from before this change stay on one page, and he can pay them, until you say which of your shops they belong to.',
+  bOld(),[['',bNew()]],780],
+ ['3','He pays Bakery','He types 1 800 000. It was accepted and spread over both shops. Now it is refused, because he owes Bakery 1 500 000.',
+  bPay(bOld(),'2 000 000','1 800 000',false,'200 000'),[['',bPay(bNew(),'1 500 000','1 800 000',true)]],780],
+ ['4','A bill arrives: he approves it','The card and the sheet say both shops.',
+  bUpd('','Adds 300 000 UZS to what you owe Bakery.'),[['',bUpd('From Bakery to Minimarket','Adds 300 000 UZS to what Minimarket owes Bakery.')]],780],
+ ['5','One debt from a bill','The same line you approved on the supplier’s side.',
+  bDebt(bOld(),'Minimarket'),[['',bDebt(bNew(),'From Bakery to Minimarket')]],780],
+ ['6','His suppliers list','One row for each shop that supplies him, by its own name.',
+  sList([['Bakery','Bills land at Minimarket']]),[['',sup2()]],560],
+ ['7','“On Pulo”, on Bakery’s page','Only the words change.',
+  bConn(bOld(),'Their bills land at Minimarket','Move to another store'),[['',bConn(bNew(),'Sends bills to Minimarket','Move to another shop')]],640],
+ ['8','He disconnects','He connected to the supplier once, so this stops both of its shops. Now it says so.',
+  buyDisc(bOld(),'They stop being able to send bills into your book. Nothing already recorded changes.','They cannot send you new bills.'),[['',buyDisc(bNew(),'Bakery and Non Uyi belong to one owner. Both stop sending bills to Minimarket.','They cannot send you new bills.')]],780],
+ ['9','He moves the supplier to his other shop, Oltin','It stays private, as you ruled. Now it names both supplier shops, because both move. Only his shops that do not have this supplier yet are offered.',
+  moveS(bOld(),'Their bills land at Minimarket today. Pick where they should land from now on.','Their bills will land at','A debt stays attached to the store where it was recorded.','store'),[['',moveS(bNew(),'Bakery and Non Uyi send bills to Minimarket today. Pick the shop for new bills.','Send new bills to','They are still paid from Minimarket.','shop')]],780],
+ ['10','He adds a supplier for Oltin','With Oltin open there is nothing to choose: the code is for Oltin. From All shops it still asks which shop.',
+  sList([['Bakery','Bills land at Minimarket']])+addS('Which store will they supply?',['Minimarket','Oltin']),[['Oltin is open',sList([])+addS('They will send bills to Oltin.')],['the code',sList([])+codeS('Oltin')],['from All shops',sup2()+addS('Which shop will they supply?',['Oltin','Minimarket'])]],780],
+ ['11','Later, when both his shops owe Bakery','In All shops: one row for each of his shops. “Pay” asks which shop is paying. With Minimarket open, a line says that Oltin also owes.',
+  bAllOld(),[['All shops',bAll()],['he taps Pay',bWhich()],['Minimarket is open',bAlso()]],780],
+ ['12','His messages in Telegram','Both shops are named. The rest of each message is the same.',
+  chat(['Bakery: new bill 300 000 UZS.\nNothing is added to what you owe until you approve it.','Bakery: corrected bill 250 000 UZS.\nPlease review and approve it.']),[['',chat(['Bakery to Minimarket: new bill 300 000 UZS.\nNothing is added to what you owe until you approve it.','Bakery to Minimarket: corrected bill 250 000 UZS.\nPlease review and approve it.'])]],420],
+ ['13','You, the supplier, connect to Minimarket','The old words said one connection covers their whole business. Now each of their shops connects you itself, and you can bill it from any of your shops.',
+  connect({t:'Connect to a store',s:'Someone sent you their store’s code',c:'The code opens this store',b:'One of 2 stores belonging to Minimarket',as:'Bakery',x:'To keep a separate ledger for another store, ask the client for that specific store’s code. By default, one connection covers their entire business.'}),[['',connect({t:'Connect to a shop',s:'Someone sent you their shop’s code',c:'The code opens this shop',b:'One of their 2 shops',as:'Bakery and Non Uyi',x:'You can bill it from any of your shops. To bill their other shop, ask for that shop’s code.'})]],780],
+ ['14','You, the supplier, disconnect','The same for your side: it stops both of your shops.',
+  disc(oldPage(),'Disconnect Minimarket?','',fx(G.info,'','Only Minimarket can restart this. Ask them for a new code.'),'Disconnect','Keep it'),[['',disc(pgB(),'Disconnect Minimarket?','',fx(G.ban,'','Bakery and Non Uyi can no longer send them bills.')+fx(G.info,'','Only Minimarket can restart this. Ask them for a new code.'),'Disconnect','Keep it')]],700],
+ ['15','You tap “+ Bill” in a shop that takes no new debts','After a plan ended, as you ruled: it cannot send bills, but it is still paid.',
+  null,[['',plus2()+sheet('','<div class="feel-sheet-body"><div class="up-hero"><span class="ic"><svg class="i" viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M12 4.5 14.3 9.5l5.2.6-3.9 3.6 1.1 5.2L12 16.2l-4.7 2.7 1.1-5.2-3.9-3.6 5.2-.6z"/></svg></span><h3 class="rd-h3-flush">No new bills from Non Uyi</h3></div><p class="sub">Sending bills from Non Uyi needs Starter. You can still receive payments here.</p><div class="dd-go"><button type="button" class="rr-go">Send from Bakery</button><button type="button" class="dd-cancel">See plans</button></div></div>')]],700],
+ ['16','He asks you to write off a bill','The card says both shops, and what is left is only for Bakery.',
+  wOff('','Agreeing leaves a remaining balance of 1 500 000 UZS with them.'),[['',wOff('From Bakery to Minimarket','Then they owe Bakery 1 000 000 UZS.')]],560],
+ ['17','Your messages in Telegram, as the supplier','They say which of your shops, and what is owed to that shop only.',
+  chat(['Minimarket: bill approved, 300 000 UZS.\nThey now owe you 2 300 000 UZS.','Minimarket says they paid you 300 000 UZS.\nConfirm it, or dispute it if it\'s not right.','Minimarket: bill disputed, 300 000 UZS.\nThe bill is unchanged. You can send a corrected one.','Minimarket asks to write off a bill of 500 000 UZS.\nNothing changes until you agree.']),[['',chat(['Minimarket: bill from Bakery approved, 300 000 UZS.\nThey now owe Bakery 1 800 000 UZS.','Minimarket says they paid Bakery 300 000 UZS.\nConfirm it, or dispute it if it\'s not right.','Minimarket: bill from Bakery disputed, 300 000 UZS.\nThe bill is unchanged. You can send a corrected one.','Minimarket asks to write off a bill of 500 000 UZS from Bakery.\nNothing changes until you agree.'])]],560]
+];}
+/* ── r2: the three commented sheets ── */
+const lite=(base,t,sub,mid,btn,go,no)=>base+sheet('sp-sheet','<div class="feel-sheet-body"><h3>'+t+'</h3><p class="sub">'+sub+'</p>'+mid+'<div class="sp-go"><button class="'+btn+'" type="button">'+go+'</button><button class="sp-cancel" type="button">'+no+'</button></div></div>');
+const radios=a=>'<div class="sk-rows">'+a.map((n,i)=>'<button type="button" class="ast-row sk-radio" role="radio" aria-checked="'+(i===0)+'"><span class="txt"><span class="nm">'+n+'</span></span><span class="sk-dot"></span></button>').join('')+'</div>';
+const gi=p=>'<svg viewBox="0 0 24 24">'+p+'</svg>';
+const QRG='<rect x="4" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="13.6" y="4" width="6.4" height="6.4" rx="1.4"/><rect x="4" y="13.6" width="6.4" height="6.4" rx="1.4"/><path d="M13.8 13.8h2.6v2.6M20 13.8v.15M20 17v3h-3.2M13.8 20v-.15"/>';
+const addN=()=>addS('They will send bills to Oltin.').replace('<button type="button" class="dd-pay sk-go">','<div class="asx-facts" style="margin-top:var(--s5)"><p>'+gi(QRG)+'<span>They scan your code to connect.</span></p><p>'+gi(G.check)+'<span>You approve each bill they send.</span></p></div><button type="button" class="dd-pay sk-go" style="margin-top:var(--s6)">');
+
+const msg=ms=>'<div class="pulo-app"><div class="tgc">'+ms.map(m=>'<div class="tgc-m">'+m.replace(/(\d) (?=\d{3})/g,'$1\u00a0').replace(/ UZS/g,'\u00a0UZS').replace(/^([^:]+):/,(a,b)=>'<b>'+b+'</b>:').replace(/\n/g,'<br>')+'</div>').join('')+'</div></div>';
+const ma=ms=>'<div class="pulo-app"><div class="tgc">'+ms.map(m=>'<div class="tgc-m">'+m.replace(/(\d) (?=\d{3})/g,'$1\u00a0').replace(/ UZS/g,'\u00a0UZS').replace(/\n/g,'<br>')+'</div>').join('')+'</div></div>';
+const GOC='<svg class="ac-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg>';
+const PENCIL='<svg viewBox="0 0 24 24"><path d="M14.6 5.6l3.8 3.8M4.6 19.4l1-4.6L15.9 4.5a1.9 1.9 0 012.7 0l.9.9a1.9 1.9 0 010 2.7L9.2 18.4z"/></svg>';
+const PERSONF='<svg class="f" viewBox="0 0 24 24"><circle cx="12" cy="7.6" r="4.2"/><path d="M4.2 19.4c0-3.9 3.5-6.6 7.8-6.6s7.8 2.7 7.8 6.6c0 .77-.63 1.4-1.4 1.4H5.6c-.77 0-1.4-.63-1.4-1.4z"/></svg>';
+const PLUS='<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
+function meRow(k,tail){return '<button type="button" class="ac-row"><span class="txt"><span class="k">'+k+'</span></span>'+(tail||'')+GOC+'</button>';}
+function meSw(k,on){return '<button type="button" class="ac-row ac-switch-row" role="switch" aria-checked="'+on+'"><span class="txt"><span class="k">'+k+'</span></span><span class="ac-switch"></span></button>';}
+function me(sum){
+  const dock='<nav class="hm-dock"><span class="feel-pill-plate hm-dock-plate" style="left:211px;top:4px;width:68px;height:54px;margin-top:0;border-radius:24px"></span><button type="button" class="hm-tab"><span class="puck">'+I.home+'</span><span class="lb">Home</span></button><button type="button" class="hm-tab" data-seat="create"><span class="puck">'+I.plus+'</span><span class="lb">Record</span></button><button type="button" class="hm-tab"><span class="puck">'+I.bell+'</span><span class="cnt">3</span><span class="lb">Updates</span></button><button type="button" class="hm-tab" aria-current="page"><span class="puck">'+I.me+'</span><span class="lb">Me</span></button></nav>';
+  return '<div class="pulo-app"><div class="ac-screen ac-docked mepg"><header class="ac-appbar"><h1 class="ac-title">Me</h1></header><div class="ac-body">'+
+   '<div class="ac-me ac-me-p"><span class="txt"><span class="nm">Dilshod</span><span class="ph">+998 99 000 12 34</span></span><button class="ac-pen" type="button" aria-label="Rename">'+PENCIL+'</button></div>'+
+   '<p class="ac-lab">Your books</p><div class="ac-rows" role="list">'+
+     '<button type="button" class="ac-row"><span class="ac-mark ac-glyph">'+PERSONF+'</span><span class="txt"><span class="k">Personal</span><span class="d">Your own debts</span></span>'+GOC+'</button>'+
+     '<button type="button" class="ac-row ac-book-on" aria-current="true"><span class="ac-mark">B</span><span class="txt"><span class="k">Bakery</span><span class="d">Business · open</span></span>'+GOC+'</button>'+
+     '<button type="button" class="ac-row"><span class="ac-plus">'+PLUS+'</span><span class="txt"><span class="k">Add a business book</span></span>'+GOC+'</button></div>'+
+   '<div class="ac-rows ac-group">'+meRow('Language','<span class="ac-val">English</span>')+meSw('Dark mode',false)+meSw('Vibration',true)+(sum?meSw('Daily summary',true):'')+meRow('Pulo channel')+meRow('Questions')+meRow('Message the Pulo team')+meRow('Terms of use')+'</div>'+
+   '</div>'+dock+'</div></div>';
+}
+
+
+
+const X_='<svg viewBox="0 0 24 24"><path d="M6.6 6.6l10.8 10.8M17.4 6.6L6.6 17.4"/></svg>', PN='<svg viewBox="0 0 24 24"><path d="M14.6 5.6l3.8 3.8M4.6 19.4l1-4.6L15.9 4.5a1.9 1.9 0 012.7 0l.9.9a1.9 1.9 0 010 2.7L9.2 18.4z"/></svg>';
+const OUTA='<svg class="i sm" viewBox="0 0 24 24" style="width:14px;height:14px;fill:none;stroke:var(--out);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+const nRow=(n,d,a,c,paid)=>'<div class="sk6-row"><div class="sk6-top"><p class="sk6-n">'+n+'</p>'+(paid?'':'<span class="sk6-ic">'+X_+'</span><span class="sk6-ic">'+PN+'</span>')+'</div><p class="sk6-d">'+d+'</p><p class="sk6-a'+(paid?' paid':'')+'"><b>'+a+'</b> '+c+'</p></div>';
+const AK=nRow('Akmal Qobilov','25 May 2026','50 000','UZS'),SH=nRow('Shahnoza Rahimova','2 Nov 2026','200 000','UZS'),BO=nRow('Bobur Aliyev','14 Nov 2026','3 500','USD');
+const PD=nRow('Dilfuza Karimova','Paid · 12 Nov 2026','120 000','UZS',1)+nRow('Sanjar Tursunov','Paid · 3 Oct 2026','1 000','USD',1);
+function sb6(o){
+  const tot=(o.tot||[['250 000','UZS'],['3 500','USD']]).map(t=>'<p class="sk6-t"><b>'+t[0]+'</b> '+t[1]+'</p>').join('');
+  const sw='<div class="feel-pill sb-switch'+(o.old?' sk6-oldsw':'')+'" style="position:relative;margin-top:var(--s3)"><span class="feel-pill-plate" style="left:'+(o.paid?'50%':'0')+';top:0;width:50%;height:100%"></span><button type="button" role="radio" aria-checked="'+!o.paid+'" style="position:relative">I owe</button><button type="button" role="radio" aria-checked="'+!!o.paid+'" style="position:relative">Paid</button></div>';
+  return '<div class="pulo-app"><div class="sk6"><h1 class="ac-title">Debt scratch book</h1><p class="sk6-sub">'+(o.old?'Laylo · only you see this':'Only you see this')+'</p>'+(o.empty?'':'<div class="sk6-card"><p class="sk6-l">'+OUTA+' I owe</p>'+tot+'</div>'+sw)+(o.empty?'<p class="sk6-e">'+o.empty+'</p>':'<div class="sk6-list">'+o.rows+'</div>')+'</div><div class="sk6-foot">'+(o.bar?'<div class="sk6-bar"><span>'+o.bar+'</span><button type="button">Undo</button></div>':'')+'<button type="button" class="dd-pay">Add a debt</button></div></div>';
+}
+const edit6=()=>'<div class="pulo-app"><div class="rd-screen sk6-ed"><div class="rd-body"><div class="rd-top"><h1 class="rd-title">Edit debt</h1></div><div class="rd-amt"><span class="feel-rise"><input class="feel-rise-input" type="text" value="50 000" readonly data-fit="t-7"><span class="feel-rise-ov">'+[...'50 000'].map(c=>'<span>'+(c===' '?'&nbsp;':c)+'</span>').join('')+'</span></span><span class="rd-cur"><span>UZS</span>'+DDN+'</span></div><div class="rd-phone"><input value="Akmal Qobilov" readonly></div><div class="rd-phone"><span class="pre">+998</span><input placeholder="90 123 45 67" readonly></div><p class="sk6-only">Only you see this note.</p></div><div class="sk6-foot"><button type="button" class="dd-pay">Save</button><button type="button" class="asx-out" style="margin-top:var(--s3)">Mark as paid</button></div></div></div>';
+
+const TG='<svg class="i sm" viewBox="0 0 24 24" style="width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round"><path d="M21.4 3.4L11 13.8M21.4 3.4l-6.6 18-3.8-7.6-7.6-3.8z"/></svg>';
+const NOTE='<svg class="i sm" viewBox="0 0 24 24"><path d="M6 4.4h12v15.2H6z"/><path d="M9 9h6M9 12.6h6M9 16.2h3.4"/></svg>';
+const wheel=()=>{const h=sendBill('x');const a=h.indexOf('<div class="rd-wheelbox');const t=document.createElement('div');t.innerHTML=h;return t.querySelector('.rd-wheelbox').outerHTML;};
+const amtR='<p class="sk6-a" style="margin:var(--s4) 0 0;text-transform:none"><b style="font-size:var(--t-6)">50 000</b> UZS</p>';
+const sendS=(old)=>sb6({old:old,rows:AK+SH+BO})+sheet('','<div class="feel-sheet-body"><h3 class="rps-title">Send to Akmal?</h3><p class="asx-line">'+(old?'He records it, then you confirm.':'If they accept, it becomes a real debt for both of you.')+'</p>'+amtR+(old?'<div class="dd-go"><button type="button" class="dd-pay" style="width:100%">Send invite</button><button type="button" class="dd-pay" style="width:100%;margin-top:var(--s3);background:var(--raised);color:var(--text-1);font-weight:400">Not now</button></div>':'<div class="dd-go"><button type="button" class="dd-pay" style="width:100%">Send in Telegram</button><button type="button" class="dd-cancel">Not now</button></div>')+'</div>');
+const stRow=(t,c)=>AK.replace('25 May 2026','<span style="color:var(--'+c+');font-weight:600">'+t+'</span>');
+const waitRow=()=>stRow('Sent today · waiting','wait-ink').replace(/<span class="sk6-ic">[\s\S]*?<\/span>/g,'');
+const waitS=()=>sb6({rows:waitRow()+SH+BO})+sheet('','<div class="feel-sheet-body"><h3 class="rps-title">Waiting for Akmal</h3><p class="asx-line">Sent today. The link works for 14 days.</p>'+amtR+'<div class="dd-go"><button type="button" class="dd-pay" style="width:100%">Send again</button><button type="button" class="dd-cancel">Take it back</button></div></div>');
+const akP=()=>'<div class="pulo-app"><div class="dd-screen rq-screen"><div class="dd-body rq-body"><p class="rq-k">'+NOTE+'<span>Owes you</span><span class="rq-when">Today</span></p><p class="rq-name">Laylo</p><p class="rq-meta">+998 99 000 45 45</p><p class="rq-amt"><span class="v">50 000</span><span class="c">UZS</span></p><p class="rq-lab">When is it due?</p>'+wheel()+'</div><div class="dd-foot rq-foot"><p class="rq-after">Adds 50 000 UZS, due 31 Dec.</p><button type="button" class="rq-go" style="width:100%;border:0;border-radius:var(--r-1);background:var(--text-1);color:var(--ground)">Accept</button><button type="button" class="rq-no">Decline</button></div></div></div>';
+const homeP=()=>{const K=ROLES.own,R=ROLES.own=Object.assign({},K,{name:'Personal',switcher:true,qr:false,sup:false,scan:false,chips:null,solo:true,cells:[{side:'out',amts:[['50 000','UZS','','']],fact:null}],rows:[['Akmal Qobilov','out','50 000',0,0,false]]});S.role='own';S.lang='en';S.rows='now';S.nums='real';const h=home(true).replace(/class="lb">Mode</g,'class="lab">Mode<').replace('<span class="cnt">3</span>','<span class="cnt">1</span>');ROLES.own=K;return h;};
+function pairs(){return [
+ ['1','She taps a note','“Send in Telegram” opens her own chats, so no phone number is needed. She picks the person.',
+  sendS(1),[['',sendS(0)]],780],
+ ['2','The note waits','Its date line says so. ✕ and the pencil are hidden, so the note can’t change while Akmal is reading it. A tap opens this sheet.',
+  null,[['the list',sb6({rows:waitRow()+SH+BO})],['she taps it',waitS()]],780],
+ ['3','What Akmal gets, and what he sees','The page is the one a shop uses to approve a customer’s request. He picks the date, because a real debt must have one. A new person first gives a number and accepts the Terms.',
+  null,[['in Telegram',ma(['Laylo owes you 50 000 UZS.\nAccept it in Pulo, so you both have the same record.\n\n[ Open Pulo ]'])],['he opens it',akP()]],780],
+ ['4','He accepts','The note leaves the scratch book. It is now a real debt on her Home, and in Akmal’s book.',
+  null,[['her message',ma(['Akmal accepted: 50 000 UZS.\nDue 31 Dec. It’s now in both your books.'])],['her Home',homeP()]],780],
+ ['5','He declines, or never answers','The note stays hers, as before. She can send it again, change it or delete it.',
+  null,[['declined',sb6({rows:stRow('Declined today','out')+SH+BO})],['14 days, no answer',sb6({rows:stRow('No answer','text-3')+SH+BO})]],780]
+];}
+
+
+
+
+
+function fitPairs(){
+  document.querySelectorAll('.pair').forEach(p=>{const W=p.children.length*380-20,w=Math.min(1,(document.documentElement.clientWidth-16)/W);p.style.width=W+'px';p.style.transform=w<1?'scale('+w+')':'none';p.style.marginLeft=w<1?'8px':'auto';p.style.marginBottom=w<1?(-(1-w)*p.offsetHeight)+'px':'0';});
+}
+function render(){
+  document.documentElement.dataset.theme=S.theme;
+  const scr=(k,h,x,sub)=>'<div class="stage" style="height:'+(h+40)+'px"><div class="lbl '+k+'"><span>('+k.toUpperCase()+')'+(sub?' <small>'+sub+'</small>':'')+'</span></div><div class="scr">'+x+'</div></div>';
+  document.getElementById('flow').innerHTML=pairs().map(p=>p[4].map((v,x)=>'<div class="step-h"><h2><span class="n">'+p[0]+(p[4].length>1?'ab'[x]:'')+'</span>'+p[1]+(v[0]?' · '+v[0]:'')+'</h2><p>'+(x?'':p[2])+'</p></div><div class="stage" style="height:'+(/class="tgc"/.test(v[1])?220:p[5])+'px">'+v[1]+'</div>').join('')).join('');
+  fitCard(); fitPairs(); (document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>{fitCard();fitPairs();});
+}
+window.addEventListener('resize',fitPairs);
+kitBar(S,render); render();
+</script>
+</body>
+</html>

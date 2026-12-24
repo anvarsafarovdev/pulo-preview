@@ -2,11 +2,18 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "scratch-book-2-r1.html",
+   "file": "share-pulo-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Job 12, step 2: sending a note to the person, (OLD) and (NEW)",
-   "what": "The sheet, waiting, what the other person sees, accepted, declined or no answer."
+   "title": "Job 19: Share Pulo, (OLD) and (NEW)",
+   "what": "The pop-up, the row on Me, what the friend gets."
+  },
+  {
+   "file": "scratch-book-send-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-68 LOCKED: sending a scratch book note",
+   "what": "Five points, only the approved versions."
   },
   {
    "file": "scratch-book-notes-locked.html",

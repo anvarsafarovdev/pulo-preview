@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>The scratch book, step 2 (r1)</title>
+<title>Share Pulo (r1)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -46,10 +46,11 @@
 .sk6-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border-radius:var(--r-1);padding:0 var(--s4);min-height:48px;margin-bottom:var(--s3);font-size:var(--t-2);color:var(--text-1)}.sk6-bar button{border:0;background:none;color:var(--text-1);font:inherit;font-weight:700;min-height:48px;padding:0}
 .sk6-ed .rd-amt input,.sk6-ed .rd-amt .feel-rise-ov{color:var(--text-1)!important}
 .sk6-only{margin:var(--s3) 0 0;text-align:center;font-size:var(--t-2);color:var(--text-3)}.sk6-e{margin:200px auto 0;max-width:250px;text-align:center;font-size:var(--t-2);color:var(--text-3);line-height:1.5}
+.inv-mark{display:block;width:64px;height:30px;margin:var(--s2) 0 var(--s4);color:var(--text-1)}.inv-mark svg{width:100%;height:100%;display:block}.inv-line{margin:var(--s2) 0 0;font-size:var(--t-3);line-height:1.4;color:var(--text-2)}.inv-go{margin-top:var(--s5)}
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 12, step 2: sending a note to the person. OLD on the left, NEW on the right.</b> Laylo owes Akmal 50 000 UZS. OLD is your locked drawing of 26 Nov. <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><b>Job 19: Share Pulo. OLD on the left, NEW on the right.</b> Your idea of 3 Dec: a person shares Pulo with friends from his own Telegram, with your video. Pulo counts how many businesses come from it, and never sees who got it. <span class="k nw">COMPANION-PROPOSED</span></div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -451,17 +452,20 @@ const waitRow=()=>stRow('Sent today · waiting','wait-ink').replace(/<span class
 const waitS=()=>sb6({rows:waitRow()+SH+BO})+sheet('','<div class="feel-sheet-body"><h3 class="rps-title">Waiting for Akmal</h3><p class="asx-line">Sent today. The link works for 14 days.</p>'+amtR+'<div class="dd-go"><button type="button" class="dd-pay" style="width:100%">Send again</button><button type="button" class="dd-cancel">Take it back</button></div></div>');
 const akP=()=>'<div class="pulo-app"><div class="dd-screen rq-screen"><div class="dd-body rq-body"><p class="rq-k">'+NOTE+'<span>Owes you</span><span class="rq-when">Today</span></p><p class="rq-name">Laylo</p><p class="rq-meta">+998 99 000 45 45</p><p class="rq-amt"><span class="v">50 000</span><span class="c">UZS</span></p><p class="rq-lab">When is it due?</p>'+wheel()+'</div><div class="dd-foot rq-foot"><p class="rq-after">Adds 50 000 UZS, due 31 Dec.</p><button type="button" class="rq-go" style="width:100%;border:0;border-radius:var(--r-1);background:var(--text-1);color:var(--ground)">Accept</button><button type="button" class="rq-no">Decline</button></div></div></div>';
 const homeP=()=>{const K=ROLES.own,R=ROLES.own=Object.assign({},K,{name:'Personal',switcher:true,qr:false,sup:false,scan:false,chips:null,solo:true,cells:[{side:'out',amts:[['50 000','UZS','','']],fact:null}],rows:[['Akmal Qobilov','out','50 000',0,0,false]]});S.role='own';S.lang='en';S.rows='now';S.nums='real';const h=home(true).replace(/class="lb">Mode</g,'class="lab">Mode<').replace('<span class="cnt">3</span>','<span class="cnt">1</span>');ROLES.own=K;return h;};
+
+const shareS=(base)=>base+sheet('wl-sheet','<div class="feel-sheet-body"><span class="inv-mark"><svg viewBox="0 0 1298 609"><path fill="currentColor" d="'+MARK+'"/></svg></span><h3>Share Pulo with a friend</h3><p class="inv-line">They get a short video that shows how it works.</p><button class="dd-pay inv-go" type="button" style="width:100%">Share</button><div class="ssp-quiet"><button class="ds-q" type="button">Not now</button></div></div>');
+const homeB=()=>ownHome({name:'Bakery',qr:true,total:'2 300 000',fact:null,rows:[['Madina','in','800 000',0,0,false],['Bekzod','in','250 000',0,0,false],['Jasur','in','1 250 000',0,0,false]]});
+const meShare=()=>me(true).replace(meRow('Pulo channel'),meRow('Share Pulo')+meRow('Pulo channel'));
+const vid='<div style="height:300px;margin:-10px -13px 10px;border-radius:14px 14px 0 0;background:var(--raised);display:grid;place-items:center;align-content:center;gap:10px;color:var(--text-2);font-size:var(--t-2)"><svg viewBox="0 0 48 48" style="width:56px;height:56px"><circle cx="24" cy="24" r="23" fill="var(--text-1)"/><path d="M19.5 15.5v17l14-8.5z" fill="var(--ground)"/></svg><span>your video, 0:45</span></div>';
+const btnT='<div style="margin-top:6px;max-width:260px;background:var(--surface);border-radius:12px;text-align:center;padding:11px;font-size:var(--t-2);font-weight:600">Open Pulo</div>';
+const friend=(v)=>'<div class="pulo-app"><div class="tgc"><div><div class="tgc-m" style="max-width:260px;overflow:hidden">'+(v?vid:'')+'Who owes you, and how much? Pulo remembers, and they see the same. It’s free.</div>'+btnT+'</div></div></div>';
 function pairs(){return [
- ['1','She taps a note','Same sheet, clearer words. “Send in Telegram” opens her own chats, so no phone number is needed. She picks the person.',
-  sendS(1),[['',sendS(0)]],780],
- ['2','The note waits','Its date line says so. ✕ and the pencil are hidden, so the note can’t change while Akmal is reading it. A tap opens this sheet.',
-  null,[['the list',sb6({rows:waitRow()+SH+BO})],['she taps it',waitS()]],780],
- ['3','What Akmal gets, and what he sees','The page is the one a shop uses to approve a customer’s request. He picks the date, because a real debt must have one. A new person first gives a number and accepts the Terms.',
-  null,[['in Telegram',ma(['Laylo owes you 50 000 UZS.\nAccept it in Pulo, so you both have the same record.\n\n[ Open Pulo ]'])],['he opens it',akP()]],780],
- ['4','He accepts','The note leaves the scratch book. It is now a real debt on her Home, and in Akmal’s book.',
-  null,[['her message',ma(['Akmal accepted: 50 000 UZS.\nDue 31 Dec. It’s now in both your books.'])],['her Home',homeP()]],780],
- ['5','He declines, or never answers','The note stays hers, as before. She can send it again, change it or delete it.',
-  null,[['declined',sb6({rows:stRow('Declined today','out')+SH+BO})],['14 days, no answer',sb6({rows:stRow('No answer','text-3')+SH+BO})]],780]
+ ['1','The pop-up','It opens over Home after something good has happened, never at the start and never while he is working. “Share” opens his own Telegram chats; he picks the friend.',
+  null,[['',shareS(homeB())]],780],
+ ['2','Me: always there','A row “Share Pulo”, for everyone: owners, assistants and customers.',
+  me(true),[['',meShare()]],1070],
+ ['3','What the friend gets','Your video, a short text and one button. Until your video is ready, the same message goes without it.',
+  null,[['with your video',friend(1)],['until it is ready',friend(0)]],560]
 ];}
 
 
