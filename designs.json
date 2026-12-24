@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "oh13-buyer-suppliers-r2.html",
+   "rev": "r2",
+   "stamp": "24 Dec 2026",
+   "title": "OH-13: disconnecting, moving and adding a supplier, (OLD) and (NEW)",
+   "what": "The three sheets Anvar commented on: far fewer words on Disconnect and Move, a taller Add a supplier. Points 1 to 6 of r1 are approved."
+  },
+  {
    "file": "oh13-buyer-suppliers-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
