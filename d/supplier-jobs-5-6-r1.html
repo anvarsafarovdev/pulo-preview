@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>The last supplier screens (r3)</title>
+<title>On Pulo in All shops, and paying while a payment waits (r1)</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="stylesheet" href="../fonts/pulo-round.css?v=202612233">
 <link rel="stylesheet" href="../appcss/app-1223.css?v=202612233">
@@ -32,12 +32,10 @@
 .rq-card .rq-go,.rql-row .rq-go{flex:none;display:flex;width:auto;height:auto;min-height:0;padding:0;border-radius:0;background:none;color:var(--text-3)}
 
 .tgc{padding:20px 14px;display:grid;gap:10px;align-content:start}.tgc-h{margin:0 0 4px;font-size:var(--t-2);color:var(--text-3)}.tgc-m{background:var(--surface);color:var(--text-1);border-radius:14px;padding:10px 13px;font-size:var(--t-2);line-height:1.45;max-width:300px}
-/* the date wraps under the first letter of the title, not under the icon; on one line it stays at the right */
-.ap-kind.apk{position:relative;padding-left:28px}.ap-kind.apk>svg{position:absolute;left:0;top:0}.ap-kind.apk .ap-kind-word{flex:auto;display:flex;align-items:center;min-height:22px}.ap-kind.apk .ap-when{margin-left:0;text-align:left}
 </style>
 </head>
 <body>
-<div class="intro"><b>Job 4, point 4 only (r3). OLD on the left, NEW on the right.</b> <span class="k nw">COMPANION-PROPOSED</span></div>
+<div class="intro"><b>Jobs 5 and 6: the end of the supplier screens. OLD on the left, NEW on the right.</b> The buyer’s shops <b>Minimarket</b> and <b>Oltin</b> both have the supplier <b>Bakery</b>. <span class="k nw">COMPANION-PROPOSED</span></div>
 <div id="flow"></div>
 <div class="strip"><div class="row"><span class="lab">Look</span><div class="seg" data-k="theme"><button data-v="light">Light</button><button data-v="dark">Dark</button></div></div></div>
 <script src="kit-1222.js?v=202612233"></script>
@@ -402,9 +400,18 @@ const oldBills=(isNew)=>{
   const r=(n,c)=>'<button type="button" class="ex-row" role="radio" aria-checked="false"><span class="ex-txt"><span class="ex-k">'+n+'</span>'+(c?'<span class="ex-s">Closed</span>':'')+'</span><span class="ex-dot"></span></button>';
   return supPage({lab:'All shops',owe:'2 000 000',list:[BB[1],BN[0],BB[2]].join('')})+sheet('bz-sheet','<div class="feel-sheet-body"><h3 class="rps-title">Which of your shops supplies Minimarket?</h3><p class="asx-line">The 3 bills you sent before will belong to that shop.'+(isNew?'<br>You can’t change this later.':'')+'</p><div class="ex-rows">'+r('Bakery')+r('Non Uyi')+(isNew?r('Chorsu',1):'')+'</div><button type="button" class="dd-pay" disabled>Save</button></div>');
 };
-function pairs(){const a=pairsAll(),q=n=>a.find(x=>x[0]===n);return [
- ['4','Minimarket asks you to write off a bill','The date line starts under the first letter of “Asks”, not under the icon.',
-  q('16')[3],[['',q('16')[4][0][1].replace('class="ap-kind"','class="ap-kind apk"')]],560]
+
+const goRow=n=>'<button type="button" class="wp-row"><span class="wp-label" style="color:var(--text-1);font-weight:700;grid-row:1/-1;align-self:center">'+n+'</span><svg class="wp-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button>';
+const onAll=()=>bAll()+sheet('rps-sheet asx-sheet','<div class="feel-sheet-body"><div class="asx"><h2 class="rps-title">Bakery on Pulo</h2><p class="asx-line">Sends bills to</p><div class="wp-menu" style="margin-top:var(--s4)">'+goRow('Minimarket')+goRow('Oltin')+'</div></div></div>');
+const onMini=()=>bAll()+sheet('rps-sheet asx-sheet','<div class="feel-sheet-body"><div class="asx"><h2 class="rps-title">Bakery on Pulo</h2><p class="asx-line">Sends bills to Minimarket</p><div class="asx-menu"><button type="button" class="asx-out asx-danger">Disconnect</button></div></div></div>');
+const waitPay=(lab,nw)=>bPay(bNew(),'1 000 000','','',"0").replace('You owe · UZS',lab).replace(/<b>Bakery confirms it first\.<\/b>[^<]*/,(nw?'<b>Enter the amount you paid.</b>500 000 UZS is already waiting for Bakery.':'<b>Enter the amount you paid.</b>Bakery confirms it first.')).replace('class="rps-confirm"','class="rps-confirm" aria-disabled="true"');
+function pairs(){return [
+ ['1','The buyer taps “On Pulo” in All shops','Both his shops are connected to this supplier. First he sees which shops, then he opens one. “Move” is not there, because both already have this supplier.',
+  bConn(bAllOld(),'Their bills land at Minimarket','Move to another store'),[['All shops',onAll()],['he taps Minimarket',onMini()],['he taps Disconnect',lite(bAll(),'Disconnect Bakery?','They can’t send new bills to Minimarket.<br>What you owe stays.','','sp-commit','Disconnect','Keep them')]],780],
+ ['2','You, the supplier, tap “On Pulo” in All shops','No question here: it names your shops that supply them, and Disconnect always stops all of yours.',
+  onPulo(oldPage(),'Your bills land in','Minimarket','2 000 000','They owe you'),[['',onPulo(pgAll(),'Supplied by','Bakery, Non Uyi','2 000 000','They owe you')]],780],
+ ['3','The buyer pays while another payment waits','He owes 1 500 000, and 500 000 is already waiting. The same words as you chose for customers.',
+  waitPay('You owe · UZS'),[['',waitPay('You can still pay · UZS',1)]],780]
 ];}
 
 
