@@ -2,11 +2,18 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
-   "file": "plan-messages-r1.html",
+   "file": "questions-r1.html",
    "rev": "r1",
    "stamp": "24 Dec 2026",
-   "title": "Jobs 18 and 25: plan messages and leftover messages, (OLD) and (NEW)",
-   "what": "Renews, ends, ended; payment received; a shop closes while a request waits."
+   "title": "Job 7: the Questions page",
+   "what": "The page Me's Questions row opens, one answer open, all seven answers."
+  },
+  {
+   "file": "plan-messages-locked.html",
+   "rev": "LOCKED",
+   "stamp": "24 Dec 2026",
+   "title": "OH-71 LOCKED: plan messages and leftover messages",
+   "what": "Four plan messages, payment received, a request at a shop that closes."
   },
   {
    "file": "assistant-offer-locked.html",
