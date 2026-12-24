@@ -313,11 +313,17 @@ function addSheet(){
   return shopsAdd()+sheet('sd-sheet tall rise-kb','<div class="feel-sheet-body"><div class="sd"><h2 class="rps-title">Add a shop</h2><label class="sd-lab">Name</label><input class="sd-field" type="text" value="Sergeli Non" readonly><label class="sd-lab sd-lab-next">Address</label><input class="sd-field" type="text" value="" placeholder="Not required" readonly><button type="button" class="dd-pay" style="margin-top:var(--s4)">Add</button></div></div>');
 }
 function addLimit(){return bizOne(true).replace('<span>Starter</span>','<span>Free</span>').replace('1 of 3','1 of 1')+sheet('','<div class="feel-sheet-body"><div class="up-hero"><span class="ic">'+STAR+'</span><h3 class="rd-h3-flush">Get Starter to add a shop</h3></div><p class="sub">Free has 1 shop. Starter has up to 3, Pro up to 5.</p><div class="dd-go"><button type="button" class="rr-go">See plans</button><button type="button" class="dd-cancel">Not now</button></div></div>');}
+const star=h=>h.replace('<span>Pro</span>','<span>Starter</span>').replace(bzRow('Dashboard'),bzRow('Dashboard','Pro')).replace(bzRow('Export CSV'),bzRow('Export CSV','Pro'));
+const oneOld=()=>star(biz(false)).replace('2 of 5','1 of 3').replace(bzRow('Non Uyi'),'');
+const oneBiz=()=>star(biz(true)).replace(bzRow('Shops','2'),bzRow('Shops','1'));
+const onePage=()=>shopsAdd().replace('2 of 5','1 of 3').replace(bzRow('Non Uyi'),'');
 function pairs(){return [
  ['1','One shop: the button is on the Business page','',bizOne(true),780],
  ['2','Two or more shops: the button is on the Shops page','Under the list.',shopsAdd(),620],
  ['3','He taps it, and his plan allows it','The name is needed, the address is not.',addSheet(),780],
- ['4','He taps it, and his plan is full','',addLimit(),780]
+ ['4','He taps it, and his plan is full','',addLimit(),780],
+ ['5a','One open shop and one closed shop: the Business page','Only the row “Shops”. No button here.',oneBiz(),780],
+ ['5b','The same: the Shops page','The button is under the list.',onePage(),620]
 ];}
 
 
