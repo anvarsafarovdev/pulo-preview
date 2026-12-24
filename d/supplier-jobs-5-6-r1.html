@@ -401,8 +401,8 @@ const oldBills=(isNew)=>{
   return supPage({lab:'All shops',owe:'2 000 000',list:[BB[1],BN[0],BB[2]].join('')})+sheet('bz-sheet','<div class="feel-sheet-body"><h3 class="rps-title">Which of your shops supplies Minimarket?</h3><p class="asx-line">The 3 bills you sent before will belong to that shop.'+(isNew?'<br>You can’t change this later.':'')+'</p><div class="ex-rows">'+r('Bakery')+r('Non Uyi')+(isNew?r('Chorsu',1):'')+'</div><button type="button" class="dd-pay" disabled>Save</button></div>');
 };
 
-const goRow=n=>'<button type="button" class="wp-row"><span class="wp-label" style="color:var(--text-1);font-weight:700;grid-row:1/-1;align-self:center">'+n+'</span><svg class="wp-go" viewBox="0 0 24 24"><path d="M9.4 5.4l5.5 5.1Q16.4 12 14.9 13.5L9.4 18.6"/></svg></button>';
-const onAll=()=>bAll()+sheet('rps-sheet asx-sheet','<div class="feel-sheet-body"><div class="asx"><h2 class="rps-title">Bakery on Pulo</h2><p class="asx-line">Sends bills to</p><div class="wp-menu" style="margin-top:var(--s4)">'+goRow('Minimarket')+goRow('Oltin')+'</div></div></div>');
+const swRow=n=>'<button type="button" class="sw-row"><span class="txt"><span class="nm">'+n+'</span></span></button>';
+const onAll=()=>bAll()+sheet('sw-sheet sw-books','<div class="feel-sheet-body"><h3>Bakery on Pulo</h3><p class="asx-line">Sends bills to</p><div class="sw-stores">'+swRow('Minimarket')+swRow('Oltin')+'</div></div>');
 const onMini=()=>bAll()+sheet('rps-sheet asx-sheet','<div class="feel-sheet-body"><div class="asx"><h2 class="rps-title">Bakery on Pulo</h2><p class="asx-line">Sends bills to Minimarket</p><div class="asx-menu"><button type="button" class="asx-out asx-danger">Disconnect</button></div></div></div>');
 const waitPay=(lab,nw)=>bPay(bNew(),'1 000 000','','',"0").replace('You owe · UZS',lab).replace(/<b>Bakery confirms it first\.<\/b>[^<]*/,(nw?'<b>Enter the amount you paid.</b>500 000 UZS is already waiting for Bakery.':'<b>Enter the amount you paid.</b>Bakery confirms it first.')).replace('class="rps-confirm"','class="rps-confirm" aria-disabled="true"');
 function pairs(){return [
