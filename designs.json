@@ -2,6 +2,13 @@
  "updated": "22 Dec 2026",
  "designs": [
   {
+   "file": "supplier-shops-r1.html",
+   "rev": "r1",
+   "stamp": "24 Dec 2026",
+   "title": "Shop to shop: the owner's screens when he is the supplier, (OLD) and (NEW)",
+   "what": "Home, the buyer's page in one shop and in All shops, + Bill, Send a bill, one bill, On Pulo, confirming a payment, and the one-time question for old bills. Redraws OH-21, OH-25 A, OH-37 and OH-41 for shop to shop."
+  },
+  {
    "file": "add-a-shop-locked.html",
    "rev": "locked",
    "stamp": "24 Dec 2026",
